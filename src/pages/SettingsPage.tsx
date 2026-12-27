@@ -19,6 +19,7 @@ import { Card } from '../components/ui/Card'
 import { Button } from '../components/ui/Button'
 import { SegmentedControl } from '../components/ui/SegmentedControl'
 import { SyncSection } from '../components/settings/SyncSection'
+import { AiSection } from '../components/settings/AiSection'
 import { cn } from '../lib/cn'
 
 const inputClass =
@@ -278,6 +279,9 @@ export default function SettingsPage() {
       <BackupSection />
       <Section title="多设备同步（GitHub Gist）" description="把数据同步到一个私密 Gist，在手机和电脑之间保持一致。">
         <SyncSection />
+      </Section>
+      <Section title="AI 答疑助手（预留）" description="提前放置接口配置，功能尚未启用。">
+        <AiSection />
       </Section>
     </div>
   )
