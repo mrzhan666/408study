@@ -75,11 +75,6 @@ export function Sidebar() {
               >
                 <item.icon className="size-[18px] shrink-0" aria-hidden="true" />
                 {!collapsed && <span className="flex-1 truncate">{item.label}</span>}
-                {!collapsed && item.milestone && (
-                  <span className="rounded bg-zinc-100 px-1.5 py-px text-[10px] font-medium text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
-                    {item.milestone}
-                  </span>
-                )}
               </NavLink>
             </li>
           ))}

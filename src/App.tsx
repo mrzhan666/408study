@@ -3,7 +3,6 @@ import { Route, Routes } from 'react-router'
 import AppLayout from './layouts/AppLayout'
 import { ErrorBoundary } from './components/ui/ErrorBoundary'
 import { PageLoading } from './components/ui/Spinner'
-import { NAV_ITEMS, type NavItem } from './app/nav'
 
 // 路由级懒加载：首屏只加载首页需要的代码，Markdown 渲染器（含 KaTeX）等用到时再加载
 const HomePage = lazy(() => import('./pages/HomePage'))
@@ -23,17 +22,10 @@ const StatsPage = lazy(() => import('./pages/stats/StatsPage'))
 const PlanPage = lazy(() => import('./pages/plan/PlanPage'))
 const CheatsheetPage = lazy(() => import('./pages/memorize/CheatsheetPage'))
 const FlashcardsPage = lazy(() => import('./pages/memorize/FlashcardsPage'))
-const PlaceholderPage = lazy(() => import('./pages/PlaceholderPage'))
+const VisualPage = lazy(() => import('./pages/visual/VisualPage'))
 const MinePage = lazy(() => import('./pages/MinePage'))
 const SettingsPage = lazy(() => import('./pages/SettingsPage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
-
-/** 尚未上线模块的占位页，文案取自导航配置 */
-function placeholder(path: string): NavItem {
-  const item = NAV_ITEMS.find((i) => i.to === path)
-  if (!item) throw new Error(`导航配置里没有这一项：${path}`)
-  return item
-}
 
 export default function App() {
   return (
@@ -58,11 +50,9 @@ export default function App() {
         <Route path="plan" element={<PlanPage />} />
         <Route path="cheatsheet" element={<CheatsheetPage />} />
         <Route path="flashcards" element={<FlashcardsPage />} />
+        <Route path="visual" element={<VisualPage />} />
         <Route path="me" element={<MinePage />} />
         <Route path="settings" element={<SettingsPage />} />
-
-        {/* 以下模块尚未上线，先显示说明页 */}
-        <Route path="visual" element={<PlaceholderPage item={placeholder('/visual')} />} />
 
         <Route path="*" element={<NotFoundPage />} />
       </Route>

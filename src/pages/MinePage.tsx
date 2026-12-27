@@ -4,7 +4,6 @@ import { MORE_ITEMS } from '../app/nav'
 import { useSettings } from '../db/settings'
 import { daysUntil, formatDateCN } from '../lib/countdown'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
-import { Badge } from '../components/ui/Badge'
 import { Card } from '../components/ui/Card'
 
 /** 手机端"我的"：倒计时 + 其余功能入口 */
@@ -51,7 +50,6 @@ export default function MinePage() {
               >
                 <item.icon className="size-[18px] shrink-0 text-zinc-500 dark:text-zinc-400" aria-hidden="true" />
                 <span className="flex-1 text-sm font-medium text-zinc-900 dark:text-zinc-100">{item.label}</span>
-                {item.milestone && <Badge tone="zinc">{item.milestone}</Badge>}
                 <ChevronRight className="size-4 text-zinc-400" aria-hidden="true" />
               </Link>
             </li>

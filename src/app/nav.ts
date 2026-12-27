@@ -19,10 +19,6 @@ export interface NavItem {
   to: string
   label: string
   icon: LucideIcon
-  /** 尚未上线的模块：标注计划在哪个里程碑交付 */
-  milestone?: string
-  /** 占位页上的一句话说明 */
-  description?: string
 }
 
 /** 桌面端侧边栏的全部入口 */
@@ -36,7 +32,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { to: '/stats', label: '学习数据', icon: ChartColumn },
   { to: '/plan', label: '学习计划', icon: CalendarDays },
   { to: '/cheatsheet', label: '速查与背诵', icon: Layers },
-  { to: '/visual', label: '可视化', icon: Clapperboard, milestone: 'M6', description: '算法与过程的交互动画演示和小工具。' },
+  { to: '/visual', label: '可视化', icon: Clapperboard },
   { to: '/admin', label: '内容管理', icon: FolderCog },
   { to: '/settings', label: '设置', icon: Settings },
 ]
@@ -56,8 +52,8 @@ export const MORE_ITEMS: readonly NavItem[] = [
   { to: '/mistakes', label: '错题本', icon: NotebookPen },
   { to: '/stats', label: '学习数据', icon: ChartColumn },
   { to: '/plan', label: '学习计划', icon: CalendarDays },
-  { to: '/cheatsheet', label: '速查与背诵', icon: Layers, milestone: 'M4' },
-  { to: '/visual', label: '可视化', icon: Clapperboard, milestone: 'M6' },
+  { to: '/cheatsheet', label: '速查与背诵', icon: Layers },
+  { to: '/visual', label: '可视化', icon: Clapperboard },
   { to: '/admin', label: '内容管理', icon: FolderCog },
   { to: '/settings', label: '设置', icon: Settings },
 ]
