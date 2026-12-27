@@ -2,8 +2,9 @@
 
 只给一个人用的 408 考研专业课学习网站：**学知识点 → 刷题 → 真题模考 → 错题复习 → 看数据**，全部在浏览器里完成。不需要注册登录，学习数据保存在浏览器本地。
 
-- **在线地址**：首次部署后补充（见下文"部署"）。
-- **当前进度**：里程碑 **M1（骨架 + 知识体系）** 已完成，其余模块按里程碑陆续上线，见文末"开发进度"。
+- **在线地址**：<https://neuqzhan.github.io/408study/>
+- **源码仓库**：<https://github.com/neuqZhan/408study>（公开）
+- **当前进度**：里程碑 **M1（骨架 + 知识体系）** 已完成并上线，其余模块按里程碑陆续上线，见文末"开发进度"。
 
 ## 现在能做什么
 
@@ -92,10 +93,26 @@ npm run dev        # 启动开发服务器，按提示打开地址（默认 http
 
 网站是纯静态站点，每次 `git push` 到 `main` 分支后，GitHub 会自动：校验内容 → 运行测试 → 构建 → 发布。任何一步失败都不会发布新版本。
 
-### 首次部署（只需要做一次）
+### 之后的每次更新
+
+```bash
+git add .
+git commit -m "说明改了什么"
+git push
+```
+
+一两分钟后线上就更新了。网站内容有缓存时，刷新一下页面即可。
+
+如果 `git push` 很慢或提示连接失败（无法连接 github.com），需要让 Git 使用代理软件的端口：
+
+```bash
+git config --global http.https://github.com.proxy http://127.0.0.1:端口
+```
+
+### 首次部署（已完成，留作备查）
 
 1. **安装 Git**：<https://git-scm.com/downloads>（Windows 版自带 Git Credential Manager，第一次推送时会弹出浏览器让你登录 GitHub，之后不用再登录）。
-2. **在 GitHub 新建一个空仓库**：不要勾选 README、.gitignore、License。名字随意（下面以 `kaoyan-408` 为例）。免费账号需要把仓库设为 **Public**。
+2. **在 GitHub 新建一个空仓库**：不要勾选 README、.gitignore、License。名字随意（本项目的仓库叫 `408study`）。免费账号需要把仓库设为 **Public**。
 3. **在项目目录执行**（把 `<用户名>` 换成你的 GitHub 用户名）：
 
    ```bash
@@ -103,7 +120,7 @@ npm run dev        # 启动开发服务器，按提示打开地址（默认 http
    git add .
    git commit -m "M1：骨架 + 知识体系"
    git branch -M main
-   git remote add origin https://github.com/<用户名>/kaoyan-408.git
+   git remote add origin https://github.com/<用户名>/408study.git
    git push -u origin main
    ```
 
