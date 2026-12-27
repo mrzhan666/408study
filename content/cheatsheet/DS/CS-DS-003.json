@@ -1,0 +1,10 @@
+{
+  "id": "CS-DS-003",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": ["DS-03.2"],
+  "title": "循环队列（牺牲一个单元法）",
+  "body": "设数组容量为 $m$，front 指向队头元素，rear 指向队尾元素的下一个位置：\n\n- 入队：$rear = (rear + 1) \\% m$\n- 出队：$front = (front + 1) \\% m$\n- **判空**：$front == rear$\n- **判满**：$(rear + 1) \\% m == front$\n- 元素个数：$(rear - front + m) \\% m$\n\n> 牺牲一个存储单元，是为了让“队满”和“队空”的 front、rear 关系不同。",
+  "tags": ["公式", "高频", "易错点"],
+  "order": 3
+}

@@ -1,0 +1,10 @@
+{
+  "id": "FC-DS-002",
+  "subject": "DS",
+  "chapterId": "DS-02",
+  "knowledgePointIds": ["DS-02.2"],
+  "front": "长度为 n 的顺序表，等概率插入 / 删除的平均移动次数？",
+  "back": "插入平均移动 $\\dfrac{n}{2}$ 个；删除平均移动 $\\dfrac{n-1}{2}$ 个。两者时间复杂度都是 $O(n)$。",
+  "tags": ["顺序表"],
+  "order": 2
+}

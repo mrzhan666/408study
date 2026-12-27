@@ -19,6 +19,10 @@ const ExamTakePage = lazy(() => import('./pages/exam/ExamTakePage'))
 const ExamReportPage = lazy(() => import('./pages/exam/ExamReportPage'))
 const MistakesPage = lazy(() => import('./pages/mistakes/MistakesPage'))
 const ReviewPage = lazy(() => import('./pages/review/ReviewPage'))
+const StatsPage = lazy(() => import('./pages/stats/StatsPage'))
+const PlanPage = lazy(() => import('./pages/plan/PlanPage'))
+const CheatsheetPage = lazy(() => import('./pages/memorize/CheatsheetPage'))
+const FlashcardsPage = lazy(() => import('./pages/memorize/FlashcardsPage'))
 const PlaceholderPage = lazy(() => import('./pages/PlaceholderPage'))
 const MinePage = lazy(() => import('./pages/MinePage'))
 const SettingsPage = lazy(() => import('./pages/SettingsPage'))
@@ -50,14 +54,14 @@ export default function App() {
         <Route path="exam/:paperId" element={<ExamTakePage />} />
         <Route path="mistakes" element={<MistakesPage />} />
         <Route path="review" element={<ReviewPage />} />
+        <Route path="stats" element={<StatsPage />} />
+        <Route path="plan" element={<PlanPage />} />
+        <Route path="cheatsheet" element={<CheatsheetPage />} />
+        <Route path="flashcards" element={<FlashcardsPage />} />
         <Route path="me" element={<MinePage />} />
         <Route path="settings" element={<SettingsPage />} />
 
         {/* 以下模块尚未上线，先显示说明页 */}
-        <Route path="stats" element={<PlaceholderPage item={placeholder('/stats')} />} />
-        <Route path="plan" element={<PlaceholderPage item={placeholder('/plan')} />} />
-        <Route path="cheatsheet" element={<PlaceholderPage item={placeholder('/cheatsheet')} />} />
-        <Route path="flashcards" element={<PlaceholderPage item={placeholder('/cheatsheet')} />} />
         <Route path="visual" element={<PlaceholderPage item={placeholder('/visual')} />} />
 
         <Route path="*" element={<NotFoundPage />} />

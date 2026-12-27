@@ -1,0 +1,10 @@
+{
+  "id": "FC-DS-003",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": ["DS-03.1"],
+  "front": "进栈序列 1..n 时，合法出栈序列的总数是多少？",
+  "back": "卡特兰数 $\\dfrac{1}{n+1}\\binom{2n}{n}$。例如 $n=3$ 时为 5 种。",
+  "tags": ["栈", "卡特兰数"],
+  "order": 3
+}

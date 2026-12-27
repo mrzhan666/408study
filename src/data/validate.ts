@@ -1,7 +1,9 @@
 import type {
   Chapter,
+  CheatEntry,
   ComprehensiveQuestion,
   Difficulty,
+  Flashcard,
   Importance,
   KnowledgePoint,
   Paper,
@@ -402,4 +404,44 @@ export function validatePaper(raw: unknown, questionInfo?: ReadonlyMap<string, {
 /** 严格版：有任何不合法之处就返回 null（用于内置试卷文件） */
 export function parsePaper(raw: unknown, questionInfo?: ReadonlyMap<string, { type: QuestionType; score: number }>): Paper | null {
   return validatePaper(raw, questionInfo).paper
+}
+
+// ── 速查条目与背诵卡片 ────────────────────────────────────────────────────
+
+function isChapterIdOrNull(value: unknown): value is string | null {
+  return value === null || (typeof value === 'string' && CHAPTER_ID.test(value))
+}
+
+/** 速查表条目 */
+export function parseCheatEntry(raw: unknown): CheatEntry | null {
+  if (!isRecord(raw)) return null
+  const { id, subject, chapterId, knowledgePointIds, title, body, tags, order } = raw
+  if (typeof id !== 'string' || !QUESTION_ID.test(id)) return null
+  if (!isSubjectCode(subject)) return null
+  if (!isChapterIdOrNull(chapterId)) return null
+  if (chapterId && !chapterId.startsWith(`${subject}-`)) return null
+  if (!isStringArray(knowledgePointIds)) return null
+  if (knowledgePointIds.some((kp) => !kp.startsWith(`${subject}-`))) return null
+  if (!isNonEmpty(title)) return null
+  if (!isNonEmpty(body)) return null
+  if (!isStringArray(tags)) return null
+  if (!isPositiveInt(order)) return null
+  return { id, subject, chapterId, knowledgePointIds, title, body, tags, order }
+}
+
+/** 背诵卡片 */
+export function parseFlashcard(raw: unknown): Flashcard | null {
+  if (!isRecord(raw)) return null
+  const { id, subject, chapterId, knowledgePointIds, front, back, tags, order } = raw
+  if (typeof id !== 'string' || !QUESTION_ID.test(id)) return null
+  if (!isSubjectCode(subject)) return null
+  if (!isChapterIdOrNull(chapterId)) return null
+  if (chapterId && !chapterId.startsWith(`${subject}-`)) return null
+  if (!isStringArray(knowledgePointIds)) return null
+  if (knowledgePointIds.some((kp) => !kp.startsWith(`${subject}-`))) return null
+  if (!isNonEmpty(front)) return null
+  if (!isNonEmpty(back)) return null
+  if (!isStringArray(tags)) return null
+  if (!isPositiveInt(order)) return null
+  return { id, subject, chapterId, knowledgePointIds, front, back, tags, order }
 }

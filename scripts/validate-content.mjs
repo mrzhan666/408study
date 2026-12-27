@@ -229,6 +229,60 @@ for (const file of listJson(join(root, 'papers'))) {
   if (isObject(p) && nonEmpty(p.id)) papers.set(p.id, p)
 }
 
+// ── 速查条目与背诵卡片 ────────────────────────────────────────────────────
+const cheatsheet = new Map()
+const flashcards = new Map()
+
+/** 校验引用：chapterId / knowledgePointIds 必须存在且同科目 */
+function checkRefs(file, item) {
+  if (item.chapterId != null) {
+    const ch = chapters.get(item.chapterId)
+    if (!ch) err(file, `引用了不存在的章：${item.chapterId}`)
+    else if (ch.subject !== item.subject) err(file, `章 ${item.chapterId} 与科目 ${item.subject} 不一致`)
+  }
+  for (const kpId of item.knowledgePointIds ?? []) {
+    const kp = kps.get(kpId)
+    if (!kp) err(file, `引用了不存在的知识点：${kpId}`)
+    else if (kp.subject !== item.subject) err(file, `知识点 ${kpId} 与科目 ${item.subject} 不一致`)
+  }
+}
+
+for (const file of listJson(join(root, 'cheatsheet'))) {
+  const c = readJson(file)
+  if (!isObject(c)) {
+    if (c !== null) err(file, '速查条目应是一个 JSON 对象')
+    continue
+  }
+  if (!nonEmpty(c.id)) err(file, '缺少 id')
+  else if (cheatsheet.has(c.id)) err(file, `id 重复：${c.id}`)
+  else if (idOfFile(file) !== c.id) warn(file, `文件名（${idOfFile(file)}）与 id（${c.id}）不一致`)
+  if (!SUBJECTS.includes(c.subject)) err(file, `subject 不合法：${c.subject}`)
+  if (!nonEmpty(c.title)) err(file, '缺少标题 title')
+  if (!nonEmpty(c.body)) err(file, '缺少正文 body')
+  if (!Array.isArray(c.tags)) err(file, 'tags 应为数组')
+  if (!isPosInt(c.order)) err(file, 'order 应为正整数')
+  if (SUBJECTS.includes(c.subject)) checkRefs(file, c)
+  if (isObject(c) && nonEmpty(c.id)) cheatsheet.set(c.id, c)
+}
+
+for (const file of listJson(join(root, 'flashcards'))) {
+  const f = readJson(file)
+  if (!isObject(f)) {
+    if (f !== null) err(file, '背诵卡片应是一个 JSON 对象')
+    continue
+  }
+  if (!nonEmpty(f.id)) err(file, '缺少 id')
+  else if (flashcards.has(f.id)) err(file, `id 重复：${f.id}`)
+  else if (idOfFile(file) !== f.id) warn(file, `文件名（${idOfFile(file)}）与 id（${f.id}）不一致`)
+  if (!SUBJECTS.includes(f.subject)) err(file, `subject 不合法：${f.subject}`)
+  if (!nonEmpty(f.front)) err(file, '缺少正面 front')
+  if (!nonEmpty(f.back)) err(file, '缺少背面 back')
+  if (!Array.isArray(f.tags)) err(file, 'tags 应为数组')
+  if (!isPosInt(f.order)) err(file, 'order 应为正整数')
+  if (SUBJECTS.includes(f.subject)) checkRefs(file, f)
+  if (isObject(f) && nonEmpty(f.id)) flashcards.set(f.id, f)
+}
+
 // ── 输出 ──────────────────────────────────────────────────────────────────
 const countBy = (subject) => [...kps.values()].filter((k) => k.subject === subject).length
 const chapterCountBy = (subject) => [...chapters.values()].filter((c) => c.subject === subject).length
@@ -239,6 +293,7 @@ for (const code of SUBJECTS) {
   console.log(`${code}  章 ${String(chapterCountBy(code)).padStart(2)}  知识点 ${String(countBy(code)).padStart(3)}`)
 }
 console.log(`合计：章 ${chapters.size}，知识点 ${kps.size}，题目 ${questions.size}，试卷 ${papers.size}`)
+console.log(`速查条目 ${cheatsheet.size} 条，背诵卡片 ${flashcards.size} 张`)
 console.log(`已编写讲解的知识点：${withContent} / ${kps.size}`)
 if (missingContent.length > 0) console.log(`讲解待编写：${missingContent.length} 个`)
 

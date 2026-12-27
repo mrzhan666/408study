@@ -110,3 +110,34 @@ export interface Paper {
   totalScore: number
   sections: PaperSection[]
 }
+
+/** 速查表条目（content/cheatsheet/<科目>/<id>.json） */
+export interface CheatEntry {
+  id: string
+  subject: SubjectCode
+  /** 所属章，可空（跨章的通用结论） */
+  chapterId: string | null
+  /** 相关知识点，可空 */
+  knowledgePointIds: string[]
+  /** 小标题，如"循环队列判满" */
+  title: string
+  /** 正文，Markdown + LaTeX，可含表格、代码 */
+  body: string
+  /** 分类标签，如"公式""结论""易错点" */
+  tags: string[]
+  order: number
+}
+
+/** 背诵卡片（content/flashcards/<科目>/<id>.json） */
+export interface Flashcard {
+  id: string
+  subject: SubjectCode
+  chapterId: string | null
+  knowledgePointIds: string[]
+  /** 正面：问题 / 提示 */
+  front: string
+  /** 背面：答案 */
+  back: string
+  tags: string[]
+  order: number
+}

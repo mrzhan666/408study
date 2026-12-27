@@ -1,0 +1,10 @@
+{
+  "id": "CS-DS-001",
+  "subject": "DS",
+  "chapterId": "DS-01",
+  "knowledgePointIds": ["DS-01.2"],
+  "title": "常见时间复杂度量级（从小到大）",
+  "body": "$O(1) < O(\\log_2 n) < O(n) < O(n\\log_2 n) < O(n^2) < O(n^3) < O(2^n) < O(n!)$\n\n- 循环单层、步长为 1：$O(n)$；步长每次乘 2（`i *= 2`）：$O(\\log n)$。\n- 双重循环、内层依赖外层：多为 $O(n^2)$。\n- 归并/快排平均：$O(n\\log n)$；二分查找：$O(\\log n)$。",
+  "tags": ["公式", "高频"],
+  "order": 1
+}

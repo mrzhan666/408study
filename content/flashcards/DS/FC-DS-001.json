@@ -1,0 +1,10 @@
+{
+  "id": "FC-DS-001",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": ["DS-03.2"],
+  "front": "循环队列（牺牲一个单元）的判满条件是什么？元素个数怎么算？",
+  "back": "容量 $m$：判满 $(rear+1)\\%m == front$；元素个数 $(rear-front+m)\\%m$。",
+  "tags": ["循环队列"],
+  "order": 1
+}
