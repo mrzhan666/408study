@@ -1,0 +1,38 @@
+{
+  "id": "DS-08-002",
+  "subject": "DS",
+  "chapterId": "DS-08",
+  "knowledgePointIds": [
+    "DS-08.3"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "快速排序"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "stem": "平均时间复杂度为 O(n log₂n)，但最坏情况下退化为 O(n²) 的排序算法是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "堆排序"
+    },
+    {
+      "key": "B",
+      "text": "快速排序"
+    },
+    {
+      "key": "C",
+      "text": "归并排序"
+    },
+    {
+      "key": "D",
+      "text": "希尔排序"
+    }
+  ],
+  "answer": "B",
+  "analysis": "快排平均 O(n log n)，当每次枢轴取到最值时退化为 O(n²)；堆排、归并最坏仍是 O(n log n)。",
+  "score": 2
+}

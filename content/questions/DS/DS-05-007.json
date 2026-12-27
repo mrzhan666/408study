@@ -1,0 +1,38 @@
+{
+  "id": "DS-05-007",
+  "subject": "DS",
+  "chapterId": "DS-05",
+  "knowledgePointIds": [
+    "DS-05.5"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "树转二叉树"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "stem": "将一棵有 n 个结点的普通树按\"左孩子—右兄弟\"法转换为二叉树，转换后二叉树的根结点（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "一定没有左孩子"
+    },
+    {
+      "key": "B",
+      "text": "一定没有右孩子"
+    },
+    {
+      "key": "C",
+      "text": "一定有右孩子"
+    },
+    {
+      "key": "D",
+      "text": "左右孩子都有"
+    }
+  ],
+  "answer": "B",
+  "analysis": "单棵树的根没有兄弟，\"右兄弟\"链为空，故转换后根一定没有右孩子；根的第一个孩子作为其左孩子，故一般有左孩子。",
+  "score": 2
+}

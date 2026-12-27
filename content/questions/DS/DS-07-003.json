@@ -1,0 +1,38 @@
+{
+  "id": "DS-07-003",
+  "subject": "DS",
+  "chapterId": "DS-07",
+  "knowledgePointIds": [
+    "DS-07.2"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "折半查找"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "stem": "使用折半查找的前提条件是线性表（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "有序且采用顺序存储"
+    },
+    {
+      "key": "B",
+      "text": "有序且采用链式存储"
+    },
+    {
+      "key": "C",
+      "text": "无序但顺序存储"
+    },
+    {
+      "key": "D",
+      "text": "无任何限制"
+    }
+  ],
+  "answer": "A",
+  "analysis": "折半查找要求表按关键字有序，且必须支持随机访问（顺序存储），链式表无法直接定位中点。",
+  "score": 2
+}

@@ -1,0 +1,38 @@
+{
+  "id": "DS-08-003",
+  "subject": "DS",
+  "chapterId": "DS-08",
+  "knowledgePointIds": [
+    "DS-08.3"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "快速排序"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "stem": "对序列进行一趟快速排序（以某一元素为枢轴分区）后，枢轴元素（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "一定处于其最终排序位置"
+    },
+    {
+      "key": "B",
+      "text": "一定位于序列正中间"
+    },
+    {
+      "key": "C",
+      "text": "一定位于序列末尾"
+    },
+    {
+      "key": "D",
+      "text": "位置仍不确定"
+    }
+  ],
+  "answer": "A",
+  "analysis": "快排一趟分区后，所有比枢轴小的在其左、大的在其右，枢轴恰落在最终有序位置上，之后不再移动。",
+  "score": 2
+}

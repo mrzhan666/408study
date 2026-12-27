@@ -1,0 +1,43 @@
+{
+  "id": "DS-06-101",
+  "subject": "DS",
+  "chapterId": "DS-06",
+  "knowledgePointIds": [
+    "DS-06.5"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "最短路径",
+    "综合"
+  ],
+  "type": "comprehensive",
+  "difficulty": 4,
+  "stem": "有向带权图的边集为 {A→B=2, A→C=5, B→C=2, B→D=6, C→D=1}，以 A 为源点。",
+  "subQuestions": [
+    {
+      "label": "（1）",
+      "stem": "用 Dijkstra 算法求 A 到其余各顶点的最短距离。",
+      "score": 6,
+      "answer": "A→B = 2，A→C = 4，A→D = 5。",
+      "rubric": [
+        "求出 B=2（2 分）",
+        "C=4（2 分）",
+        "D=5（2 分）"
+      ]
+    },
+    {
+      "label": "（2）",
+      "stem": "给出 A 到 D 的最短路径及其长度。",
+      "score": 6,
+      "answer": "路径 A→B→C→D，长度为 5。",
+      "rubric": [
+        "路径正确（4 分）",
+        "长度 5（2 分）"
+      ]
+    }
+  ],
+  "analysis": "Dijkstra 按已定最短距离顶点逐步扩展：先定 B(2)，再由 B 更新 C(4)，最后 C 更新 D(5)，比 A→C(5)、B→D(8) 都短。",
+  "score": 12
+}

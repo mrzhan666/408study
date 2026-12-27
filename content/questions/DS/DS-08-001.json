@@ -1,0 +1,38 @@
+{
+  "id": "DS-08-001",
+  "subject": "DS",
+  "chapterId": "DS-08",
+  "knowledgePointIds": [
+    "DS-08.7"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "稳定性"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "stem": "下列内部排序算法中，排序过程不稳定的是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "直接插入排序"
+    },
+    {
+      "key": "B",
+      "text": "冒泡排序"
+    },
+    {
+      "key": "C",
+      "text": "快速排序"
+    },
+    {
+      "key": "D",
+      "text": "归并排序"
+    }
+  ],
+  "answer": "C",
+  "analysis": "快速排序在分区交换时会改变相同关键字的相对次序，是不稳定排序；插入、冒泡、归并均稳定。",
+  "score": 2
+}

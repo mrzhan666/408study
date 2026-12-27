@@ -1,0 +1,38 @@
+{
+  "id": "DS-05-004",
+  "subject": "DS",
+  "chapterId": "DS-05",
+  "knowledgePointIds": [
+    "DS-05.2"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "二叉树性质"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "stem": "一棵二叉树的第 i 层（i ≥ 1）上最多有（ ）个结点。",
+  "options": [
+    {
+      "key": "A",
+      "text": "2^i − 1"
+    },
+    {
+      "key": "B",
+      "text": "2^(i−1)"
+    },
+    {
+      "key": "C",
+      "text": "2^(i−1) − 1"
+    },
+    {
+      "key": "D",
+      "text": "2^i"
+    }
+  ],
+  "answer": "B",
+  "analysis": "二叉树第 i 层最多 2^(i−1) 个结点（第 1 层为根，最多 1 个）。",
+  "score": 2
+}

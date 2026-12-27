@@ -1,0 +1,38 @@
+{
+  "id": "DS-08-005",
+  "subject": "DS",
+  "chapterId": "DS-08",
+  "knowledgePointIds": [
+    "DS-08.4"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "选择排序"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "stem": "对 n 个元素进行简单选择排序，所需的关键字比较次数（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "与初始序列有关"
+    },
+    {
+      "key": "B",
+      "text": "恒为 n(n−1)/2"
+    },
+    {
+      "key": "C",
+      "text": "恒为 n log₂n"
+    },
+    {
+      "key": "D",
+      "text": "最少 n−1、最多 n²"
+    }
+  ],
+  "answer": "B",
+  "analysis": "简单选择排序第 i 趟都要在未排序部分做一次线性比较找最小，比较次数固定为 n(n−1)/2，与初始序列无关（只是移动次数与序列有关）。",
+  "score": 2
+}

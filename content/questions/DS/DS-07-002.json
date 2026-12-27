@@ -1,0 +1,38 @@
+{
+  "id": "DS-07-002",
+  "subject": "DS",
+  "chapterId": "DS-07",
+  "knowledgePointIds": [
+    "DS-07.2"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "折半查找"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "stem": "对含 12 个元素的有序表进行折半查找，最多需要的关键字比较次数为（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "3"
+    },
+    {
+      "key": "B",
+      "text": "4"
+    },
+    {
+      "key": "C",
+      "text": "5"
+    },
+    {
+      "key": "D",
+      "text": "6"
+    }
+  ],
+  "answer": "B",
+  "analysis": "折半查找判定树高度 = ⌊log₂12⌋+1 = 3+1 = 4，即最多比较 4 次。",
+  "score": 2
+}

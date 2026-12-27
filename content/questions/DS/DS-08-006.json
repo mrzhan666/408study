@@ -1,0 +1,38 @@
+{
+  "id": "DS-08-006",
+  "subject": "DS",
+  "chapterId": "DS-08",
+  "knowledgePointIds": [
+    "DS-08.5"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "归并排序"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "stem": "归并排序在最坏情况下的时间复杂度为（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "O(n)"
+    },
+    {
+      "key": "B",
+      "text": "O(n log₂n)"
+    },
+    {
+      "key": "C",
+      "text": "O(n²)"
+    },
+    {
+      "key": "D",
+      "text": "O(log₂n)"
+    }
+  ],
+  "answer": "B",
+  "analysis": "归并排序每层合并 O(n)、共 ⌈log₂n⌉ 层，最好最坏平均都是 O(n log n)，但需 O(n) 辅助空间。",
+  "score": 2
+}

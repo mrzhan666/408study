@@ -1,0 +1,38 @@
+{
+  "id": "DS-06-001",
+  "subject": "DS",
+  "chapterId": "DS-06",
+  "knowledgePointIds": [
+    "DS-06.1"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "图的基本概念"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "stem": "一个有 n 个顶点、e 条边的无向图中，所有顶点的度数之和等于（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "e"
+    },
+    {
+      "key": "B",
+      "text": "2e"
+    },
+    {
+      "key": "C",
+      "text": "n"
+    },
+    {
+      "key": "D",
+      "text": "n − 1"
+    }
+  ],
+  "answer": "B",
+  "analysis": "无向图每条边给两个端点各贡献 1 度，故度数之和 = 2e。",
+  "score": 2
+}

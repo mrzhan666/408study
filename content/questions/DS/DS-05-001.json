@@ -1,0 +1,38 @@
+{
+  "id": "DS-05-001",
+  "subject": "DS",
+  "chapterId": "DS-05",
+  "knowledgePointIds": [
+    "DS-05.2"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "完全二叉树"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "stem": "一棵有 1024 个结点的完全二叉树，叶子结点的个数为（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "511"
+    },
+    {
+      "key": "B",
+      "text": "512"
+    },
+    {
+      "key": "C",
+      "text": "513"
+    },
+    {
+      "key": "D",
+      "text": "1023"
+    }
+  ],
+  "answer": "B",
+  "analysis": "完全二叉树中编号大于 ⌊n/2⌋ 的结点都是叶子。n=1024 时非叶结点 ⌊1024/2⌋=512 个，叶子 = 1024−512 = 512。",
+  "score": 2
+}

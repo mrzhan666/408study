@@ -1,0 +1,38 @@
+{
+  "id": "DS-08-007",
+  "subject": "DS",
+  "chapterId": "DS-08",
+  "knowledgePointIds": [
+    "DS-08.8"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "外部排序"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "stem": "外部排序中，为了减少对外存（磁盘）的读写次数，通常采用的方法是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "改用快速排序"
+    },
+    {
+      "key": "B",
+      "text": "采用多路平衡归并"
+    },
+    {
+      "key": "C",
+      "text": "增大内存中记录数量"
+    },
+    {
+      "key": "D",
+      "text": "先做选择排序"
+    }
+  ],
+  "answer": "B",
+  "analysis": "外部排序瓶颈在磁盘 I/O。增加归并路数 k（多路平衡归并）可减少归并趟数，从而减少读写次数（配合败者树控制内部比较）。",
+  "score": 2
+}

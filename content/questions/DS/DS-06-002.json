@@ -1,0 +1,38 @@
+{
+  "id": "DS-06-002",
+  "subject": "DS",
+  "chapterId": "DS-06",
+  "knowledgePointIds": [
+    "DS-06.1"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "连通图"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "stem": "n 个顶点的连通无向图至少有（ ）条边。",
+  "options": [
+    {
+      "key": "A",
+      "text": "n"
+    },
+    {
+      "key": "B",
+      "text": "n − 1"
+    },
+    {
+      "key": "C",
+      "text": "n + 1"
+    },
+    {
+      "key": "D",
+      "text": "n(n−1)/2"
+    }
+  ],
+  "answer": "B",
+  "analysis": "连通无向图最少是一棵树，恰有 n−1 条边。",
+  "score": 2
+}

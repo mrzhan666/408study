@@ -1,0 +1,39 @@
+{
+  "id": "DS-04-001",
+  "subject": "DS",
+  "chapterId": "DS-04",
+  "knowledgePointIds": [
+    "DS-04.3"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "KMP",
+    "next 数组"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "stem": "模式串 P = \"abaabc\"（下标从 1 开始），采用 KMP 算法，其 next 数组（next[1] = 0）是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "0 1 1 2 2 3"
+    },
+    {
+      "key": "B",
+      "text": "0 1 2 2 3 1"
+    },
+    {
+      "key": "C",
+      "text": "0 1 1 2 3 4"
+    },
+    {
+      "key": "D",
+      "text": "1 1 1 2 2 3"
+    }
+  ],
+  "answer": "A",
+  "analysis": "按 next[j] 定义逐个求：next[1]=0；next[2]=1；next[3]=1（\"a\"≠\"b\"）；next[4]=2（p[1]=p[3]=\"a\"）；next[5]=2（p[1]=p[4]=\"a\"）；next[6]=3（\"ab\"=\"ab\"）。故为 0 1 1 2 2 3。",
+  "score": 2
+}

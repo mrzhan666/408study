@@ -1,0 +1,50 @@
+{
+  "id": "DS-05-101",
+  "subject": "DS",
+  "chapterId": "DS-05",
+  "knowledgePointIds": [
+    "DS-05.3"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "遍历重建",
+    "综合"
+  ],
+  "type": "comprehensive",
+  "difficulty": 4,
+  "stem": "已知某二叉树的前序遍历序列为 G B A D C F E，中序遍历序列为 A B D C G E F。",
+  "subQuestions": [
+    {
+      "label": "（1）",
+      "stem": "画出这棵二叉树。",
+      "score": 4,
+      "answer": "根为 G；G 的左孩子为 B、右孩子为 F；B 的左孩子为 A、右孩子为 D；D 的右孩子为 C；F 的左孩子为 E。",
+      "rubric": [
+        "正确确定根 G 与左右划分（2 分）",
+        "各子树形态完全正确（2 分）"
+      ]
+    },
+    {
+      "label": "（2）",
+      "stem": "写出该二叉树的后序遍历序列。",
+      "score": 4,
+      "answer": "A C D B E F G",
+      "rubric": [
+        "后序序列完全正确得 4 分，错一处扣 1 分"
+      ]
+    },
+    {
+      "label": "（3）",
+      "stem": "求该二叉树的高度（根结点所在层为第 1 层）。",
+      "score": 4,
+      "answer": "高度为 4（最长路径 G→B→D→C）。",
+      "rubric": [
+        "给出高度 4 得 3 分，说明最长路径再得 1 分"
+      ]
+    }
+  ],
+  "analysis": "前序首元素 G 为根，中序中 G 左侧 A B D C 属左子树、右侧 E F 属右子树，逐层递归即可唯一确定二叉树。",
+  "score": 12
+}

@@ -1,0 +1,38 @@
+{
+  "id": "DS-05-003",
+  "subject": "DS",
+  "chapterId": "DS-05",
+  "knowledgePointIds": [
+    "DS-05.3"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "遍历重建"
+  ],
+  "type": "single_choice",
+  "difficulty": 4,
+  "stem": "某二叉树的前序遍历为 A B D E C F，中序遍历为 D B E A F C，则其后序遍历为（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "D E B F C A"
+    },
+    {
+      "key": "B",
+      "text": "D E B C F A"
+    },
+    {
+      "key": "C",
+      "text": "A B D E C F"
+    },
+    {
+      "key": "D",
+      "text": "F E D C B A"
+    }
+  ],
+  "answer": "A",
+  "analysis": "前序首元素 A 为根；中序中 A 左侧 D B E 为左子树、右侧 F C 为右子树。递归重建得：根 A，左子树根 B（左 D 右 E），右子树根 C（左 F）。后序为 左(D E B) 右(F C) 根(A) = D E B F C A。",
+  "score": 2
+}

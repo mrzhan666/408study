@@ -1,0 +1,38 @@
+{
+  "id": "DS-05-010",
+  "subject": "DS",
+  "chapterId": "DS-05",
+  "knowledgePointIds": [
+    "DS-05.2"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "二叉树高度"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "stem": "具有 n（n > 1）个结点的二叉树，其最大高度和最小高度分别约为（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "n 与 ⌊log₂n⌋+1"
+    },
+    {
+      "key": "B",
+      "text": "n 与 ⌈log₂n⌉"
+    },
+    {
+      "key": "C",
+      "text": "⌊log₂n⌋+1 与 n"
+    },
+    {
+      "key": "D",
+      "text": "2ⁿ 与 n"
+    }
+  ],
+  "answer": "A",
+  "analysis": "退化成单支链时高度最大为 n；完全二叉树时高度最小为 ⌊log₂n⌋+1。",
+  "score": 2
+}

@@ -1,0 +1,38 @@
+{
+  "id": "DS-05-002",
+  "subject": "DS",
+  "chapterId": "DS-05",
+  "knowledgePointIds": [
+    "DS-05.2"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "二叉树性质"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "stem": "任意一棵二叉树中，若度为 2 的结点个数为 n2，度为 1 的结点个数为 n1，则叶子结点个数 n0 =（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "n2 + 1"
+    },
+    {
+      "key": "B",
+      "text": "n2 − 1"
+    },
+    {
+      "key": "C",
+      "text": "n1 + 1"
+    },
+    {
+      "key": "D",
+      "text": "n1 + n2"
+    }
+  ],
+  "answer": "A",
+  "analysis": "二叉树性质：n0 = n2 + 1，与 n1 无关。由结点数 = 分支数 + 1（n0+n1+n2 = n1+2n2+1）推得。",
+  "score": 2
+}

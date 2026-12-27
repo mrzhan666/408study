@@ -1,0 +1,38 @@
+{
+  "id": "DS-08-004",
+  "subject": "DS",
+  "chapterId": "DS-08",
+  "knowledgePointIds": [
+    "DS-08.4"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "堆"
+  ],
+  "type": "single_choice",
+  "difficulty": 4,
+  "stem": "下列关键字序列中，构成大顶堆（最大堆）的是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "16 14 10 8 7 9 4"
+    },
+    {
+      "key": "B",
+      "text": "16 14 10 18 7 9 4"
+    },
+    {
+      "key": "C",
+      "text": "16 14 20 8 7 9 4"
+    },
+    {
+      "key": "D",
+      "text": "8 14 10 16 7 9 4"
+    }
+  ],
+  "answer": "A",
+  "analysis": "按完全二叉树父子关系检验：A 中每个父结点都 ≥ 其孩子，是合法大顶堆。B 中 14<18、C 中 16<20、D 中 8<14 均违反堆性质。",
+  "score": 2
+}

@@ -1,0 +1,38 @@
+{
+  "id": "DS-06-007",
+  "subject": "DS",
+  "chapterId": "DS-06",
+  "knowledgePointIds": [
+    "DS-06.6"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "拓扑排序"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "stem": "有向无环图的边集为 {A→B, A→C, B→D, C→D}，下列是该图一个合法拓扑序列的是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "A B C D"
+    },
+    {
+      "key": "B",
+      "text": "A C D B"
+    },
+    {
+      "key": "C",
+      "text": "B A C D"
+    },
+    {
+      "key": "D",
+      "text": "A D B C"
+    }
+  ],
+  "answer": "A",
+  "analysis": "拓扑序要求每条边起点在终点之前。A B C D 满足全部约束；B、C、D 选项中 D 或 B 出现在其前驱之前，非法。",
+  "score": 2
+}

@@ -1,0 +1,38 @@
+{
+  "id": "DS-06-006",
+  "subject": "DS",
+  "chapterId": "DS-06",
+  "knowledgePointIds": [
+    "DS-06.5"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "最短路径"
+  ],
+  "type": "single_choice",
+  "difficulty": 4,
+  "stem": "有向带权图边集为 {A→B=2, A→C=5, B→C=2, B→D=6, C→D=1}，从 A 到 D 的最短路径长度为（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "4"
+    },
+    {
+      "key": "B",
+      "text": "5"
+    },
+    {
+      "key": "C",
+      "text": "6"
+    },
+    {
+      "key": "D",
+      "text": "7"
+    }
+  ],
+  "answer": "B",
+  "analysis": "Dijkstra：dist(B)=2，dist(C)=min(5, 2+2)=4，dist(D)=min(2+6, 4+1)=5。最短路径 A→B→C→D = 5。",
+  "score": 2
+}

@@ -1,0 +1,38 @@
+{
+  "id": "DS-05-006",
+  "subject": "DS",
+  "chapterId": "DS-05",
+  "knowledgePointIds": [
+    "DS-05.6"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "哈夫曼编码"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "stem": "关于哈夫曼编码，下列说法正确的是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "任一字符的编码都不是另一字符编码的前缀"
+    },
+    {
+      "key": "B",
+      "text": "所有字符的编码长度相同"
+    },
+    {
+      "key": "C",
+      "text": "出现频率越高的字符编码越长"
+    },
+    {
+      "key": "D",
+      "text": "哈夫曼编码是唯一的"
+    }
+  ],
+  "answer": "A",
+  "analysis": "哈夫曼编码是前缀码，任一编码不会是其他编码的前缀，故可无歧义地译码。频率越高编码越短；编码不唯一（左右子树交换可得不同方案）。",
+  "score": 2
+}

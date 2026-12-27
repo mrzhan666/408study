@@ -1,0 +1,38 @@
+{
+  "id": "DS-05-009",
+  "subject": "DS",
+  "chapterId": "DS-05",
+  "knowledgePointIds": [
+    "DS-05.8"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "二叉排序树"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "stem": "对一棵二叉排序树（BST）进行（ ）遍历，可以得到一个关键字递增有序序列。",
+  "options": [
+    {
+      "key": "A",
+      "text": "前序"
+    },
+    {
+      "key": "B",
+      "text": "中序"
+    },
+    {
+      "key": "C",
+      "text": "后序"
+    },
+    {
+      "key": "D",
+      "text": "层次"
+    }
+  ],
+  "answer": "B",
+  "analysis": "二叉排序树的中序遍历按左—根—右访问，恰好得到递增有序序列，这是 BST 的基本性质。",
+  "score": 2
+}

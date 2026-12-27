@@ -1,0 +1,38 @@
+{
+  "id": "DS-04-003",
+  "subject": "DS",
+  "chapterId": "DS-04",
+  "knowledgePointIds": [
+    "DS-04.3"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "KMP"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "stem": "与朴素模式匹配相比，KMP 算法的主要优点是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "主串的指针不需要回溯"
+    },
+    {
+      "key": "B",
+      "text": "模式串的指针不需要回溯"
+    },
+    {
+      "key": "C",
+      "text": "不需要计算 next 数组"
+    },
+    {
+      "key": "D",
+      "text": "匹配时间复杂度降为 O(1)"
+    }
+  ],
+  "answer": "A",
+  "analysis": "KMP 利用已匹配信息，失配时只回退模式串指针、主串指针 i 始终不回溯，从而把最坏时间复杂度从 O(n×m) 降到 O(n+m)。",
+  "score": 2
+}

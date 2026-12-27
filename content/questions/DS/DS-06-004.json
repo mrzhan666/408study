@@ -1,0 +1,38 @@
+{
+  "id": "DS-06-004",
+  "subject": "DS",
+  "chapterId": "DS-06",
+  "knowledgePointIds": [
+    "DS-06.3"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "DFS"
+  ],
+  "type": "single_choice",
+  "difficulty": 4,
+  "stem": "无向图的边集为 {(A,B),(A,C),(B,D),(C,D),(D,E)}，从顶点 A 出发进行深度优先遍历（访问邻接点时按字母序），得到的遍历序列是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "A B C D E"
+    },
+    {
+      "key": "B",
+      "text": "A B D C E"
+    },
+    {
+      "key": "C",
+      "text": "A C D B E"
+    },
+    {
+      "key": "D",
+      "text": "A B D E C"
+    }
+  ],
+  "answer": "B",
+  "analysis": "A→B→D，D 的邻接点按序 B(已访)、C、E，先 C；C 的邻接 A、D 均已访问，回溯到 D 再访 E。序列 A B D C E。",
+  "score": 2
+}

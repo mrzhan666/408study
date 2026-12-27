@@ -1,0 +1,38 @@
+{
+  "id": "DS-07-005",
+  "subject": "DS",
+  "chapterId": "DS-07",
+  "knowledgePointIds": [
+    "DS-07.5"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "B 树"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "stem": "一棵 m 阶 B 树中，除根结点外的每个非叶结点至少有（ ）棵子树。",
+  "options": [
+    {
+      "key": "A",
+      "text": "⌈m/2⌉"
+    },
+    {
+      "key": "B",
+      "text": "⌊m/2⌋"
+    },
+    {
+      "key": "C",
+      "text": "m − 1"
+    },
+    {
+      "key": "D",
+      "text": "m"
+    }
+  ],
+  "answer": "A",
+  "analysis": "m 阶 B 树规定：除根外每个非叶结点至少 ⌈m/2⌉ 棵子树（即至少 ⌈m/2⌉−1 个关键字）。",
+  "score": 2
+}

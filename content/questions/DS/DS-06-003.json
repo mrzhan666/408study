@@ -1,0 +1,38 @@
+{
+  "id": "DS-06-003",
+  "subject": "DS",
+  "chapterId": "DS-06",
+  "knowledgePointIds": [
+    "DS-06.2"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "邻接矩阵"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "stem": "采用邻接矩阵存储有向图（n 个顶点），求顶点 v 的所有出边邻接点所需的时间为（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "O(1)"
+    },
+    {
+      "key": "B",
+      "text": "O(n)"
+    },
+    {
+      "key": "C",
+      "text": "O(e)"
+    },
+    {
+      "key": "D",
+      "text": "O(n + e)"
+    }
+  ],
+  "answer": "B",
+  "analysis": "邻接矩阵需扫描 v 对应的一整行（n 个元素）才能找出所有出边，时间 O(n)。",
+  "score": 2
+}

@@ -1,0 +1,38 @@
+{
+  "id": "DS-06-005",
+  "subject": "DS",
+  "chapterId": "DS-06",
+  "knowledgePointIds": [
+    "DS-06.4"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "最小生成树"
+  ],
+  "type": "single_choice",
+  "difficulty": 4,
+  "stem": "带权无向图的边集为 {AB=1, BC=2, CD=3, AD=4, AC=5, BD=6}，其最小生成树各边权值之和为（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "6"
+    },
+    {
+      "key": "B",
+      "text": "7"
+    },
+    {
+      "key": "C",
+      "text": "8"
+    },
+    {
+      "key": "D",
+      "text": "10"
+    }
+  ],
+  "answer": "A",
+  "analysis": "Kruskal 按权升序：取 AB(1)、BC(2)、CD(3) 已连通 4 个顶点，AD(4) 及之后均成环舍去。MST 权值和 = 1+2+3 = 6。",
+  "score": 2
+}

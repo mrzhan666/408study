@@ -1,0 +1,39 @@
+{
+  "id": "DS-05-005",
+  "subject": "DS",
+  "chapterId": "DS-05",
+  "knowledgePointIds": [
+    "DS-05.6"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "哈夫曼树",
+    "WPL"
+  ],
+  "type": "single_choice",
+  "difficulty": 4,
+  "stem": "以 {1, 2, 3, 4, 5, 6} 为叶子权值构造哈夫曼树，其带权路径长度 WPL 为（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "45"
+    },
+    {
+      "key": "B",
+      "text": "48"
+    },
+    {
+      "key": "C",
+      "text": "51"
+    },
+    {
+      "key": "D",
+      "text": "54"
+    }
+  ],
+  "answer": "C",
+  "analysis": "依次合并最小两权：1+2=3，3+3=6，4+5=9，6+6=12，9+12=21。WPL = 各内部结点之和 = 3+6+9+12+21 = 51。",
+  "score": 2
+}

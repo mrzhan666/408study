@@ -1,0 +1,38 @@
+{
+  "id": "DS-04-004",
+  "subject": "DS",
+  "chapterId": "DS-04",
+  "knowledgePointIds": [
+    "DS-04.3"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "KMP"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "stem": "用 KMP 算法对长度为 n 的主串和长度为 m 的模式串进行匹配，最坏情况下的时间复杂度为（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "O(n×m)"
+    },
+    {
+      "key": "B",
+      "text": "O(n+m)"
+    },
+    {
+      "key": "C",
+      "text": "O(n)"
+    },
+    {
+      "key": "D",
+      "text": "O(m)"
+    }
+  ],
+  "answer": "B",
+  "analysis": "求 next 数组 O(m)，匹配过程主串指针只前进 O(n)，合计 O(n+m)。",
+  "score": 2
+}

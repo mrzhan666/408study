@@ -1,0 +1,39 @@
+{
+  "id": "DS-07-001",
+  "subject": "DS",
+  "chapterId": "DS-07",
+  "knowledgePointIds": [
+    "DS-07.1"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "顺序查找",
+    "ASL"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "stem": "在长度为 n 的线性表中进行顺序查找，查找每个元素的概率相等，则查找成功的平均查找长度 ASL =（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "n"
+    },
+    {
+      "key": "B",
+      "text": "(n + 1) / 2"
+    },
+    {
+      "key": "C",
+      "text": "n / 2"
+    },
+    {
+      "key": "D",
+      "text": "log₂n"
+    }
+  ],
+  "answer": "B",
+  "analysis": "第 i 个元素需比较 i 次，ASL = (1+2+…+n)/n = (n+1)/2。",
+  "score": 2
+}

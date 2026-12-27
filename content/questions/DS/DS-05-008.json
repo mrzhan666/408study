@@ -1,0 +1,39 @@
+{
+  "id": "DS-05-008",
+  "subject": "DS",
+  "chapterId": "DS-05",
+  "knowledgePointIds": [
+    "DS-05.9"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "AVL",
+    "旋转"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "stem": "依次将 10、20、30 插入一棵初始为空的平衡二叉树（AVL），插入完成后根结点的值为（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "10"
+    },
+    {
+      "key": "B",
+      "text": "20"
+    },
+    {
+      "key": "C",
+      "text": "30"
+    },
+    {
+      "key": "D",
+      "text": "无法确定"
+    }
+  ],
+  "answer": "B",
+  "analysis": "插入 10、20、30 后在结点 10 处出现 RR 型失衡，做一次左旋，20 上升为根，10 为其左孩子，30 为其右孩子。根为 20。",
+  "score": 2
+}

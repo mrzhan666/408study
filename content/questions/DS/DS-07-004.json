@@ -1,0 +1,39 @@
+{
+  "id": "DS-07-004",
+  "subject": "DS",
+  "chapterId": "DS-07",
+  "knowledgePointIds": [
+    "DS-07.6"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "散列",
+    "ASL"
+  ],
+  "type": "single_choice",
+  "difficulty": 4,
+  "stem": "散列表地址 0..6，散列函数 H(key) = key mod 7，用线性探测法处理冲突，依次插入 8、15、10，则查找成功的平均查找长度 ASL =（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "4/3"
+    },
+    {
+      "key": "B",
+      "text": "1"
+    },
+    {
+      "key": "C",
+      "text": "5/3"
+    },
+    {
+      "key": "D",
+      "text": "2"
+    }
+  ],
+  "answer": "A",
+  "analysis": "8→H=1（1 次）；15→H=1 冲突，探到 2（2 次）；10→H=3（1 次）。ASL = (1+2+1)/3 = 4/3。",
+  "score": 2
+}
