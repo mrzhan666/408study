@@ -18,6 +18,7 @@ import { isValidIsoDate } from '../lib/time'
 import { Card } from '../components/ui/Card'
 import { Button } from '../components/ui/Button'
 import { SegmentedControl } from '../components/ui/SegmentedControl'
+import { SyncSection } from '../components/settings/SyncSection'
 import { cn } from '../lib/cn'
 
 const inputClass =
@@ -275,6 +276,9 @@ export default function SettingsPage() {
       <AppearanceSection />
       <StorageSection />
       <BackupSection />
+      <Section title="多设备同步（GitHub Gist）" description="把数据同步到一个私密 Gist，在手机和电脑之间保持一致。">
+        <SyncSection />
+      </Section>
     </div>
   )
 }
