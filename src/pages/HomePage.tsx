@@ -6,12 +6,16 @@ import { SUBJECTS } from '../data/subjects'
 import { useSettings } from '../db/settings'
 import { useKpStatusList, type KpMasteryStatus } from '../db/kpStatus'
 import { useAttempts } from '../db/attempts'
+import { useExamResults } from '../db/exams'
 import { useQuestionBank } from '../db/questions'
+import { useReviewSchedules } from '../db/reviews'
 import { countdownLabel, daysUntil, formatDateCN } from '../lib/countdown'
 import { summarizeProgress } from '../lib/progress'
 import { accuracyPercent, summarizeAttempts } from '../lib/practice'
-import { toDateKey, todayKey } from '../lib/time'
+import { isReviewDue } from '../lib/review'
+import { formatDateTime, toDateKey, todayKey } from '../lib/time'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
+import { Badge } from '../components/ui/Badge'
 import { buttonVariants } from '../components/ui/Button'
 import { Card, CardBody, CardHeader, CardTitle } from '../components/ui/Card'
 import { ProgressBar } from '../components/ui/ProgressBar'
@@ -31,6 +35,8 @@ export default function HomePage() {
   const statusList = useKpStatusList()
   const bank = useQuestionBank()
   const attempts = useAttempts()
+  const schedules = useReviewSchedules()
+  const examResults = useExamResults()
 
   const days = daysUntil(settings.examDate)
   const lastKp = settings.lastKpId ? getKp(settings.lastKpId) : null
@@ -48,6 +54,13 @@ export default function HomePage() {
   const today = { count: todayList.length, correct: todayList.filter((a) => a.isCorrect).length }
   const todayAccuracy = accuracyPercent(today.correct, today.count)
   const wrongCount = useMemo(() => (attempts ? [...summarizeAttempts(attempts).values()].filter((s) => s.wrong > 0).length : 0), [attempts])
+
+  // 错题本里今天到期的复习、最近一次模考
+  const now = Date.now()
+  const liveSchedules = (schedules ?? []).filter((s) => bank?.byId.has(s.questionId))
+  const scheduleCount = liveSchedules.length
+  const dueCount = liveSchedules.filter((s) => isReviewDue(s.nextReviewAt, now)).length
+  const latestExam = examResults?.[0]
 
   return (
     <div className="grid gap-5 lg:grid-cols-3">
@@ -187,11 +200,26 @@ export default function HomePage() {
           <CardBody className="space-y-3 pt-3">
             <div className="flex items-center justify-between">
               <span className="text-sm text-zinc-700 dark:text-zinc-300">待复习</span>
-              <span className="text-sm font-semibold tabular-nums text-zinc-900 dark:text-zinc-50">0 题</span>
+              <span className="text-sm font-semibold tabular-nums text-zinc-900 dark:text-zinc-50">{dueCount} 题</span>
             </div>
-            <p className="text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
-              错题本上线后，这里会显示今天到期的错题复习任务；学习计划上线后可在这里打卡今日任务。
-            </p>
+            <div className="flex items-center justify-between">
+              <span className="text-sm text-zinc-700 dark:text-zinc-300">错题本</span>
+              <span className="text-sm font-semibold tabular-nums text-zinc-900 dark:text-zinc-50">{scheduleCount} 题</span>
+            </div>
+            <div className="flex gap-2 pt-1">
+              <Link
+                to={dueCount > 0 ? '/review' : '/mistakes'}
+                className={buttonVariants(dueCount > 0 ? 'accent' : 'secondary', 'md', 'flex-1')}
+              >
+                <RotateCcw className="size-4" aria-hidden="true" />
+                {dueCount > 0 ? `复习 ${dueCount} 题` : '查看错题本'}
+              </Link>
+              <Link to="/exam" className={buttonVariants('secondary', 'md', 'flex-1')}>
+                <Timer className="size-4" aria-hidden="true" />
+                真题模考
+              </Link>
+            </div>
+            <p className="text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">错题按 1 / 3 / 7 / 15 / 30 天安排复习，到期后在这里提醒。学习计划上线后可在这里打卡今日任务。</p>
           </CardBody>
         </Card>
 
@@ -200,10 +228,28 @@ export default function HomePage() {
             <CardTitle>最近模考</CardTitle>
           </CardHeader>
           <CardBody className="pt-3">
-            <div className="flex items-center gap-3 text-zinc-500 dark:text-zinc-400">
-              <Timer className="size-5 shrink-0" aria-hidden="true" />
-              <p className="text-sm leading-relaxed">暂无模考记录。真题模考上线并导入真题后，这里会显示最近一次成绩。</p>
-            </div>
+            {latestExam ? (
+              <Link to={`/exam/result/${encodeURIComponent(latestExam.id)}`} className="block rounded-lg p-2 -m-2 transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-subject dark:hover:bg-zinc-800">
+                <p className="truncate text-sm font-medium text-zinc-900 dark:text-zinc-100">{latestExam.paperName}</p>
+                <p className="mt-1 flex items-baseline gap-2">
+                  <span className="text-2xl font-bold tabular-nums text-zinc-900 dark:text-zinc-50">
+                    {latestExam.totalScore}
+                    <span className="ml-1 text-sm font-normal text-zinc-500 dark:text-zinc-400">/ {latestExam.detail.paper.totalScore} 分</span>
+                  </span>
+                  {latestExam.detail.status === 'grading' && (
+                    <Badge tone="orange" className="align-middle">
+                      待自评
+                    </Badge>
+                  )}
+                </p>
+                <p className="mt-1 text-xs tabular-nums text-zinc-500 dark:text-zinc-400">{formatDateTime(latestExam.finishedAt)}</p>
+              </Link>
+            ) : (
+              <div className="flex items-center gap-3 text-zinc-500 dark:text-zinc-400">
+                <Timer className="size-5 shrink-0" aria-hidden="true" />
+                <p className="text-sm leading-relaxed">暂无模考记录。可以先做一套单元测验，或导入真题后开始模考。</p>
+              </div>
+            )}
           </CardBody>
         </Card>
       </div>

@@ -28,6 +28,8 @@ export interface PracticeSessionData {
   /** 这一组练习的分组 id，写在每条作答记录上 */
   groupId: string
   startedAt: number
+  /** practice 普通刷题（缺省）；review 错题复习：答对会推进错题本的复习轮次 */
+  mode?: 'practice' | 'review'
 }
 
 interface AttemptResult {
@@ -112,6 +114,7 @@ export function ReportBox({ questionId, onClose }: { questionId: string; onClose
 function AttemptCard({
   question,
   last,
+  lastLabel,
   favorite,
   onToggleFavorite,
   onDone,
@@ -119,6 +122,8 @@ function AttemptCard({
 }: {
   question: Question
   last: boolean
+  /** 最后一题做完后按钮上的文字 */
+  lastLabel: string
   favorite: boolean
   onToggleFavorite: () => void
   onDone: (result: AttemptResult, detail: AttemptDetail) => void
@@ -258,7 +263,7 @@ function AttemptCard({
             }
           />
           <div className="flex justify-end">
-            <Button onClick={onNext}>{last ? '查看本组小结' : '下一题'}</Button>
+            <Button onClick={onNext}>{last ? lastLabel : '下一题'}</Button>
           </div>
         </div>
       )}
@@ -287,12 +292,13 @@ export function PracticeSession({
   const total = session.questions.length
   const question = session.questions[index]
   const correct = answers.filter((a) => a.isCorrect).length
+  const reviewing = session.mode === 'review'
 
   if (!question) return null
 
   const handleDone = (q: Question, result: AttemptResult, detail: AttemptDetail) => {
     setAnswers((list) => [...list, { questionId: q.id, ...result }])
-    // 写入作答记录并更新知识点掌握度；失败不影响继续做题
+    // 写入作答记录并更新知识点掌握度与错题本的复习计划；失败不影响继续做题
     void recordAttempt({
       questionId: q.id,
       userAnswer: detail.userAnswer,
@@ -301,7 +307,7 @@ export function PracticeSession({
       score: result.score,
       maxScore: result.maxScore,
       durationSec: result.durationSec,
-      mode: 'practice',
+      mode: session.mode ?? 'practice',
       sessionGroupId: session.groupId,
       knowledgePointIds: q.knowledgePointIds,
     }).catch(() => undefined)
@@ -317,16 +323,16 @@ export function PracticeSession({
       <div className="rounded-xl border border-zinc-200 bg-white px-5 py-3 dark:border-zinc-800 dark:bg-zinc-900">
         <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
           <p className="font-medium tabular-nums text-zinc-900 dark:text-zinc-100">
-            第 {index + 1} / {total} 题
+            第 {index + 1} / {total} 题{reviewing && <span className="ml-2 font-normal text-zinc-500 dark:text-zinc-400">错题复习</span>}
           </p>
           <p className="text-zinc-500 tabular-nums dark:text-zinc-400" aria-live="polite">
             已答 {answers.length} · 做对 {correct}
           </p>
           <Button variant="ghost" size="sm" onClick={() => (answers.length === 0 ? onQuit() : onFinish(answers))}>
-            结束练习
+            {reviewing ? '结束复习' : '结束练习'}
           </Button>
         </div>
-        <ProgressBar className="mt-2" value={index} max={total} label="本组进度" />
+        <ProgressBar className="mt-2" value={index} max={total} label={reviewing ? '复习进度' : '本组进度'} />
       </div>
 
       <div
@@ -337,6 +343,7 @@ export function PracticeSession({
         <AttemptCard
           question={question}
           last={index + 1 >= total}
+          lastLabel={reviewing ? '查看复习小结' : '查看本组小结'}
           favorite={favorites.has(question.id)}
           onToggleFavorite={() => onToggleFavorite(question.id)}
           onDone={(result, detail) => handleDone(question, result, detail)}

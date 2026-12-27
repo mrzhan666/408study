@@ -4,6 +4,8 @@ import type {
   Difficulty,
   Importance,
   KnowledgePoint,
+  Paper,
+  PaperSection,
   Question,
   QuestionOption,
   QuestionSource,
@@ -303,4 +305,101 @@ export function validateQuestion(raw: unknown, ctx?: QuestionRefContext): Questi
 /** 严格版：有任何不合法之处就返回 null（用于内置题库文件） */
 export function parseQuestion(raw: unknown): Question | null {
   return validateQuestion(raw).question
+}
+
+// ── 试卷 ──────────────────────────────────────────────────────────────────
+
+export interface PaperValidation {
+  paper: Paper | null
+  /** 用中文写的错误说明，可直接展示给用户 */
+  errors: string[]
+}
+
+/**
+ * 校验一份试卷，兼容几种写法：
+ * - `year` 缺省为 null（非真题）；真题填年份，1990–2100 的整数；
+ * - `durationMinutes` 缺省为 180；
+ * - `totalScore` 缺省时取各题分数之和。
+ * 传入 questionInfo（题目 id → 类型与分值）时会进一步检查：引用的题目存在、类型与所在部分一致、分数之和等于总分。
+ */
+export function validatePaper(raw: unknown, questionInfo?: ReadonlyMap<string, { type: QuestionType; score: number }>): PaperValidation {
+  if (!isRecord(raw)) return { paper: null, errors: ['试卷必须是一个 JSON 对象'] }
+
+  const errors: string[] = []
+  const fail = (field: string, message: string) => errors.push(`${field}：${message}`)
+
+  let id = ''
+  if (typeof raw.id !== 'string' || !QUESTION_ID.test(raw.id)) fail('id', '必填，以字母或数字开头，只能包含字母、数字、点、下划线、短横线')
+  else id = raw.id
+
+  let name = ''
+  if (!isNonEmpty(raw.name)) fail('name', '试卷名称不能为空')
+  else name = raw.name
+
+  let year: number | null = null
+  if (raw.year !== undefined && raw.year !== null) {
+    if (typeof raw.year === 'number' && Number.isInteger(raw.year) && raw.year >= 1990 && raw.year <= 2100) year = raw.year
+    else fail('year', '真题年份应为 1990–2100 的整数，不是真题就填 null')
+  }
+
+  const duration = raw.durationMinutes ?? 180
+  if (!(typeof duration === 'number' && Number.isInteger(duration) && duration > 0 && duration <= 600)) {
+    fail('durationMinutes', '应为 1–600 的整数（分钟）')
+  }
+
+  // ── 各部分 ──
+  const sections: PaperSection[] = []
+  const seen = new Set<string>()
+  let sum = 0
+  if (!Array.isArray(raw.sections) || raw.sections.length === 0) {
+    fail('sections', '试卷至少要有一个部分（单选题 / 综合题）')
+  } else {
+    raw.sections.forEach((section, index) => {
+      if (!isRecord(section) || !isQuestionType(section.type)) {
+        fail('sections', `第 ${index + 1} 个部分的 type 应为 single_choice 或 comprehensive`)
+        return
+      }
+      if (!isStringArray(section.questionIds) || section.questionIds.length === 0) {
+        fail('sections', `第 ${index + 1} 个部分的 questionIds 应为非空的题目 id 数组`)
+        return
+      }
+      for (const questionId of section.questionIds) {
+        if (seen.has(questionId)) {
+          fail('sections', `题目重复出现：${questionId}`)
+          continue
+        }
+        seen.add(questionId)
+        const info = questionInfo?.get(questionId)
+        if (questionInfo && !info) fail('sections', `题目不存在：${questionId}`)
+        else if (info) {
+          if (info.type !== section.type) fail('sections', `题目 ${questionId} 是${info.type === 'single_choice' ? '单选题' : '综合题'}，不能放在这个部分`)
+          sum += info.score
+        }
+      }
+      sections.push({ type: section.type, questionIds: [...section.questionIds] })
+    })
+  }
+
+  // ── 总分 ──
+  let totalScore = 0
+  if (raw.totalScore === undefined) {
+    if (questionInfo) totalScore = sum
+    else fail('totalScore', '请填写试卷总分')
+  } else if (!(typeof raw.totalScore === 'number' && raw.totalScore > 0)) {
+    fail('totalScore', '应为正数')
+  } else {
+    totalScore = raw.totalScore
+    if (questionInfo && errors.length === 0 && totalScore !== sum) fail('totalScore', `各题分数之和为 ${sum}，与总分 ${totalScore} 不一致`)
+  }
+
+  const paper: Paper | null =
+    errors.length === 0 && typeof duration === 'number'
+      ? { id, name, year, durationMinutes: duration, totalScore, sections }
+      : null
+  return { paper, errors }
+}
+
+/** 严格版：有任何不合法之处就返回 null（用于内置试卷文件） */
+export function parsePaper(raw: unknown, questionInfo?: ReadonlyMap<string, { type: QuestionType; score: number }>): Paper | null {
+  return validatePaper(raw, questionInfo).paper
 }

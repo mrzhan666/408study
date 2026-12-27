@@ -31,8 +31,8 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { to: '/learn', label: '知识体系', icon: BookOpen },
   { to: '/practice', label: '刷题', icon: PencilLine },
   { to: '/questions', label: '题库', icon: LibraryBig },
-  { to: '/exam', label: '真题模考', icon: Timer, milestone: 'M3', description: '180 分钟限时模考，自动判分并生成成绩报告。真题由你在内容管理中导入。' },
-  { to: '/mistakes', label: '错题本', icon: NotebookPen, milestone: 'M3', description: '错题自动收录，按 1 / 3 / 7 / 15 / 30 天的间隔安排复习。' },
+  { to: '/exam', label: '真题模考', icon: Timer },
+  { to: '/mistakes', label: '错题本', icon: NotebookPen },
   { to: '/stats', label: '学习数据', icon: ChartColumn, milestone: 'M4', description: '做题量、正确率、四科掌握度、趋势与热力图。' },
   { to: '/plan', label: '学习计划', icon: CalendarDays, milestone: 'M4', description: '基础 / 强化 / 冲刺三阶段，每周任务与今日打卡。' },
   { to: '/cheatsheet', label: '速查与背诵', icon: Layers, milestone: 'M4', description: '公式与结论速查表，以及可翻转的背诵卡片。' },
@@ -53,7 +53,7 @@ export const MOBILE_TABS: readonly NavItem[] = [
 /** "我的"页面里的入口 */
 export const MORE_ITEMS: readonly NavItem[] = [
   { to: '/questions', label: '题库', icon: LibraryBig },
-  { to: '/mistakes', label: '错题本', icon: NotebookPen, milestone: 'M3' },
+  { to: '/mistakes', label: '错题本', icon: NotebookPen },
   { to: '/stats', label: '学习数据', icon: ChartColumn, milestone: 'M4' },
   { to: '/plan', label: '学习计划', icon: CalendarDays, milestone: 'M4' },
   { to: '/cheatsheet', label: '速查与背诵', icon: Layers, milestone: 'M4' },

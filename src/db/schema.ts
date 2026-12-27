@@ -1,5 +1,5 @@
 import Dexie, { type Table } from 'dexie'
-import type { Question } from '../data/types'
+import type { Paper, Question } from '../data/types'
 
 /**
  * 学习数据的类型与 IndexedDB 表定义（Dexie）。
@@ -134,14 +134,46 @@ export interface FlashcardState extends Synced {
   nextReviewAt: number | null
 }
 
+/** 用户导入的试卷（真题只能以这种方式进入网站） */
+export interface UserPaperRecord extends Synced {
+  id: string
+  paper: Paper
+}
+
+/** 一次模考中某道题的作答：单选题为所选选项，综合题为写下的文字 */
+export interface ExamAnswer {
+  /** 单选题：所选选项的 key */
+  chosen: string | null
+  /** 综合题：自己写下的作答 */
+  text: string | null
+}
+
+/** 一次模考的详细情况（ExamResult.detail） */
+export interface ExamDetail {
+  /** grading：综合题还没自评完；done：成绩已确定 */
+  status: 'grading' | 'done'
+  startedAt: number
+  /** 交卷时试卷的快照：之后试卷被修改或删除，成绩报告仍可查看 */
+  paper: Paper
+  /** 题目 id → 作答 */
+  answers: Record<string, ExamAnswer>
+  /** 综合题 id → { 小问 label: 自评 } */
+  ratings: Record<string, Record<string, SelfRating>>
+  /** 时间到了自动交卷 */
+  autoSubmitted: boolean
+}
+
 /** 一次模考的成绩报告 */
 export interface ExamResult extends Synced {
   id: string
   paperId: string
+  /** 试卷名称快照，方便在列表里显示 */
+  paperName: string
   finishedAt: number
   durationSec: number
+  /** 已判分题目得分之和；综合题自评后更新 */
   totalScore: number
-  detail: Record<string, unknown>
+  detail: ExamDetail
 }
 
 /** 删除墓碑：key 为 "表名:主键"；deletedAt 与 updatedAt 相同，同步时按 updatedAt 合并 */
@@ -179,6 +211,7 @@ export class K408Database extends Dexie {
   plan!: Table<PlanItem, string>
   flashcardStates!: Table<FlashcardState, string>
   examResults!: Table<ExamResult, string>
+  userPapers!: Table<UserPaperRecord, string>
   tombstones!: Table<Tombstone, string>
   syncState!: Table<SyncState, string>
   aiThreads!: Table<AiThread, string>
@@ -203,6 +236,10 @@ export class K408Database extends Dexie {
       tombstones: 'key',
       syncState: 'id',
       aiThreads: 'id',
+    })
+    // v2（M3）：用户导入的试卷
+    this.version(2).stores({
+      userPapers: 'id',
     })
   }
 }

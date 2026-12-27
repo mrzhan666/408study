@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseChapter, parseKnowledgePoint, parseQuestion, validateQuestion, type QuestionRefContext } from './validate'
+import { parseChapter, parseKnowledgePoint, parsePaper, parseQuestion, validatePaper, validateQuestion, type QuestionRefContext } from './validate'
 
 const validKp = {
   id: 'DS-03.2',
@@ -185,5 +185,70 @@ describe('validateQuestion', () => {
   it('parseQuestion：合法时返回题目，否则返回 null', () => {
     expect(parseQuestion(validSingle)).toEqual(validSingle)
     expect(parseQuestion({ ...validSingle, answer: 'Z' })).toBeNull()
+  })
+})
+
+describe('validatePaper', () => {
+  const validPaper = {
+    id: 'DS-unit-01',
+    name: '数据结构 第 1–3 章 单元测验',
+    year: null,
+    durationMinutes: 60,
+    totalScore: 16,
+    sections: [
+      { type: 'single_choice', questionIds: ['q1', 'q2', 'q3'] },
+      { type: 'comprehensive', questionIds: ['q4'] },
+    ],
+  }
+  const questionInfo = new Map<string, { type: 'single_choice' | 'comprehensive'; score: number }>([
+    ['q1', { type: 'single_choice', score: 2 }],
+    ['q2', { type: 'single_choice', score: 2 }],
+    ['q3', { type: 'single_choice', score: 2 }],
+    ['q4', { type: 'comprehensive', score: 10 }],
+  ])
+
+  it('合法的试卷原样通过；年份、时长缺省时有默认值', () => {
+    expect(parsePaper(validPaper)).toEqual(validPaper)
+    const { year: _year, durationMinutes: _duration, ...minimal } = validPaper
+    expect(validatePaper(minimal).paper).toEqual({ ...minimal, year: null, durationMinutes: 180 })
+    expect(parsePaper({ ...validPaper, year: 2020 })?.year).toBe(2020)
+  })
+
+  it('不合法的字段逐条用中文说明', () => {
+    expect(validatePaper({ ...validPaper, id: 'bad id!', name: '', year: '2020', durationMinutes: 0, totalScore: -1 }).errors).toEqual([
+      'id：必填，以字母或数字开头，只能包含字母、数字、点、下划线、短横线',
+      'name：试卷名称不能为空',
+      'year：真题年份应为 1990–2100 的整数，不是真题就填 null',
+      'durationMinutes：应为 1–600 的整数（分钟）',
+      'totalScore：应为正数',
+    ])
+    expect(validatePaper('nope').errors).toEqual(['试卷必须是一个 JSON 对象'])
+    expect(validatePaper({ ...validPaper, sections: [] }).errors).toEqual(['sections：试卷至少要有一个部分（单选题 / 综合题）'])
+    expect(validatePaper({ ...validPaper, sections: [{ type: 'essay', questionIds: ['q1'] }] }).errors).toEqual([
+      'sections：第 1 个部分的 type 应为 single_choice 或 comprehensive',
+    ])
+    expect(validatePaper({ ...validPaper, sections: [{ type: 'single_choice', questionIds: [] }] }).errors).toEqual([
+      'sections：第 1 个部分的 questionIds 应为非空的题目 id 数组',
+    ])
+    // 没有 totalScore 也没有题目信息时无法推断
+    const { totalScore: _total, ...noTotal } = validPaper
+    expect(validatePaper(noTotal).errors).toEqual(['totalScore：请填写试卷总分'])
+  })
+
+  it('传入题目信息时：检查题目是否存在、类型是否匹配、分数之和是否等于总分；总分缺省时取分数之和', () => {
+    expect(validatePaper(validPaper, questionInfo).errors).toEqual([])
+    expect(validatePaper({ ...validPaper, totalScore: 20 }, questionInfo).errors).toEqual(['totalScore：各题分数之和为 16，与总分 20 不一致'])
+    const { totalScore: _total, ...noTotal } = validPaper
+    expect(parsePaper(noTotal, questionInfo)?.totalScore).toBe(16)
+
+    expect(validatePaper({ ...validPaper, sections: [{ type: 'single_choice', questionIds: ['q1', 'nope'] }, validPaper.sections[1]] }, questionInfo).errors).toEqual([
+      'sections：题目不存在：nope',
+    ])
+    expect(validatePaper({ ...validPaper, sections: [{ type: 'single_choice', questionIds: ['q1', 'q4'] }] }, questionInfo).errors).toEqual([
+      'sections：题目 q4 是综合题，不能放在这个部分',
+    ])
+    expect(validatePaper({ ...validPaper, sections: [{ type: 'single_choice', questionIds: ['q1', 'q1'] }, validPaper.sections[1]] }, questionInfo).errors).toEqual([
+      'sections：题目重复出现：q1',
+    ])
   })
 })

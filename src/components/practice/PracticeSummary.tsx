@@ -17,19 +17,21 @@ function Stat({ label, value }: { label: string; value: string }) {
   )
 }
 
-/** 一组练习结束后的小结：正确率、用时、逐题情况，以及重做错题 */
+/** 一组练习结束后的小结：正确率、用时、逐题情况，以及重做错题。复习模式下文字相应调整 */
 export function PracticeSummary({
   session,
   answers,
   onRetryWrong,
   onAgain,
   onBack,
+  backLabel = '返回设置',
 }: {
   session: PracticeSessionData
   answers: SessionAnswer[]
   onRetryWrong: () => void
   onAgain: () => void
   onBack: () => void
+  backLabel?: string
 }) {
   const total = answers.length
   const correct = answers.filter((a) => a.isCorrect).length
@@ -37,13 +39,14 @@ export function PracticeSummary({
     .filter((a) => !a.isCorrect)
     .flatMap((a) => session.questions.filter((q) => q.id === a.questionId))
   const seconds = Math.round(answers.reduce((sum, a) => sum + a.durationSec, 0))
+  const reviewing = session.mode === 'review'
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
       <Card>
         <CardBody className="px-6 py-8 text-center">
           <p className="text-sm font-semibold text-zinc-500 dark:text-zinc-400">
-            {total > 0 && total === session.questions.length ? '本组练习完成' : '练习已结束'}
+            {total > 0 && total === session.questions.length ? (reviewing ? '本组复习完成' : '本组练习完成') : reviewing ? '复习已结束' : '练习已结束'}
           </p>
           {total > 0 ? (
             <>
@@ -51,12 +54,17 @@ export function PracticeSummary({
                 {accuracyPercent(correct, total)}
                 <span className="ml-1 text-2xl font-medium text-zinc-500 dark:text-zinc-400">%</span>
               </p>
-              <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">正确率</p>
+              <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{reviewing ? '本次复习答对率' : '正确率'}</p>
               <dl className="mt-6 grid grid-cols-3 gap-2 text-sm">
-                <Stat label="答题" value={`${total} 题`} />
+                <Stat label={reviewing ? '复习' : '答题'} value={`${total} 题`} />
                 <Stat label="做对" value={`${correct} 题`} />
                 <Stat label="用时" value={formatDuration(seconds)} />
               </dl>
+              {reviewing && (
+                <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
+                  答对的题会进入下一轮复习（间隔更长），答错的题明天再复习。
+                </p>
+              )}
             </>
           ) : (
             <p className="mt-2 text-lg text-zinc-600 dark:text-zinc-400">这一组还没有作答。</p>
@@ -70,10 +78,10 @@ export function PracticeSummary({
               </Button>
             )}
             <Button variant={wrongQuestions.length > 0 ? 'secondary' : 'primary'} onClick={onAgain}>
-              再来一组
+              {reviewing ? '再复习一遍' : '再来一组'}
             </Button>
             <Button variant="ghost" onClick={onBack}>
-              返回设置
+              {backLabel}
             </Button>
           </div>
         </CardBody>
@@ -82,7 +90,7 @@ export function PracticeSummary({
       {total > 0 && (
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle>本组答题情况</CardTitle>
+            <CardTitle>{reviewing ? '本组复习情况' : '本组答题情况'}</CardTitle>
           </CardHeader>
           <ul className="divide-y divide-zinc-100 border-t border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
             {answers.flatMap((answer, index) => {

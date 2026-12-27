@@ -20,7 +20,11 @@ import {
   saveUserQuestion,
   toggleFavorite,
 } from './questions'
+import { backfillReviewSchedules, removeFromMistakes } from './reviews'
+import { deleteUserPaper, importPaperWithQuestions, loadPapers } from './papers'
+import { deleteExamResult, saveExamResult, updateExamResult } from './exams'
 import { builtinQuestions } from '../data/questions'
+import { builtinPapers } from '../data/papers'
 import type { Question } from '../data/types'
 
 /** 每个测试都从空数据库开始 */
@@ -273,5 +277,132 @@ describe('题库、作答与掌握度', () => {
     expect(await db.errorReports.get(report.id)).toBeDefined()
     await deleteErrorReport(report.id)
     expect(await db.errorReports.count()).toBe(0)
+  })
+})
+
+describe('错题本与间隔复习', () => {
+  const single = builtinQuestions.find((q) => q.type === 'single_choice' && q.knowledgePointIds.length === 1)
+  if (!single || single.type !== 'single_choice') throw new Error('内置题库里缺少单选题')
+
+  const attempt = (questionId: string, correct: boolean, mode: 'practice' | 'exam' | 'review') => ({
+    questionId,
+    userAnswer: correct ? 'A' : 'Z',
+    isCorrect: correct,
+    selfRating: null,
+    score: correct ? single.score : 0,
+    maxScore: single.score,
+    durationSec: 3,
+    mode,
+    knowledgePointIds: [...single.knowledgePointIds],
+  })
+
+  const stageOf = async (questionId: string) => (await db.reviewSchedules.get(questionId))?.stage
+
+  it('做错的题自动进入错题本；平时刷题答对不会改变计划；复习答对则逐轮推进，第五轮后移出', async () => {
+    await recordAttempt(attempt(single.id, true, 'practice'))
+    expect(await db.reviewSchedules.get(single.id)).toBeUndefined()
+
+    await recordAttempt(attempt(single.id, false, 'practice'))
+    let schedule = await db.reviewSchedules.get(single.id)
+    expect(schedule).toMatchObject({ stage: 0 })
+    expect(schedule!.nextReviewAt - Date.now()).toBeGreaterThan(23 * 3600 * 1000)
+
+    await recordAttempt(attempt(single.id, true, 'practice'))
+    await recordAttempt(attempt(single.id, true, 'exam'))
+    expect(await stageOf(single.id)).toBe(0)
+
+    for (const expected of [1, 2, 3, 4]) {
+      await recordAttempt(attempt(single.id, true, 'review'))
+      expect(await stageOf(single.id)).toBe(expected)
+    }
+    await recordAttempt(attempt(single.id, true, 'review'))
+    expect(await db.reviewSchedules.get(single.id)).toBeUndefined()
+    expect(await db.tombstones.get(`reviewSchedules:${single.id}`)).toBeDefined()
+  })
+
+  it('复习时答错回到第一轮', async () => {
+    await recordAttempt(attempt(single.id, false, 'practice'))
+    await recordAttempt(attempt(single.id, true, 'review'))
+    expect(await stageOf(single.id)).toBe(1)
+    await recordAttempt(attempt(single.id, false, 'review'))
+    expect(await stageOf(single.id)).toBe(0)
+  })
+
+  it('移出错题本后，补建计划不会把它加回来；再次做错才会重新进入', async () => {
+    await recordAttempt(attempt(single.id, false, 'practice'))
+    await removeFromMistakes(single.id)
+    expect(await db.reviewSchedules.get(single.id)).toBeUndefined()
+
+    const attempts = await db.attempts.toArray()
+    expect(await backfillReviewSchedules(attempts)).toBe(0)
+    expect(await db.reviewSchedules.get(single.id)).toBeUndefined()
+
+    await recordAttempt(attempt(single.id, false, 'exam'))
+    expect(await stageOf(single.id)).toBe(0)
+  })
+
+  it('补建计划：错题本上线之前做错的题按最近一次做错的时间排复习', async () => {
+    const other = builtinQuestions.find((q) => q.type === 'single_choice' && q.id !== single.id)!
+    const twoDaysAgo = Date.now() - 2 * 24 * 3600 * 1000
+    await db.attempts.bulkPut([
+      { ...attempt(single.id, false, 'practice'), id: 'old-wrong', attemptedAt: twoDaysAgo, paperId: null, sessionGroupId: null, updatedAt: 1 },
+      { ...attempt(other.id, true, 'practice'), id: 'old-right', attemptedAt: twoDaysAgo, paperId: null, sessionGroupId: null, updatedAt: 1 },
+    ])
+
+    expect(await backfillReviewSchedules(await db.attempts.toArray())).toBe(1)
+    const schedule = await db.reviewSchedules.get(single.id)
+    expect(schedule).toMatchObject({ stage: 0 })
+    expect(Math.abs(schedule!.nextReviewAt - (twoDaysAgo + 24 * 3600 * 1000))).toBeLessThan(1000)
+    expect(await db.reviewSchedules.get(other.id)).toBeUndefined()
+    // 再补一次不会重复
+    expect(await backfillReviewSchedules(await db.attempts.toArray())).toBe(0)
+  })
+})
+
+describe('试卷与模考成绩', () => {
+  const sample = builtinQuestions.find((q) => q.type === 'single_choice')!
+  const examQuestion: Question = { ...sample, id: 'U-20261228-ex01', source: 'exam', year: 2020, stem: '真题题干', options: sample.options.map((o) => ({ ...o })), knowledgePointIds: [...sample.knowledgePointIds], tags: [...sample.tags] }
+  const paper = { id: '408-2020', name: '2020 年真题', year: 2020, durationMinutes: 180, totalScore: sample.score, sections: [{ type: 'single_choice' as const, questionIds: [examQuestion.id] }] }
+
+  it('导入试卷和题目后，试卷出现在试卷列表里，题目进入题库；删除试卷后题目保留', async () => {
+    expect((await loadPapers()).byId.has(paper.id)).toBe(false)
+    await importPaperWithQuestions(paper, [examQuestion])
+
+    const papers = await loadPapers()
+    expect(papers.byId.get(paper.id)).toEqual({ paper, origin: 'user' })
+    // 内置试卷排在前面的结果不受影响
+    expect(papers.entries.filter((e) => e.origin === 'builtin')).toHaveLength(builtinPapers.length)
+    expect((await loadQuestionBank()).byId.get(examQuestion.id)).toEqual(examQuestion)
+
+    await deleteUserPaper(paper.id)
+    expect((await loadPapers()).byId.has(paper.id)).toBe(false)
+    expect((await loadQuestionBank()).byId.get(examQuestion.id)).toEqual(examQuestion)
+    expect(await db.tombstones.get(`userPapers:${paper.id}`)).toBeDefined()
+  })
+
+  it('试卷或题目与内置内容重名时拒绝导入，且什么都不写入', async () => {
+    const builtinPaper = builtinPapers[0]
+    await expect(importPaperWithQuestions({ ...paper, id: builtinPaper.id }, [examQuestion])).rejects.toThrow(/内置试卷重复/)
+    await expect(importPaperWithQuestions(paper, [{ ...examQuestion, id: sample.id }])).rejects.toThrow(/内置题目重复/)
+    expect(await db.userPapers.count()).toBe(0)
+    expect(await db.userQuestions.count()).toBe(0)
+  })
+
+  it('模考成绩可以保存、更新自评和删除；备份里包含试卷和成绩', async () => {
+    const finishedAt = Date.now()
+    const detail = { status: 'grading' as const, startedAt: finishedAt - 60_000, paper, answers: { [examQuestion.id]: { chosen: sample.options[0].key, text: null } }, ratings: {}, autoSubmitted: false }
+    await saveExamResult({ id: 'E-1', paperId: paper.id, paperName: paper.name, finishedAt, durationSec: 60, totalScore: 0, detail })
+    expect((await db.examResults.get('E-1'))?.detail.status).toBe('grading')
+
+    await updateExamResult('E-1', { ...detail, status: 'done' }, 2)
+    expect(await db.examResults.get('E-1')).toMatchObject({ totalScore: 2, detail: { status: 'done' } })
+
+    await importPaperWithQuestions(paper, [examQuestion])
+    const backup = await createBackup()
+    expect(backup.tables.examResults).toHaveLength(1)
+    expect(backup.tables.userPapers).toHaveLength(1)
+
+    await deleteExamResult('E-1')
+    expect(await db.examResults.count()).toBe(0)
   })
 })

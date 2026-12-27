@@ -1,10 +1,13 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import { Download, Flag, PencilLine, Plus, RotateCcw, Trash2 } from 'lucide-react'
+import { Download, Flag, PencilLine, Play, Plus, RotateCcw, Trash2 } from 'lucide-react'
 import { builtinQuestionById } from '../../data/questions'
 import { clearQuestionOverride, deleteErrorReport, deleteUserQuestion, useErrorReports, useQuestionBank, type QuestionBank } from '../../db/questions'
+import { deleteUserPaper, useUserPapers } from '../../db/papers'
+import { useExamResults } from '../../db/exams'
 import { formatDateTime, todayKey } from '../../lib/time'
 import { downloadJsonFile } from '../../lib/download'
+import { summarizePaper } from '../../lib/exam'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { Button, buttonVariants } from '../../components/ui/Button'
 import { Badge } from '../../components/ui/Badge'
@@ -13,9 +16,11 @@ import { EmptyState } from '../../components/ui/EmptyState'
 import { PageLoading } from '../../components/ui/Spinner'
 import { QuestionMeta, stemExcerpt } from '../../components/question/QuestionView'
 import { ImportPanel } from '../../components/admin/ImportPanel'
+import { PaperImportPanel } from '../../components/admin/PaperImportPanel'
 
 const TABS = [
   { value: 'import', label: '粘贴导入' },
+  { value: 'papers', label: '试卷' },
   { value: 'mine', label: '我的题目' },
   { value: 'export', label: '导出' },
   { value: 'reports', label: '报错记录' },
@@ -162,6 +167,72 @@ function MyQuestions({ bank }: { bank: QuestionBank }) {
   )
 }
 
+/** 我导入的试卷：题量与分值、模考次数；删除试卷不会删除题目 */
+function MyPapers({ bank }: { bank: QuestionBank }) {
+  const papers = useUserPapers()
+  const results = useExamResults()
+  if (!papers || !results) return <PageLoading />
+  const sorted = [...papers].sort((a, b) => b.id.localeCompare(a.id))
+
+  return (
+    <div className="space-y-4">
+      <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+        我导入的试卷
+        <span className="ml-2 text-xs font-normal tabular-nums text-zinc-500 dark:text-zinc-400">{sorted.length} 份</span>
+      </h2>
+      {sorted.length === 0 ? (
+        <Card>
+          <EmptyState
+            icon={Plus}
+            title="还没有导入试卷"
+            description={'在上方"粘贴导入试卷"里，把真题的题目整理成 JSON 粘贴进去即可。'}
+          />
+        </Card>
+      ) : (
+        <Card>
+          <ul className="divide-y divide-zinc-100 dark:divide-zinc-800">
+            {sorted.map((record) => {
+              const paper = record.paper
+              const summary = summarizePaper(paper, bank.byId)
+              const history = results.filter((r) => r.paperId === paper.id)
+              const best = history.reduce((max, r) => Math.max(max, r.totalScore), 0)
+              return (
+                <li key={paper.id} className="flex flex-wrap items-center gap-3 px-4 py-3">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Link to={`/exam/${encodeURIComponent(paper.id)}`} className="font-medium text-zinc-900 hover:underline dark:text-zinc-100">
+                        {paper.name}
+                      </Link>
+                      {paper.year ? <Badge tone="blue">{paper.year} 年真题</Badge> : <Badge tone="zinc">自建</Badge>}
+                      <span className="font-mono text-xs text-zinc-400">{paper.id}</span>
+                    </div>
+                    <p className="mt-1 text-sm tabular-nums text-zinc-500 dark:text-zinc-400">
+                      {summary.questions.length} 题 · 满分 {paper.totalScore} 分 · 限时 {paper.durationMinutes} 分钟
+                      {summary.missing.length > 0 && ` · ${summary.missing.length} 题已删除`}
+                      {history.length > 0 && ` · 已考 ${history.length} 次，最高 ${best} 分`}
+                    </p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1">
+                    <Link to={`/exam/${encodeURIComponent(paper.id)}`} className={buttonVariants('ghost', 'sm')}>
+                      <Play className="size-4" aria-hidden="true" />
+                      模考
+                    </Link>
+                    <ConfirmDelete
+                      label="删除"
+                      onConfirm={() => void deleteUserPaper(paper.id)}
+                    />
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
+        </Card>
+      )}
+      <p className="text-sm text-zinc-500 dark:text-zinc-400">删除试卷后，试卷里的题目仍会保留在"我的题目"里。</p>
+    </div>
+  )
+}
+
 function ExportPanel({ bank }: { bank: QuestionBank }) {
   const questions = bank.userQuestions.map((r) => r.question)
   const overrides = bank.overrides
@@ -238,11 +309,12 @@ function ReportsPanel({ bank }: { bank: QuestionBank }) {
 export default function AdminPage() {
   useDocumentTitle('内容管理')
   const bank = useQuestionBank()
+  const userPapers = useUserPapers()
   const [params, setParams] = useSearchParams()
   const requested = params.get('tab')
   const tab: Tab = TABS.some((t) => t.value === requested) ? (requested as Tab) : 'import'
 
-  if (!bank) return <PageLoading />
+  if (!bank || !userPapers) return <PageLoading />
 
   return (
     <div className="space-y-4">
@@ -252,6 +324,7 @@ export default function AdminPage() {
           <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
             题库共 {bank.questions.length} 题：原创 {bank.questions.filter((q) => q.source === 'original').length} · 真题{' '}
             {bank.questions.filter((q) => q.source === 'exam').length} · 我的 {bank.questions.filter((q) => q.source === 'user').length}
+            <span className="mx-1.5 text-zinc-300 dark:text-zinc-700">|</span>试卷 {userPapers.length} 份
           </p>
         </div>
         <Link to="/admin/new" className={buttonVariants('accent', 'md')}>
@@ -273,11 +346,18 @@ export default function AdminPage() {
           >
             {t.label}
             {t.value === 'mine' && <span className="ml-1.5 text-xs font-normal tabular-nums text-zinc-400">{bank.userQuestions.length + bank.overrides.length}</span>}
+            {t.value === 'papers' && <span className="ml-1.5 text-xs font-normal tabular-nums text-zinc-400">{userPapers.length}</span>}
           </button>
         ))}
       </nav>
 
       {tab === 'import' && <ImportPanel bank={bank} onImported={() => undefined} />}
+      {tab === 'papers' && (
+        <div className="space-y-6">
+          <PaperImportPanel bank={bank} onImported={() => undefined} />
+          <MyPapers bank={bank} />
+        </div>
+      )}
       {tab === 'mine' && <MyQuestions bank={bank} />}
       {tab === 'export' && <ExportPanel bank={bank} />}
       {tab === 'reports' && <ReportsPanel bank={bank} />}

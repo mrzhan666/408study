@@ -4,6 +4,7 @@ import { Sidebar, SIDEBAR_WIDTH_COLLAPSED, SIDEBAR_WIDTH_EXPANDED } from './Side
 import { BottomTabBar, MobileTopBar } from './BottomTabBar'
 import { ErrorBoundary } from '../components/ui/ErrorBoundary'
 import { PageLoading } from '../components/ui/Spinner'
+import { useEnsureReviewSchedules } from '../db/reviews'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 import { useScrollToTop } from '../hooks/useScrollToTop'
 import { useTheme } from '../hooks/useTheme'
@@ -17,6 +18,7 @@ export default function AppLayout() {
   // 主题在布局层统一应用一次
   useTheme()
   useScrollToTop()
+  useEnsureReviewSchedules()
 
   return (
     <div className="min-h-dvh">

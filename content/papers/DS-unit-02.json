@@ -1,0 +1,38 @@
+{
+  "id": "DS-unit-02",
+  "year": null,
+  "name": "数据结构 第 1–3 章 单元测验（二）",
+  "durationMinutes": 60,
+  "totalScore": 66,
+  "sections": [
+    {
+      "type": "single_choice",
+      "questionIds": [
+        "DS-01-002",
+        "DS-01-012",
+        "DS-01-015",
+        "DS-01-016",
+        "DS-02-011",
+        "DS-02-013",
+        "DS-02-022",
+        "DS-02-024",
+        "DS-02-026",
+        "DS-02-028",
+        "DS-02-031",
+        "DS-02-033",
+        "DS-03-002",
+        "DS-03-004",
+        "DS-03-012",
+        "DS-03-014",
+        "DS-03-015",
+        "DS-03-021",
+        "DS-03-041",
+        "DS-03-046"
+      ]
+    },
+    {
+      "type": "comprehensive",
+      "questionIds": ["DS-02-102", "DS-03-102"]
+    }
+  ]
+}

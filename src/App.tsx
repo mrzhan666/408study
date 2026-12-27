@@ -14,6 +14,11 @@ const QuestionDetailPage = lazy(() => import('./pages/questions/QuestionDetailPa
 const AdminPage = lazy(() => import('./pages/admin/AdminPage'))
 const QuestionFormPage = lazy(() => import('./pages/admin/QuestionFormPage'))
 const SearchPage = lazy(() => import('./pages/SearchPage'))
+const ExamPage = lazy(() => import('./pages/exam/ExamPage'))
+const ExamTakePage = lazy(() => import('./pages/exam/ExamTakePage'))
+const ExamReportPage = lazy(() => import('./pages/exam/ExamReportPage'))
+const MistakesPage = lazy(() => import('./pages/mistakes/MistakesPage'))
+const ReviewPage = lazy(() => import('./pages/review/ReviewPage'))
 const PlaceholderPage = lazy(() => import('./pages/PlaceholderPage'))
 const MinePage = lazy(() => import('./pages/MinePage'))
 const SettingsPage = lazy(() => import('./pages/SettingsPage'))
@@ -40,12 +45,15 @@ export default function App() {
         <Route path="admin/new" element={<QuestionFormPage mode="new" />} />
         <Route path="admin/edit/:id" element={<QuestionFormPage mode="edit" />} />
         <Route path="search" element={<SearchPage />} />
+        <Route path="exam" element={<ExamPage />} />
+        <Route path="exam/result/:examId" element={<ExamReportPage />} />
+        <Route path="exam/:paperId" element={<ExamTakePage />} />
+        <Route path="mistakes" element={<MistakesPage />} />
+        <Route path="review" element={<ReviewPage />} />
         <Route path="me" element={<MinePage />} />
         <Route path="settings" element={<SettingsPage />} />
 
         {/* 以下模块尚未上线，先显示说明页 */}
-        <Route path="exam" element={<PlaceholderPage item={placeholder('/exam')} />} />
-        <Route path="mistakes" element={<PlaceholderPage item={placeholder('/mistakes')} />} />
         <Route path="stats" element={<PlaceholderPage item={placeholder('/stats')} />} />
         <Route path="plan" element={<PlaceholderPage item={placeholder('/plan')} />} />
         <Route path="cheatsheet" element={<PlaceholderPage item={placeholder('/cheatsheet')} />} />

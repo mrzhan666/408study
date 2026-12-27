@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { db, type AttemptMode, type AttemptRecord, type SelfRating } from './schema'
 import { putSynced } from './synced'
 import { loadQuestionBank } from './questions'
+import { applyReviewOutcome } from './reviews'
 import { newId } from '../lib/id'
 import { attemptRatio } from '../lib/practice'
 import { autoKpStatus, computeMastery, type MasterySample } from '../lib/mastery'
@@ -32,7 +33,7 @@ export function useAttempts(): AttemptRecord[] | undefined {
   return useLiveQuery(() => db.attempts.toArray(), [], undefined)
 }
 
-/** 保存一次作答，然后更新相关知识点的掌握度 */
+/** 保存一次作答，然后更新相关知识点的掌握度和错题本的复习计划 */
 export async function recordAttempt(input: NewAttempt): Promise<AttemptRecord> {
   const attempt: AttemptRecord = {
     id: newId('A'),
@@ -50,7 +51,7 @@ export async function recordAttempt(input: NewAttempt): Promise<AttemptRecord> {
     updatedAt: 0,
   }
   await putSynced(db.attempts, attempt)
-  await refreshKpMastery(input.knowledgePointIds)
+  await Promise.all([refreshKpMastery(input.knowledgePointIds), applyReviewOutcome(input.questionId, input.isCorrect, input.mode)])
   return attempt
 }
 

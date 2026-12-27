@@ -188,6 +188,8 @@ for (const subject of SUBJECTS) {
 }
 
 // ── 试卷 ──────────────────────────────────────────────────────────────────
+// content/papers/ 里只放由原创题组成的试卷；真题试卷由用户在网站里导入，不能内置
+const papers = new Map()
 for (const file of listJson(join(root, 'papers'))) {
   const p = readJson(file)
   if (!isObject(p)) {
@@ -195,7 +197,10 @@ for (const file of listJson(join(root, 'papers'))) {
     continue
   }
   if (!nonEmpty(p.id)) err(file, '缺少试卷 id')
+  else if (papers.has(p.id)) err(file, `试卷 id 重复：${p.id}`)
+  else if (idOfFile(file) !== p.id) warn(file, `文件名（${idOfFile(file)}）与试卷 id（${p.id}）不一致`)
   if (!nonEmpty(p.name)) err(file, '缺少试卷名称 name')
+  if (p.year !== undefined && p.year !== null) err(file, `真题不能内置在 content/ 里（year: ${p.year}），请在网站的"内容管理"中导入`)
   if (!(typeof p.durationMinutes === 'number' && p.durationMinutes > 0)) err(file, 'durationMinutes 应为正数')
   if (!(typeof p.totalScore === 'number' && p.totalScore > 0)) err(file, 'totalScore 应为正数')
   if (!Array.isArray(p.sections) || p.sections.length === 0) {
@@ -219,8 +224,9 @@ for (const file of listJson(join(root, 'papers'))) {
         }
       }
     }
-    if (sum !== p.totalScore) warn(file, `试卷各题分数之和（${sum}）与 totalScore（${p.totalScore}）不一致`)
+    if (sum !== p.totalScore) err(file, `试卷各题分数之和（${sum}）与 totalScore（${p.totalScore}）不一致`)
   }
+  if (isObject(p) && nonEmpty(p.id)) papers.set(p.id, p)
 }
 
 // ── 输出 ──────────────────────────────────────────────────────────────────
@@ -232,7 +238,7 @@ console.log('─'.repeat(52))
 for (const code of SUBJECTS) {
   console.log(`${code}  章 ${String(chapterCountBy(code)).padStart(2)}  知识点 ${String(countBy(code)).padStart(3)}`)
 }
-console.log(`合计：章 ${chapters.size}，知识点 ${kps.size}，题目 ${questions.size}`)
+console.log(`合计：章 ${chapters.size}，知识点 ${kps.size}，题目 ${questions.size}，试卷 ${papers.size}`)
 console.log(`已编写讲解的知识点：${withContent} / ${kps.size}`)
 if (missingContent.length > 0) console.log(`讲解待编写：${missingContent.length} 个`)
 

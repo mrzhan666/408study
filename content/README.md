@@ -7,13 +7,13 @@
 | `chapters/` | 章 | 每章一个 JSON，文件名就是章 id，如 `DS-03.json` |
 | `knowledge/DS/` `CO/` `OS/` `CN/` | 知识点 | 每个知识点两个文件：元数据 `DS-03.2.json` + 讲解正文 `DS-03-02.md` |
 | `questions/DS/` … | 原创题（已在用） | 每道题一个 JSON，如 `DS-03-007.json`；目前是数据结构第 1–3 章 |
-| `papers/` | 试卷（M3 起使用） | 每套试卷一个 JSON，如 `408-2021.json` |
+| `papers/` | 内置试卷（原创题组成的单元测验） | 每套试卷一个 JSON，如 `DS-unit-01.json` |
 
 编号规则：`科目代码-章号.知识点序号`，例如 `DS-03.2`。科目代码：`DS` 数据结构、`CO` 计算机组成原理、`OS` 操作系统、`CN` 计算机网络。
 
 ## 两条硬规则
 
-1. **真题只能由你在网站的"内容管理"页导入**，不要写进 `questions/`。校验脚本发现 `source: "exam"` 的内置题目会直接报错。
+1. **真题只能由你在网站的"内容管理"页导入**，不要写进 `questions/` 或 `papers/`。校验脚本发现 `source: "exam"` 的内置题目、或 `year` 有值的内置试卷，都会直接报错。
 2. 改完内容先跑校验，没有错误再提交：
 
    ```bash
@@ -192,30 +192,39 @@
 | `verified` | `false` 时网站显示"待校验"标记。没把握的题设为 `false` |
 | `subQuestions` | 综合题的小问，2–4 个；各小问 `score` 之和必须等于题目 `score` |
 
-## 试卷：`papers/<试卷id>.json`（M3 起使用）
+## 内置试卷：`papers/<试卷id>.json`
+
+这里只放**用原创题组成的试卷**（如单元测验）。`questionIds` 必须引用 `questions/` 里已有的原创题；真题试卷不能放在这里，只能在网站"内容管理 → 试卷"里由用户导入。校验脚本发现 `year` 有值（真题）会报错。
 
 ```json
 {
-  "id": "408-2021",
-  "year": 2021,
-  "name": "2021 年真题",
-  "durationMinutes": 180,
-  "totalScore": 150,
+  "id": "DS-unit-01",
+  "year": null,
+  "name": "数据结构 第 1–3 章 单元测验（一）",
+  "durationMinutes": 60,
+  "totalScore": 62,
   "sections": [
-    { "type": "single_choice", "questionIds": ["…"] },
-    { "type": "comprehensive", "questionIds": ["…"] }
+    { "type": "single_choice", "questionIds": ["DS-01-001", "…"] },
+    { "type": "comprehensive", "questionIds": ["DS-02-101", "…"] }
   ]
 }
 ```
 
+| 字段 | 说明 |
+|---|---|
+| `year` | 内置试卷一律为 `null`；真题由用户在网站里导入 |
+| `sections` | 各部分按题型分组；`totalScore` 必须等于所有题目 `score` 之和（不一致会报错） |
+
+> 用户在网站里"粘贴导入"的真题试卷是另一种写法：`{ "paper": {…}, "questions": […] }`，题目随试卷一起给出，`totalScore` 和 `sections` 由网站自动计算。详见网站"内容管理 → 试卷"页里的格式说明。
+
 ## 校验脚本检查什么
 
-`npm run validate:content` 会检查并输出各科的章数、知识点数、已写讲解数：
+`npm run validate:content` 会检查并输出各科的章数、知识点数、题目数、试卷数：
 
 - id 格式正确且不重复；知识点的 `chapterId` 存在，`subject` 与所属章一致，`order` 与 id 中的序号一致；
 - `importance`、`content` 路径、文件名是否符合约定；
 - 每章的知识点序号从 1 开始连续（断号会提示）；
 - 题目的 `knowledgePointIds`、选项、答案、分值是否合法；内置题库里不允许出现真题；
-- 试卷引用的题目是否存在、类型是否匹配、分数之和是否等于总分。
+- 内置试卷的 id 唯一、不引用真题（`year` 必须为 null）、引用的题目存在且类型匹配、各题分数之和等于 `totalScore`。
 
 讲解还没写的知识点只统计数量，不算错误。**有错误时脚本以非零状态退出，自动部署会停在发布之前。**

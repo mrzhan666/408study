@@ -43,6 +43,7 @@ const SYNCED_TABLES = [
   'plan',
   'flashcardStates',
   'examResults',
+  'userPapers',
   'tombstones',
 ] as const
 
@@ -63,6 +64,7 @@ export const SYNCED_TABLE_LABELS: Record<SyncedTableName, string> = {
   plan: '学习计划',
   flashcardStates: '背诵卡片',
   examResults: '模考成绩',
+  userPapers: '我导入的试卷',
   tombstones: '删除记录',
 }
 
@@ -111,6 +113,7 @@ const syncedTables: Record<SyncedTableName, SyncedTable> = {
   plan: asSyncedTable(db.plan),
   flashcardStates: asSyncedTable(db.flashcardStates),
   examResults: asSyncedTable(db.examResults),
+  userPapers: asSyncedTable(db.userPapers),
   tombstones: asSyncedTable(db.tombstones),
 }
 
