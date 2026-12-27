@@ -1,0 +1,38 @@
+{
+  "id": "OS-02-006",
+  "subject": "OS",
+  "chapterId": "OS-02",
+  "knowledgePointIds": [
+    "OS-02.10"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "死锁"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "stem": "下列不属于死锁产生必要条件的是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "互斥条件"
+    },
+    {
+      "key": "B",
+      "text": "请求与保持条件"
+    },
+    {
+      "key": "C",
+      "text": "资源充足条件"
+    },
+    {
+      "key": "D",
+      "text": "循环等待条件"
+    }
+  ],
+  "answer": "C",
+  "analysis": "死锁四个必要条件是：互斥、请求与保持、不可剥夺、循环等待。\"资源充足\"不是必要条件，恰恰是避免死锁的有利条件。",
+  "score": 2
+}

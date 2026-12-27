@@ -1,0 +1,38 @@
+{
+  "id": "OS-01-002",
+  "subject": "OS",
+  "chapterId": "OS-01",
+  "knowledgePointIds": [
+    "OS-01.4"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "系统调用"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "stem": "下列操作中，会导致 CPU 从用户态（目态）切换到核心态（管态）的是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "调用一个普通的用户级函数"
+    },
+    {
+      "key": "B",
+      "text": "执行一条系统调用（访管指令）"
+    },
+    {
+      "key": "C",
+      "text": "读取进程自己的全局变量"
+    },
+    {
+      "key": "D",
+      "text": "进行浮点数加法运算"
+    }
+  ],
+  "answer": "B",
+  "analysis": "系统调用、中断、异常是进入核心态的三种途径；普通函数调用、访问自己的数据、算术运算都只在用户态完成，不会切换态。",
+  "score": 2
+}

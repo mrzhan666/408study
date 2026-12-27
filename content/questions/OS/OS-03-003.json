@@ -1,0 +1,39 @@
+{
+  "id": "OS-03-003",
+  "subject": "OS",
+  "chapterId": "OS-03",
+  "knowledgePointIds": [
+    "OS-03.6"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "页面置换",
+    "LRU"
+  ],
+  "type": "single_choice",
+  "difficulty": 5,
+  "stem": "某请求分页系统为进程分配 4 个物理块（初始为空），页面引用串为 1 2 3 4 1 2 5 1 2 3 4 5。采用 LRU（最近最久未使用）置换算法，缺页次数为（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "8"
+    },
+    {
+      "key": "B",
+      "text": "10"
+    },
+    {
+      "key": "C",
+      "text": "9"
+    },
+    {
+      "key": "D",
+      "text": "6"
+    }
+  ],
+  "answer": "A",
+  "analysis": "逐步模拟 LRU：1,2,3,4 各缺页（4 次）；1、2 命中；5 缺页置换 3（第 5 次）；1、2 命中；3 缺页置换 4（第 6 次）；4 缺页置换 5（第 7 次）；5 缺页置换 1（第 8 次）。共 8 次缺页。",
+  "score": 2
+}

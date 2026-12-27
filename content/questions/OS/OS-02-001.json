@@ -1,0 +1,38 @@
+{
+  "id": "OS-02-001",
+  "subject": "OS",
+  "chapterId": "OS-02",
+  "knowledgePointIds": [
+    "OS-02.2"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "进程状态"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "stem": "在进程的三态模型中，使进程由\"运行态\"变为\"就绪态\"的原因通常是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "请求 I/O 而等待"
+    },
+    {
+      "key": "B",
+      "text": "时间片用完"
+    },
+    {
+      "key": "C",
+      "text": "等待的信号量未满足"
+    },
+    {
+      "key": "D",
+      "text": "进程正常结束"
+    }
+  ],
+  "answer": "B",
+  "analysis": "时间片用完或被更高优先级进程抢占，进程仍具备运行条件，只是暂时让出 CPU，转为就绪态；请求 I/O、等待信号量是转为阻塞态；正常结束是转为终止态。",
+  "score": 2
+}

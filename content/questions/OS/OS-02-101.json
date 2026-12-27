@@ -1,0 +1,41 @@
+{
+  "id": "OS-02-101",
+  "subject": "OS",
+  "chapterId": "OS-02",
+  "knowledgePointIds": [
+    "OS-02.10"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "银行家算法",
+    "综合"
+  ],
+  "type": "comprehensive",
+  "difficulty": 5,
+  "stem": "系统有 A、B、C 三类资源，某时刻状态如下（格式 A,B,C）：Available=(3,3,2)；P0 Max(7,5,3) Alloc(0,1,2)；P1 Max(3,2,2) Alloc(2,0,0)；P2 Max(9,0,2) Alloc(3,0,2)；P3 Max(2,2,2) Alloc(2,1,1)；P4 Max(4,3,3) Alloc(0,0,2)。",
+  "subQuestions": [
+    {
+      "label": "（1）",
+      "stem": "计算每个进程的 Need 矩阵。",
+      "score": 5,
+      "answer": "Need=Max−Alloc：P0(7,4,1)、P1(1,2,2)、P2(6,0,0)、P3(0,1,1)、P4(4,3,1)。",
+      "rubric": [
+        "每个进程 Need 正确 1 分"
+      ]
+    },
+    {
+      "label": "（2）",
+      "stem": "判断当前状态是否安全，若是给出一个安全序列。",
+      "score": 7,
+      "answer": "安全，安全序列如 P1→P3→P4→P2→P0。",
+      "rubric": [
+        "判断安全（2 分）",
+        "给出合法安全序列并逐步说明 Work 变化（5 分）"
+      ]
+    }
+  ],
+  "analysis": "Need = Max − Allocation。银行家算法按 Need ≤ Work 依次满足进程，回收其 Allocation 扩大 Work；能全部完成则安全。",
+  "score": 12
+}

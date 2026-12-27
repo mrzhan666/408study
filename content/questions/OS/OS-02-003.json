@@ -1,0 +1,39 @@
+{
+  "id": "OS-02-003",
+  "subject": "OS",
+  "chapterId": "OS-02",
+  "knowledgePointIds": [
+    "OS-02.6"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "处理机调度",
+    "周转时间"
+  ],
+  "type": "single_choice",
+  "difficulty": 4,
+  "stem": "三个作业同时到达，所需运行时间分别为 2、5、8（单位：小时）。采用短作业优先（非抢占）调度，平均周转时间是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "8 小时"
+    },
+    {
+      "key": "B",
+      "text": "10 小时"
+    },
+    {
+      "key": "C",
+      "text": "15 小时"
+    },
+    {
+      "key": "D",
+      "text": "5 小时"
+    }
+  ],
+  "answer": "A",
+  "analysis": "按 2→5→8 执行：周转时间分别为 2、2+5=7、7+8=15。平均 =（2+7+15）/3 = 24/3 = 8 小时。",
+  "score": 2
+}

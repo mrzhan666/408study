@@ -1,0 +1,39 @@
+{
+  "id": "OS-04-001",
+  "subject": "OS",
+  "chapterId": "OS-04",
+  "knowledgePointIds": [
+    "OS-04.5"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "磁盘调度",
+    "SSTF"
+  ],
+  "type": "single_choice",
+  "difficulty": 4,
+  "stem": "磁盘磁头当前位于 50 号柱面，请求队列（按到达顺序）为 30、70、10、90。采用最短寻找时间优先（SSTF）调度，磁头移动的总柱面数是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "120"
+    },
+    {
+      "key": "B",
+      "text": "200"
+    },
+    {
+      "key": "C",
+      "text": "140"
+    },
+    {
+      "key": "D",
+      "text": "100"
+    }
+  ],
+  "answer": "A",
+  "analysis": "SSTF 每次选距当前最近的：50→70(20)→90(20)→30(60)→10(20)，总移动 = 20+20+60+20 = 120。（另一分支 50→30→10→70→90 同为 120。）",
+  "score": 2
+}

@@ -1,0 +1,39 @@
+{
+  "id": "OS-02-008",
+  "subject": "OS",
+  "chapterId": "OS-02",
+  "knowledgePointIds": [
+    "OS-02.10"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "银行家算法",
+    "安全序列"
+  ],
+  "type": "single_choice",
+  "difficulty": 5,
+  "stem": "系统采用银行家算法。当前可用资源 Available = (3,3,2)，各进程的 Max 与 Allocation 如下（资源类型 A,B,C）：P0 Max(7,5,3) Alloc(0,1,2)；P1 Max(3,2,2) Alloc(2,0,0)；P2 Max(9,0,2) Alloc(3,0,2)；P3 Max(2,2,2) Alloc(2,1,1)；P4 Max(4,3,3) Alloc(0,0,2)。下列哪个是安全序列？",
+  "options": [
+    {
+      "key": "A",
+      "text": "P1 P3 P4 P2 P0"
+    },
+    {
+      "key": "B",
+      "text": "P0 P1 P2 P3 P4"
+    },
+    {
+      "key": "C",
+      "text": "P2 P0 P1 P3 P4"
+    },
+    {
+      "key": "D",
+      "text": "P4 P3 P2 P1 P0"
+    }
+  ],
+  "answer": "A",
+  "analysis": "Need = Max − Alloc。Work 初值 (3,3,2)：P1 Need(1,2,2)≤Work，Work→(5,3,2)；P3 Need(0,1,1)，Work→(7,4,3)；P4 Need(4,3,1)，Work→(7,4,5)；P2 Need(6,0,0)，Work→(10,4,7)；P0 Need(7,4,1)，Work→(10,5,9)。全部可满足，安全序列 P1 P3 P4 P2 P0。",
+  "score": 2
+}

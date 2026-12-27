@@ -1,0 +1,39 @@
+{
+  "id": "OS-03-004",
+  "subject": "OS",
+  "chapterId": "OS-03",
+  "knowledgePointIds": [
+    "OS-03.5"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "抖动",
+    "工作集"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "stem": "产生\"抖动（颠簸）\"现象的根本原因是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "页面太大"
+    },
+    {
+      "key": "B",
+      "text": "同时活跃的进程过多，分配给每个进程的物理块不足，导致页面频繁换入换出"
+    },
+    {
+      "key": "C",
+      "text": "磁盘转速太慢"
+    },
+    {
+      "key": "D",
+      "text": "采用了虚拟存储器"
+    }
+  ],
+  "answer": "B",
+  "analysis": "抖动的本质是多道程序度过高，进程实际得到的物理块远小于其工作集，刚换出的页面很快又要用，造成绝大部分时间花在页面调度上。",
+  "score": 2
+}

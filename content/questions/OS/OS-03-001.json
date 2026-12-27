@@ -1,0 +1,39 @@
+{
+  "id": "OS-03-001",
+  "subject": "OS",
+  "chapterId": "OS-03",
+  "knowledgePointIds": [
+    "OS-03.3"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "分页",
+    "地址转换"
+  ],
+  "type": "single_choice",
+  "difficulty": 4,
+  "stem": "某分页系统页面大小为 1KB（1024B），页表为：页号 0→块号 2，页号 1→块号 1，页号 2→块号 6，页号 3→块号 3。逻辑地址 2500 对应的物理地址是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "6596"
+    },
+    {
+      "key": "B",
+      "text": "2500"
+    },
+    {
+      "key": "C",
+      "text": "3044"
+    },
+    {
+      "key": "D",
+      "text": "6144"
+    }
+  ],
+  "answer": "A",
+  "analysis": "页号 = 2500 / 1024 = 2，页内偏移 = 2500 % 1024 = 452。页号 2 映射块号 6，物理地址 = 6 × 1024 + 452 = 6144 + 452 = 6596。",
+  "score": 2
+}

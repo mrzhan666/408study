@@ -1,0 +1,39 @@
+{
+  "id": "OS-04-002",
+  "subject": "OS",
+  "chapterId": "OS-04",
+  "knowledgePointIds": [
+    "OS-04.3"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "文件系统",
+    "索引节点"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "stem": "在 UNIX 文件系统中，文件名与文件物理地址（数据块指针）的关系是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "文件名存放在索引节点 inode 中"
+    },
+    {
+      "key": "B",
+      "text": "文件名存放在目录项中，inode 存放元数据与数据块指针"
+    },
+    {
+      "key": "C",
+      "text": "文件名与 inode 合并在同一结构"
+    },
+    {
+      "key": "D",
+      "text": "文件名直接就是物理块号"
+    }
+  ],
+  "answer": "B",
+  "analysis": "目录项保存\"文件名 → inode 号\"的映射；inode 保存权限、大小、时间戳等元数据和指向数据块的指针，不含文件名。因此打开文件先按名查目录得到 inode。",
+  "score": 2
+}

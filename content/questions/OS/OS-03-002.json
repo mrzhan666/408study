@@ -1,0 +1,38 @@
+{
+  "id": "OS-03-002",
+  "subject": "OS",
+  "chapterId": "OS-03",
+  "knowledgePointIds": [
+    "OS-03.3"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "分页"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "stem": "页面大小为 4KB，逻辑地址为 32 位，则逻辑地址中页号占（ ）位。",
+  "options": [
+    {
+      "key": "A",
+      "text": "12"
+    },
+    {
+      "key": "B",
+      "text": "20"
+    },
+    {
+      "key": "C",
+      "text": "32"
+    },
+    {
+      "key": "D",
+      "text": "16"
+    }
+  ],
+  "answer": "B",
+  "analysis": "4KB = 2^12，页内偏移占低 12 位，页号占高 32 − 12 = 20 位，故最多 2^20 个页。",
+  "score": 2
+}

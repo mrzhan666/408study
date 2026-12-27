@@ -1,0 +1,38 @@
+{
+  "id": "OS-02-002",
+  "subject": "OS",
+  "chapterId": "OS-02",
+  "knowledgePointIds": [
+    "OS-02.2"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "进程状态"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "stem": "下列进程状态转换中，不可能发生的是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "运行态 → 就绪态"
+    },
+    {
+      "key": "B",
+      "text": "运行态 → 阻塞态"
+    },
+    {
+      "key": "C",
+      "text": "就绪态 → 阻塞态"
+    },
+    {
+      "key": "D",
+      "text": "阻塞态 → 就绪态"
+    }
+  ],
+  "answer": "C",
+  "analysis": "阻塞一定是因为\"正在运行的进程\"主动等待某事件；就绪态进程并未占用 CPU，不会因等待事件而阻塞，只能被调度到运行态。故\"就绪→阻塞\"不可能。",
+  "score": 2
+}

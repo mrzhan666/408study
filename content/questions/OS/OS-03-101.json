@@ -1,0 +1,42 @@
+{
+  "id": "OS-03-101",
+  "subject": "OS",
+  "chapterId": "OS-03",
+  "knowledgePointIds": [
+    "OS-03.6"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "页面置换",
+    "综合"
+  ],
+  "type": "comprehensive",
+  "difficulty": 4,
+  "stem": "某请求分页系统为进程分配 3 个物理块（初始为空），页面引用串为 7 0 1 2 0 3 0 4 2 3 0 3 2。",
+  "subQuestions": [
+    {
+      "label": "（1）",
+      "stem": "用 FIFO 算法给出每次缺页时置换的页面，并统计缺页次数。",
+      "score": 6,
+      "answer": "缺页页面依次 7,0,1,2,3,0,4,2,3,0，共 10 次缺页。",
+      "rubric": [
+        "置换过程基本正确（4 分）",
+        "缺页次数 10（2 分）"
+      ]
+    },
+    {
+      "label": "（2）",
+      "stem": "用 LRU 算法统计缺页次数。",
+      "score": 6,
+      "answer": "LRU 缺页次数为 9 次。",
+      "rubric": [
+        "给出正确缺页次数 9（4 分）",
+        "说明与 FIFO 的差异（2 分）"
+      ]
+    }
+  ],
+  "analysis": "FIFO 淘汰最早进入内存的页面；LRU 淘汰最近最久未被访问的页面。逐页模拟可得出各自的缺页次数。",
+  "score": 12
+}

@@ -1,0 +1,39 @@
+{
+  "id": "OS-01-001",
+  "subject": "OS",
+  "chapterId": "OS-01",
+  "knowledgePointIds": [
+    "OS-01.3"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "中断",
+    "异常"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "stem": "下列事件中，属于\"异常（内中断）\"的是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "I/O 操作完成"
+    },
+    {
+      "key": "B",
+      "text": "时钟到期"
+    },
+    {
+      "key": "C",
+      "text": "执行除法时除数为零"
+    },
+    {
+      "key": "D",
+      "text": "网卡收到一个数据报"
+    }
+  ],
+  "answer": "C",
+  "analysis": "异常由当前正在执行的指令同步触发（如缺页、除零、溢出、陷入指令）；I/O 完成、时钟、网络到达都是与当前指令无关的异步外中断。除数为零是异常。",
+  "score": 2
+}
