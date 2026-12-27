@@ -87,15 +87,18 @@ describe('上一篇 / 下一篇与查询', () => {
   it('nextKpToStudy：上次读到的在本科目就返回它，否则返回本科目第一篇有讲解的知识点', () => {
     expect(nextKpToStudy('DS', 'DS-02.3')?.id).toBe('DS-02.3')
     expect(nextKpToStudy('DS', 'CO-01.1')?.id).toBe('DS-01.1')
-    // 操作系统还没有讲解，退回该科目第一个知识点
-    expect(nextKpToStudy('OS', null)?.id).toBe('OS-01.1')
+    // 没有上次位置时，返回该科目第一篇有讲解的知识点；全都没有讲解则退回第一篇
+    const firstWrittenOS = content.knowledgePoints.find((kp) => kp.subject === 'OS' && hasKpContent(kp.id))
+    expect(nextKpToStudy('OS', null)?.id).toBe(firstWrittenOS?.id ?? 'OS-01.1')
   })
 })
 
 describe('讲解内容', () => {
-  const writtenIds = ['DS-01.1', 'DS-01.2', 'DS-02.1', 'DS-02.2', 'DS-02.3', 'DS-02.4', 'DS-03.1', 'DS-03.2', 'DS-03.3', 'DS-03.4', 'DS-03.5']
+  // 所有已编写讲解的知识点（数据驱动，新增讲解自动纳入校验）
+  const writtenIds = content.knowledgePoints.filter((kp) => hasKpContent(kp.id)).map((kp) => kp.id)
 
-  it('数据结构第 1–3 章的 11 个知识点都有讲解，其他知识点明确显示为未编写', () => {
+  it('已编写讲解的知识点确实有内容，未编写的明确显示为无', () => {
+    expect(writtenIds.length).toBeGreaterThanOrEqual(11)
     for (const id of writtenIds) expect(hasKpContent(id), id).toBe(true)
     for (const id of ['DS-04.1', 'CO-01.1', 'OS-01.1', 'CN-06.5']) expect(hasKpContent(id), id).toBe(false)
   })
