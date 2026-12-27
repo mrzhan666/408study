@@ -1,0 +1,10 @@
+{
+  "id": "OS-04.4",
+  "subject": "OS",
+  "chapterId": "OS-04",
+  "name": "存储空间管理",
+  "summary": "空闲表、空闲链表、位示图、成组链接法",
+  "order": 4,
+  "importance": "medium",
+  "content": "content/knowledge/OS/OS-04-04.md"
+}

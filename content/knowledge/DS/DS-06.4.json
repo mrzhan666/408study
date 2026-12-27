@@ -1,0 +1,10 @@
+{
+  "id": "DS-06.4",
+  "subject": "DS",
+  "chapterId": "DS-06",
+  "name": "最小生成树",
+  "summary": "Prim、Kruskal；性质与唯一性",
+  "order": 4,
+  "importance": "medium",
+  "content": "content/knowledge/DS/DS-06-04.md"
+}

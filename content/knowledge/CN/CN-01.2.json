@@ -1,0 +1,10 @@
+{
+  "id": "CN-01.2",
+  "subject": "CN",
+  "chapterId": "CN-01",
+  "name": "分层结构",
+  "summary": "OSI 七层模型、TCP/IP 模型、封装过程",
+  "order": 2,
+  "importance": "medium",
+  "content": "content/knowledge/CN/CN-01-02.md"
+}

@@ -1,0 +1,315 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* 深色模式由 <html class="dark"> 控制（用户可手动切换），而不是只跟随系统 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Fira Code", Menlo, Consolas,
+    "Liberation Mono", "Courier New", "Microsoft YaHei", monospace;
+
+  /* 四门课主题色：数据结构（蓝） */
+  --color-ds-50: #eff6ff;
+  --color-ds-100: #dbeafe;
+  --color-ds-400: #60a5fa;
+  --color-ds-500: #3b82f6;
+  --color-ds-600: #2563eb;
+  --color-ds-700: #1d4ed8;
+
+  /* 计算机组成原理（紫） */
+  --color-co-50: #f5f3ff;
+  --color-co-100: #ede9fe;
+  --color-co-400: #a78bfa;
+  --color-co-500: #8b5cf6;
+  --color-co-600: #7c3aed;
+  --color-co-700: #6d28d9;
+
+  /* 操作系统（橙） */
+  --color-os-50: #fff7ed;
+  --color-os-100: #ffedd5;
+  --color-os-400: #fb923c;
+  --color-os-500: #f97316;
+  --color-os-600: #ea580c;
+  --color-os-700: #c2410c;
+
+  /* 计算机网络（绿） */
+  --color-cn-50: #ecfdf5;
+  --color-cn-100: #d1fae5;
+  --color-cn-400: #34d399;
+  --color-cn-500: #10b981;
+  --color-cn-600: #059669;
+  --color-cn-700: #047857;
+}
+
+/*
+ * 科目主题色的通用写法：在任意容器上加 data-subject="DS|CO|OS|CN"，
+ * 其内部的 bg-subject / text-subject / border-subject / bg-subject-soft 等就会切换为该科目的颜色。
+ * 变量本身在下方 @layer base 中定义。
+ */
+@theme inline {
+  --color-subject: var(--subject);
+  --color-subject-strong: var(--subject-strong);
+  --color-subject-soft: var(--subject-soft);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    /* 未指定科目时的默认主题色（数据结构蓝） */
+    --subject: var(--color-ds-500);
+    --subject-strong: var(--color-ds-700);
+    --subject-soft: var(--color-ds-50);
+  }
+
+  .dark {
+    color-scheme: dark;
+    --subject: var(--color-ds-400);
+    --subject-strong: var(--color-ds-400);
+    --subject-soft: color-mix(in srgb, var(--color-ds-400) 16%, transparent);
+  }
+
+  [data-subject="DS"] {
+    --subject: var(--color-ds-500);
+    --subject-strong: var(--color-ds-700);
+    --subject-soft: var(--color-ds-50);
+  }
+  [data-subject="CO"] {
+    --subject: var(--color-co-500);
+    --subject-strong: var(--color-co-700);
+    --subject-soft: var(--color-co-50);
+  }
+  [data-subject="OS"] {
+    --subject: var(--color-os-500);
+    --subject-strong: var(--color-os-700);
+    --subject-soft: var(--color-os-50);
+  }
+  [data-subject="CN"] {
+    --subject: var(--color-cn-500);
+    --subject-strong: var(--color-cn-700);
+    --subject-soft: var(--color-cn-50);
+  }
+
+  /* 深色模式下用更亮的一档，保证在深色背景上的对比度 */
+  .dark [data-subject="DS"] {
+    --subject: var(--color-ds-400);
+    --subject-strong: var(--color-ds-400);
+    --subject-soft: color-mix(in srgb, var(--color-ds-400) 16%, transparent);
+  }
+  .dark [data-subject="CO"] {
+    --subject: var(--color-co-400);
+    --subject-strong: var(--color-co-400);
+    --subject-soft: color-mix(in srgb, var(--color-co-400) 16%, transparent);
+  }
+  .dark [data-subject="OS"] {
+    --subject: var(--color-os-400);
+    --subject-strong: var(--color-os-400);
+    --subject-soft: color-mix(in srgb, var(--color-os-400) 16%, transparent);
+  }
+  .dark [data-subject="CN"] {
+    --subject: var(--color-cn-400);
+    --subject-strong: var(--color-cn-400);
+    --subject-soft: color-mix(in srgb, var(--color-cn-400) 16%, transparent);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-zinc-50);
+    color: var(--color-zinc-900);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+  }
+
+  .dark body {
+    background-color: var(--color-zinc-950);
+    color: var(--color-zinc-100);
+  }
+
+  /* 细滚动条，长文阅读时少占空间 */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-zinc-300) transparent;
+  }
+  .dark * {
+    scrollbar-color: var(--color-zinc-700) transparent;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--subject) 24%, transparent);
+  }
+}
+
+@layer components {
+  /* ---------- 代码高亮配色（highlight.js 的类名；深浅色各一套） ---------- */
+  .hljs-comment,
+  .hljs-quote {
+    color: #6e7781;
+    font-style: italic;
+  }
+  .hljs-keyword,
+  .hljs-selector-tag,
+  .hljs-doctag,
+  .hljs-meta .hljs-keyword,
+  .hljs-template-tag {
+    color: #cf222e;
+  }
+  .hljs-string,
+  .hljs-regexp,
+  .hljs-addition,
+  .hljs-meta .hljs-string {
+    color: #0a3069;
+  }
+  .hljs-number,
+  .hljs-literal,
+  .hljs-attr,
+  .hljs-attribute,
+  .hljs-variable,
+  .hljs-template-variable,
+  .hljs-selector-attr,
+  .hljs-selector-pseudo,
+  .hljs-char.escape_ {
+    color: #0550ae;
+  }
+  .hljs-title,
+  .hljs-title.function_,
+  .hljs-built_in {
+    color: #8250df;
+  }
+  .hljs-title.class_,
+  .hljs-type,
+  .hljs-selector-class {
+    color: #953800;
+  }
+  .hljs-meta,
+  .hljs-section,
+  .hljs-name,
+  .hljs-selector-id,
+  .hljs-tag {
+    color: #116329;
+  }
+  .hljs-deletion {
+    color: #82071e;
+  }
+
+  .dark .hljs-comment,
+  .dark .hljs-quote {
+    color: #8b949e;
+  }
+  .dark .hljs-keyword,
+  .dark .hljs-selector-tag,
+  .dark .hljs-doctag,
+  .dark .hljs-meta .hljs-keyword,
+  .dark .hljs-template-tag {
+    color: #ff7b72;
+  }
+  .dark .hljs-string,
+  .dark .hljs-regexp,
+  .dark .hljs-addition,
+  .dark .hljs-meta .hljs-string {
+    color: #a5d6ff;
+  }
+  .dark .hljs-number,
+  .dark .hljs-literal,
+  .dark .hljs-attr,
+  .dark .hljs-attribute,
+  .dark .hljs-variable,
+  .dark .hljs-template-variable,
+  .dark .hljs-selector-attr,
+  .dark .hljs-selector-pseudo,
+  .dark .hljs-char.escape_ {
+    color: #79c0ff;
+  }
+  .dark .hljs-title,
+  .dark .hljs-title.function_,
+  .dark .hljs-built_in {
+    color: #d2a8ff;
+  }
+  .dark .hljs-title.class_,
+  .dark .hljs-type,
+  .dark .hljs-selector-class {
+    color: #ffa657;
+  }
+  .dark .hljs-meta,
+  .dark .hljs-section,
+  .dark .hljs-name,
+  .dark .hljs-selector-id,
+  .dark .hljs-tag {
+    color: #7ee787;
+  }
+  .dark .hljs-deletion {
+    color: #ffa198;
+  }
+}
+
+/*
+ * ---------- Markdown 正文（配合 @tailwindcss/typography 的 .prose） ----------
+ * 排版插件的样式位于 utilities 层。层叠层的规则是"后声明的层优先"，与选择器优先级无关，
+ * 所以要覆盖它，必须写在所有层之外（不分层的样式优先级最高）。
+ * 下面的规则都限定在 .prose 内部，不影响页面上的其他组件。
+ * 代码块（CodeBlock 组件）自带 not-prose 标记，不受排版插件影响，这里不需要处理。
+ */
+
+/* 行内代码：去掉排版插件默认加在两侧的反引号，改为浅色底块 */
+.prose :where(code):not(:where(pre code, a > code))::before,
+.prose :where(code):not(:where(pre code, a > code))::after {
+  content: none;
+}
+.prose :where(code):not(:where(pre code, a > code)) {
+  padding: 0.15em 0.4em;
+  border-radius: 0.35rem;
+  font-size: 0.875em;
+  font-weight: 500;
+  background-color: color-mix(in srgb, var(--color-zinc-200) 70%, transparent);
+}
+.dark .prose :where(code):not(:where(pre code, a > code)) {
+  background-color: var(--color-zinc-800);
+}
+
+/* 锚点跳转时给顶部留出空间（手机端有吸顶的顶栏） */
+.prose :where(h2, h3, h4) {
+  scroll-margin-top: 5.5rem;
+}
+
+/* 长公式在容器内横向滚动，不撑破手机页面 */
+.prose :where(.katex-display) {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.4rem 0;
+}
+.prose :where(.katex) {
+  font-size: 1.08em;
+}
+
+/* 表格：外层容器已经提供了边框与上下间距 */
+.prose :where(table) {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+.prose :where(th, td) {
+  vertical-align: top;
+}
+.prose :where(th) {
+  white-space: nowrap;
+}
+/* 单元格里的公式不拆成两行；放不下时整张表在容器内横向滚动 */
+.prose :where(th, td) :where(.katex) {
+  white-space: nowrap;
+}
+/* 窄屏（手机）：收紧单元格的左右留白，让四列的表格尽量完整放下 */
+@media (max-width: 640px) {
+  .prose :where(th, td) {
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+  }
+}
+
+.prose :where(a) {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}

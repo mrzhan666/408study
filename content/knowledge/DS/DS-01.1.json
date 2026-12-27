@@ -1,0 +1,10 @@
+{
+  "id": "DS-01.1",
+  "subject": "DS",
+  "chapterId": "DS-01",
+  "name": "数据结构的基本概念",
+  "summary": "逻辑结构、存储结构、数据类型与抽象数据类型",
+  "order": 1,
+  "importance": "low",
+  "content": "content/knowledge/DS/DS-01-01.md"
+}

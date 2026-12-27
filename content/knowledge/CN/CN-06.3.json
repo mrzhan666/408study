@@ -1,0 +1,10 @@
+{
+  "id": "CN-06.3",
+  "subject": "CN",
+  "chapterId": "CN-06",
+  "name": "FTP",
+  "summary": "控制连接与数据连接",
+  "order": 3,
+  "importance": "medium",
+  "content": "content/knowledge/CN/CN-06-03.md"
+}

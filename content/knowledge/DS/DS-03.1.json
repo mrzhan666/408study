@@ -1,0 +1,10 @@
+{
+  "id": "DS-03.1",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "name": "栈",
+  "summary": "顺序栈、链栈、共享栈；出入栈序列与卡特兰数",
+  "order": 1,
+  "importance": "medium",
+  "content": "content/knowledge/DS/DS-03-01.md"
+}

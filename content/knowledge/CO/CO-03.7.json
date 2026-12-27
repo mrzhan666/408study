@@ -1,0 +1,10 @@
+{
+  "id": "CO-03.7",
+  "subject": "CO",
+  "chapterId": "CO-03",
+  "name": "外部存储器",
+  "summary": "磁盘结构与读写时间、RAID、固态硬盘",
+  "order": 7,
+  "importance": "low",
+  "content": "content/knowledge/CO/CO-03-07.md"
+}

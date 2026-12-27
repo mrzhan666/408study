@@ -1,0 +1,10 @@
+{
+  "id": "CO-04.1",
+  "subject": "CO",
+  "chapterId": "CO-04",
+  "name": "指令格式",
+  "summary": "操作码与地址码、定长与扩展操作码、各类地址指令、地址码位数计算",
+  "order": 1,
+  "importance": "high",
+  "content": "content/knowledge/CO/CO-04-01.md"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "DS-08.1",
+  "subject": "DS",
+  "chapterId": "DS-08",
+  "name": "排序的基本概念",
+  "summary": "稳定性、内部排序与外部排序、比较次数与移动次数",
+  "order": 1,
+  "importance": "medium",
+  "content": "content/knowledge/DS/DS-08-01.md"
+}

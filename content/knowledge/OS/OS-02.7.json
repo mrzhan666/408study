@@ -1,0 +1,10 @@
+{
+  "id": "OS-02.7",
+  "subject": "OS",
+  "chapterId": "OS-02",
+  "name": "同步与互斥",
+  "summary": "临界资源与临界区、信号量、用信号量实现互斥、同步与前驱关系",
+  "order": 7,
+  "importance": "high",
+  "content": "content/knowledge/OS/OS-02-07.md"
+}

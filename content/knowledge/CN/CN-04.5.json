@@ -1,0 +1,10 @@
+{
+  "id": "CN-04.5",
+  "subject": "CN",
+  "chapterId": "CN-04",
+  "name": "IP 组播与 IGMP",
+  "summary": "移动 IP",
+  "order": 5,
+  "importance": "low",
+  "content": "content/knowledge/CN/CN-04-05.md"
+}

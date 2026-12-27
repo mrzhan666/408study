@@ -1,0 +1,10 @@
+{
+  "id": "DS-08.4",
+  "subject": "DS",
+  "chapterId": "DS-08",
+  "name": "选择类",
+  "summary": "简单选择、堆排序（建堆、调整、插入删除、比较次数）",
+  "order": 4,
+  "importance": "high",
+  "content": "content/knowledge/DS/DS-08-04.md"
+}

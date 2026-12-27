@@ -1,0 +1,10 @@
+{
+  "id": "DS-05.10",
+  "subject": "DS",
+  "chapterId": "DS-05",
+  "name": "红黑树",
+  "summary": "定义、性质、与 AVL 的比较",
+  "order": 10,
+  "importance": "medium",
+  "content": "content/knowledge/DS/DS-05-10.md"
+}

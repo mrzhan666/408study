@@ -1,0 +1,10 @@
+{
+  "id": "OS-04.1",
+  "subject": "OS",
+  "chapterId": "OS-04",
+  "name": "文件的概念与逻辑结构",
+  "summary": "目录结构与文件控制块",
+  "order": 1,
+  "importance": "medium",
+  "content": "content/knowledge/OS/OS-04-01.md"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "CN-02.2",
+  "subject": "CN",
+  "chapterId": "CN-02",
+  "name": "编码与调制",
+  "summary": "常见编码（NRZ、曼彻斯特、差分曼彻斯特等）、调制方法、PCM",
+  "order": 2,
+  "importance": "medium",
+  "content": "content/knowledge/CN/CN-02-02.md"
+}

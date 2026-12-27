@@ -1,0 +1,10 @@
+{
+  "id": "DS-05.6",
+  "subject": "DS",
+  "chapterId": "DS-05",
+  "name": "哈夫曼树与哈夫曼编码",
+  "summary": "WPL、前缀码",
+  "order": 6,
+  "importance": "high",
+  "content": "content/knowledge/DS/DS-05-06.md"
+}

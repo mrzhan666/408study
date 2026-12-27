@@ -1,0 +1,10 @@
+{
+  "id": "OS-02.9",
+  "subject": "OS",
+  "chapterId": "OS-02",
+  "name": "经典同步问题",
+  "summary": "生产者消费者、读者写者、哲学家进餐、吸烟者",
+  "order": 9,
+  "importance": "high",
+  "content": "content/knowledge/OS/OS-02-09.md"
+}

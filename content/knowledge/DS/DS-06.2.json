@@ -1,0 +1,10 @@
+{
+  "id": "DS-06.2",
+  "subject": "DS",
+  "chapterId": "DS-06",
+  "name": "图的存储",
+  "summary": "邻接矩阵、邻接表、十字链表、邻接多重表",
+  "order": 2,
+  "importance": "medium",
+  "content": "content/knowledge/DS/DS-06-02.md"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "CO-02.6",
+  "subject": "CO",
+  "chapterId": "CO-02",
+  "name": "校验码",
+  "summary": "奇偶校验、海明码、循环冗余码（CRC）",
+  "order": 6,
+  "importance": "high",
+  "content": "content/knowledge/CO/CO-02-06.md"
+}

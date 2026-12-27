@@ -1,0 +1,10 @@
+{
+  "id": "DS-06.6",
+  "subject": "DS",
+  "chapterId": "DS-06",
+  "name": "有向无环图与拓扑排序",
+  "summary": "含 DAG 描述表达式",
+  "order": 6,
+  "importance": "medium",
+  "content": "content/knowledge/DS/DS-06-06.md"
+}

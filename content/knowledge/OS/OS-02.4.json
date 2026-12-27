@@ -1,0 +1,10 @@
+{
+  "id": "OS-02.4",
+  "subject": "OS",
+  "chapterId": "OS-02",
+  "name": "进程通信",
+  "summary": "共享存储、消息传递、管道",
+  "order": 4,
+  "importance": "medium",
+  "content": "content/knowledge/OS/OS-02-04.md"
+}

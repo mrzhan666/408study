@@ -1,0 +1,10 @@
+{
+  "id": "OS-01.5",
+  "subject": "OS",
+  "chapterId": "OS-01",
+  "name": "体系结构",
+  "summary": "大内核与微内核",
+  "order": 5,
+  "importance": "low",
+  "content": "content/knowledge/OS/OS-01-05.md"
+}

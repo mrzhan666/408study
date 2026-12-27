@@ -1,0 +1,10 @@
+{
+  "id": "CO-05.3",
+  "subject": "CO",
+  "chapterId": "CO-05",
+  "name": "数据通路",
+  "summary": "单总线与多总线结构、指令的微操作序列",
+  "order": 3,
+  "importance": "high",
+  "content": "content/knowledge/CO/CO-05-03.md"
+}

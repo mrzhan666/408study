@@ -1,0 +1,10 @@
+{
+  "id": "DS-05.8",
+  "subject": "DS",
+  "chapterId": "DS-05",
+  "name": "二叉排序树",
+  "summary": "查找、插入、删除、平均查找长度",
+  "order": 8,
+  "importance": "high",
+  "content": "content/knowledge/DS/DS-05-08.md"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "CN-05.3",
+  "subject": "CN",
+  "chapterId": "CN-05",
+  "name": "TCP",
+  "summary": "报文段首部、连接管理（三次握手、四次挥手）、可靠传输、流量控制（滑动窗口）、拥塞控制（慢开始、拥塞避免、快重传、快恢复）",
+  "order": 3,
+  "importance": "high",
+  "content": "content/knowledge/CN/CN-05-03.md"
+}

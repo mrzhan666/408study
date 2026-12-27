@@ -1,0 +1,10 @@
+{
+  "id": "CN-05.1",
+  "subject": "CN",
+  "chapterId": "CN-05",
+  "name": "传输层的功能",
+  "summary": "端口、套接字、面向连接与无连接服务",
+  "order": 1,
+  "importance": "medium",
+  "content": "content/knowledge/CN/CN-05-01.md"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "DS-08.7",
+  "subject": "DS",
+  "chapterId": "DS-08",
+  "name": "各内部排序算法的比较与选用",
+  "order": 7,
+  "importance": "high",
+  "content": "content/knowledge/DS/DS-08-07.md"
+}

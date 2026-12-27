@@ -1,0 +1,10 @@
+{
+  "id": "CN-03.3",
+  "subject": "CN",
+  "chapterId": "CN-03",
+  "name": "介质访问控制",
+  "summary": "信道划分复用、CSMA/CD（最小帧长）、CSMA/CA",
+  "order": 3,
+  "importance": "high",
+  "content": "content/knowledge/CN/CN-03-03.md"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "CN-03.1",
+  "subject": "CN",
+  "chapterId": "CN-03",
+  "name": "功能",
+  "summary": "封装成帧、透明传输、差错控制（检错编码、纠错编码）",
+  "order": 1,
+  "importance": "medium",
+  "content": "content/knowledge/CN/CN-03-01.md"
+}

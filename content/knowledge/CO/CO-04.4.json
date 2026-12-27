@@ -1,0 +1,10 @@
+{
+  "id": "CO-04.4",
+  "subject": "CO",
+  "chapterId": "CO-04",
+  "name": "高级语言与机器级代码",
+  "summary": "过程调用、栈帧、选择与循环语句、数组与结构体的访问",
+  "order": 4,
+  "importance": "high",
+  "content": "content/knowledge/CO/CO-04-04.md"
+}

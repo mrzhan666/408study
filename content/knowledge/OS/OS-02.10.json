@@ -1,0 +1,10 @@
+{
+  "id": "OS-02.10",
+  "subject": "OS",
+  "chapterId": "OS-02",
+  "name": "死锁",
+  "summary": "必要条件、预防、避免（银行家算法、安全序列）、检测与解除",
+  "order": 10,
+  "importance": "high",
+  "content": "content/knowledge/OS/OS-02-10.md"
+}

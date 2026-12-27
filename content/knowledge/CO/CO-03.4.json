@@ -1,0 +1,9 @@
+{
+  "id": "CO-03.4",
+  "subject": "CO",
+  "chapterId": "CO-03",
+  "name": "双端口 RAM 与多模块交叉存储器",
+  "order": 4,
+  "importance": "medium",
+  "content": "content/knowledge/CO/CO-03-04.md"
+}

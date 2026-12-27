@@ -1,0 +1,10 @@
+{
+  "id": "CN-01.1",
+  "subject": "CN",
+  "chapterId": "CN-01",
+  "name": "基本概念",
+  "summary": "组成、分类、性能指标（带宽、速率、吞吐量、时延、时延带宽积、往返时延）",
+  "order": 1,
+  "importance": "medium",
+  "content": "content/knowledge/CN/CN-01-01.md"
+}

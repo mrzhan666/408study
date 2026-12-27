@@ -1,0 +1,10 @@
+{
+  "id": "CN-04.4",
+  "subject": "CN",
+  "chapterId": "CN-04",
+  "name": "路由算法与协议",
+  "summary": "RIP、OSPF、BGP 的原理与比较",
+  "order": 4,
+  "importance": "high",
+  "content": "content/knowledge/CN/CN-04-04.md"
+}

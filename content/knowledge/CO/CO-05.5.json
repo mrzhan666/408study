@@ -1,0 +1,10 @@
+{
+  "id": "CO-05.5",
+  "subject": "CO",
+  "chapterId": "CO-05",
+  "name": "指令流水线",
+  "summary": "五段流水线、三类冒险与解决方法（转发、阻塞、分支预测）、吞吐率与加速比、超标量与超流水线",
+  "order": 5,
+  "importance": "high",
+  "content": "content/knowledge/CO/CO-05-05.md"
+}

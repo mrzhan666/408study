@@ -1,0 +1,10 @@
+{
+  "id": "OS-01.6",
+  "subject": "OS",
+  "chapterId": "OS-01",
+  "name": "操作系统引导",
+  "summary": "虚拟机",
+  "order": 6,
+  "importance": "low",
+  "content": "content/knowledge/OS/OS-01-06.md"
+}

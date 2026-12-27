@@ -1,0 +1,10 @@
+{
+  "id": "CN-06.4",
+  "subject": "CN",
+  "chapterId": "CN-06",
+  "name": "电子邮件",
+  "summary": "SMTP、POP3、IMAP、MIME",
+  "order": 4,
+  "importance": "low",
+  "content": "content/knowledge/CN/CN-06-04.md"
+}

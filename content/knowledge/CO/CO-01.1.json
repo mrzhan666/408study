@@ -1,0 +1,9 @@
+{
+  "id": "CO-01.1",
+  "subject": "CO",
+  "chapterId": "CO-01",
+  "name": "计算机发展历程与分类",
+  "order": 1,
+  "importance": "low",
+  "content": "content/knowledge/CO/CO-01-01.md"
+}

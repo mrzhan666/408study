@@ -1,0 +1,10 @@
+{
+  "id": "OS-03.6",
+  "subject": "OS",
+  "chapterId": "OS-03",
+  "name": "页面置换算法",
+  "summary": "OPT、FIFO（Belady 异常）、LRU、Clock、改进 Clock",
+  "order": 6,
+  "importance": "high",
+  "content": "content/knowledge/OS/OS-03-06.md"
+}

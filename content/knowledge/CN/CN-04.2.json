@@ -1,0 +1,10 @@
+{
+  "id": "CN-04.2",
+  "subject": "CN",
+  "chapterId": "CN-04",
+  "name": "IPv4",
+  "summary": "数据报格式、IP 地址分类、NAT、子网划分与 CIDR、路由聚合；ARP、DHCP、ICMP",
+  "order": 2,
+  "importance": "high",
+  "content": "content/knowledge/CN/CN-04-02.md"
+}

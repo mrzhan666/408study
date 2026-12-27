@@ -1,0 +1,10 @@
+{
+  "id": "CO-03.6",
+  "subject": "CO",
+  "chapterId": "CO-03",
+  "name": "虚拟存储器",
+  "summary": "页式、段式、段页式；与 Cache 的比较",
+  "order": 6,
+  "importance": "medium",
+  "content": "content/knowledge/CO/CO-03-06.md"
+}

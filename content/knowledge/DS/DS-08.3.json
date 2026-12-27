@@ -1,0 +1,10 @@
+{
+  "id": "DS-08.3",
+  "subject": "DS",
+  "chapterId": "DS-08",
+  "name": "交换类",
+  "summary": "冒泡、快速（划分过程、最好与最坏情况、递归深度）",
+  "order": 3,
+  "importance": "high",
+  "content": "content/knowledge/DS/DS-08-03.md"
+}

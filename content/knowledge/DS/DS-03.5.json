@@ -1,0 +1,10 @@
+{
+  "id": "DS-03.5",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "name": "数组与特殊矩阵",
+  "summary": "对称、三角、三对角矩阵的压缩存储与地址计算；稀疏矩阵",
+  "order": 5,
+  "importance": "high",
+  "content": "content/knowledge/DS/DS-03-05.md"
+}

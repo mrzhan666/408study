@@ -1,0 +1,10 @@
+{
+  "id": "DS-06.7",
+  "subject": "DS",
+  "chapterId": "DS-06",
+  "name": "关键路径",
+  "summary": "AOE 网、四类时间参数、关键活动",
+  "order": 7,
+  "importance": "high",
+  "content": "content/knowledge/DS/DS-06-07.md"
+}

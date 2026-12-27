@@ -1,0 +1,10 @@
+{
+  "id": "OS-01.2",
+  "subject": "OS",
+  "chapterId": "OS-01",
+  "name": "发展历程",
+  "summary": "批处理、分时、实时",
+  "order": 2,
+  "importance": "low",
+  "content": "content/knowledge/OS/OS-01-02.md"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "OS-03.5",
+  "subject": "OS",
+  "chapterId": "OS-03",
+  "name": "虚拟内存",
+  "summary": "请求分页、页表项、缺页中断",
+  "order": 5,
+  "importance": "medium",
+  "content": "content/knowledge/OS/OS-03-05.md"
+}

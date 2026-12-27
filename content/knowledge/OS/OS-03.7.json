@@ -1,0 +1,10 @@
+{
+  "id": "OS-03.7",
+  "subject": "OS",
+  "chapterId": "OS-03",
+  "name": "抖动与工作集",
+  "summary": "页面分配策略",
+  "order": 7,
+  "importance": "low",
+  "content": "content/knowledge/OS/OS-03-07.md"
+}

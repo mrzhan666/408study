@@ -1,0 +1,10 @@
+{
+  "id": "CO-04.2",
+  "subject": "CO",
+  "chapterId": "CO-04",
+  "name": "寻址方式",
+  "summary": "指令寻址；数据寻址（立即、直接、间接、寄存器、寄存器间接、相对、基址、变址、堆栈）与有效地址计算",
+  "order": 2,
+  "importance": "high",
+  "content": "content/knowledge/CO/CO-04-02.md"
+}

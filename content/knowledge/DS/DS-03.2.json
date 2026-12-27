@@ -1,0 +1,10 @@
+{
+  "id": "DS-03.2",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "name": "队列",
+  "summary": "循环队列（判空判满）、链队列、双端队列",
+  "order": 2,
+  "importance": "medium",
+  "content": "content/knowledge/DS/DS-03-02.md"
+}

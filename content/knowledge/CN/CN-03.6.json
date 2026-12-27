@@ -1,0 +1,10 @@
+{
+  "id": "CN-03.6",
+  "subject": "CN",
+  "chapterId": "CN-03",
+  "name": "数据链路层设备",
+  "summary": "网桥、交换机；冲突域与广播域",
+  "order": 6,
+  "importance": "medium",
+  "content": "content/knowledge/CN/CN-03-06.md"
+}

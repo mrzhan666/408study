@@ -1,0 +1,9 @@
+{
+  "id": "OS-02.8",
+  "subject": "OS",
+  "chapterId": "OS-02",
+  "name": "管程",
+  "order": 8,
+  "importance": "medium",
+  "content": "content/knowledge/OS/OS-02-08.md"
+}

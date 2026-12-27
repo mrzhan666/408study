@@ -1,0 +1,9 @@
+{
+  "id": "DS-02.1",
+  "subject": "DS",
+  "chapterId": "DS-02",
+  "name": "线性表的定义与基本操作",
+  "order": 1,
+  "importance": "low",
+  "content": "content/knowledge/DS/DS-02-01.md"
+}

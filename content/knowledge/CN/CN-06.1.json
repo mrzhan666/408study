@@ -1,0 +1,10 @@
+{
+  "id": "CN-06.1",
+  "subject": "CN",
+  "chapterId": "CN-06",
+  "name": "网络应用模型",
+  "summary": "C/S、P2P",
+  "order": 1,
+  "importance": "low",
+  "content": "content/knowledge/CN/CN-06-01.md"
+}

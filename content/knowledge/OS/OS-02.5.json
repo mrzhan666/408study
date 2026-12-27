@@ -1,0 +1,10 @@
+{
+  "id": "OS-02.5",
+  "subject": "OS",
+  "chapterId": "OS-02",
+  "name": "线程",
+  "summary": "用户级与内核级线程、多线程模型",
+  "order": 5,
+  "importance": "medium",
+  "content": "content/knowledge/OS/OS-02-05.md"
+}

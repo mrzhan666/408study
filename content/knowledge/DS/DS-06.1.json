@@ -1,0 +1,10 @@
+{
+  "id": "DS-06.1",
+  "subject": "DS",
+  "chapterId": "DS-06",
+  "name": "图的基本概念",
+  "summary": "有向图与无向图、完全图、子图、连通性与强连通、度、路径",
+  "order": 1,
+  "importance": "medium",
+  "content": "content/knowledge/DS/DS-06-01.md"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "CN-04.3",
+  "subject": "CN",
+  "chapterId": "CN-04",
+  "name": "IPv6",
+  "order": 3,
+  "importance": "low",
+  "content": "content/knowledge/CN/CN-04-03.md"
+}

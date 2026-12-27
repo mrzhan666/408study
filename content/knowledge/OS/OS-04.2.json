@@ -1,0 +1,10 @@
+{
+  "id": "OS-04.2",
+  "subject": "OS",
+  "chapterId": "OS-04",
+  "name": "文件共享与文件保护",
+  "summary": "硬链接、软链接",
+  "order": 2,
+  "importance": "low",
+  "content": "content/knowledge/OS/OS-04-02.md"
+}

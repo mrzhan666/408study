@@ -1,0 +1,10 @@
+{
+  "id": "CO-01.3",
+  "subject": "CO",
+  "chapterId": "CO-01",
+  "name": "性能指标",
+  "summary": "主频、CPI、MIPS、MFLOPS、CPU 执行时间、字长、吞吐量、响应时间",
+  "order": 3,
+  "importance": "high",
+  "content": "content/knowledge/CO/CO-01-03.md"
+}

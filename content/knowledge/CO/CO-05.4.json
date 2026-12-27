@@ -1,0 +1,10 @@
+{
+  "id": "CO-05.4",
+  "subject": "CO",
+  "chapterId": "CO-05",
+  "name": "控制器",
+  "summary": "硬布线控制器、微程序控制器、微指令格式与编码",
+  "order": 4,
+  "importance": "medium",
+  "content": "content/knowledge/CO/CO-05-04.md"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "CO-03.2",
+  "subject": "CO",
+  "chapterId": "CO-03",
+  "name": "主存储器",
+  "summary": "SRAM 与 DRAM、刷新、各类 ROM",
+  "order": 2,
+  "importance": "medium",
+  "content": "content/knowledge/CO/CO-03-02.md"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "DS-05.3",
+  "subject": "DS",
+  "chapterId": "DS-05",
+  "name": "二叉树的遍历",
+  "summary": "先序、中序、后序（递归与非递归）、层序；由遍历序列反推二叉树",
+  "order": 3,
+  "importance": "high",
+  "content": "content/knowledge/DS/DS-05-03.md"
+}

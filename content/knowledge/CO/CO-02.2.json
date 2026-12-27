@@ -1,0 +1,10 @@
+{
+  "id": "CO-02.2",
+  "subject": "CO",
+  "chapterId": "CO-02",
+  "name": "定点数的表示",
+  "summary": "原码、反码、补码、移码；表示范围与转换",
+  "order": 2,
+  "importance": "high",
+  "content": "content/knowledge/CO/CO-02-02.md"
+}

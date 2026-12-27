@@ -1,0 +1,10 @@
+{
+  "id": "OS-03.2",
+  "subject": "OS",
+  "chapterId": "OS-03",
+  "name": "连续分配",
+  "summary": "固定分区、动态分区与分配算法（首次、最佳、最坏）、碎片",
+  "order": 2,
+  "importance": "medium",
+  "content": "content/knowledge/OS/OS-03-02.md"
+}

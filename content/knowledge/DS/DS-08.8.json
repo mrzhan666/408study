@@ -1,0 +1,10 @@
+{
+  "id": "DS-08.8",
+  "subject": "DS",
+  "chapterId": "DS-08",
+  "name": "外部排序",
+  "summary": "多路归并、归并趟数、败者树、置换选择排序、最佳归并树",
+  "order": 8,
+  "importance": "medium",
+  "content": "content/knowledge/DS/DS-08-08.md"
+}

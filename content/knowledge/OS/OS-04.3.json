@@ -1,0 +1,10 @@
+{
+  "id": "OS-04.3",
+  "subject": "OS",
+  "chapterId": "OS-04",
+  "name": "文件系统的实现",
+  "summary": "连续、链式、索引、混合索引分配；UNIX inode",
+  "order": 3,
+  "importance": "high",
+  "content": "content/knowledge/OS/OS-04-03.md"
+}

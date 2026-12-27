@@ -1,0 +1,10 @@
+{
+  "id": "DS-02.3",
+  "subject": "DS",
+  "chapterId": "DS-02",
+  "name": "链表",
+  "summary": "单链表、双链表、循环链表、静态链表",
+  "order": 3,
+  "importance": "high",
+  "content": "content/knowledge/DS/DS-02-03.md"
+}

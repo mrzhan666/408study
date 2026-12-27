@@ -1,0 +1,10 @@
+{
+  "id": "CN-03.4",
+  "subject": "CN",
+  "chapterId": "CN-03",
+  "name": "局域网",
+  "summary": "以太网与 MAC 帧、交换机（自学习、转发）、VLAN",
+  "order": 4,
+  "importance": "high",
+  "content": "content/knowledge/CN/CN-03-04.md"
+}

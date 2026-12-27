@@ -1,0 +1,10 @@
+{
+  "id": "CO-03.3",
+  "subject": "CO",
+  "chapterId": "CO-03",
+  "name": "主存与 CPU 的连接",
+  "summary": "位扩展、字扩展、地址分配与片选",
+  "order": 3,
+  "importance": "high",
+  "content": "content/knowledge/CO/CO-03-03.md"
+}

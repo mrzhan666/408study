@@ -1,0 +1,10 @@
+{
+  "id": "DS-08.2",
+  "subject": "DS",
+  "chapterId": "DS-08",
+  "name": "插入类",
+  "summary": "直接插入、折半插入、希尔",
+  "order": 2,
+  "importance": "medium",
+  "content": "content/knowledge/DS/DS-08-02.md"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "CO-01.2",
+  "subject": "CO",
+  "chapterId": "CO-01",
+  "name": "计算机系统层次结构",
+  "summary": "冯·诺依曼结构、五大部件、硬件与软件、翻译与解释",
+  "order": 2,
+  "importance": "medium",
+  "content": "content/knowledge/CO/CO-01-02.md"
+}

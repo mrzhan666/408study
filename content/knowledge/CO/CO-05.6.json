@@ -1,0 +1,10 @@
+{
+  "id": "CO-05.6",
+  "subject": "CO",
+  "chapterId": "CO-05",
+  "name": "多处理器",
+  "summary": "SMP、多核、硬件多线程",
+  "order": 6,
+  "importance": "low",
+  "content": "content/knowledge/CO/CO-05-06.md"
+}

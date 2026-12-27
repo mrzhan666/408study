@@ -1,0 +1,10 @@
+{
+  "id": "DS-02.2",
+  "subject": "DS",
+  "chapterId": "DS-02",
+  "name": "顺序表",
+  "summary": "插入和删除的移动次数",
+  "order": 2,
+  "importance": "medium",
+  "content": "content/knowledge/DS/DS-02-02.md"
+}

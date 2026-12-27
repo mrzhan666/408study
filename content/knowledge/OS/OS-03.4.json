@@ -1,0 +1,9 @@
+{
+  "id": "OS-03.4",
+  "subject": "OS",
+  "chapterId": "OS-03",
+  "name": "分段存储与段页式存储",
+  "order": 4,
+  "importance": "medium",
+  "content": "content/knowledge/OS/OS-03-04.md"
+}

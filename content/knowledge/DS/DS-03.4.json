@@ -1,0 +1,10 @@
+{
+  "id": "DS-03.4",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "name": "队列的应用",
+  "summary": "层次遍历、缓冲区、广度优先搜索",
+  "order": 4,
+  "importance": "low",
+  "content": "content/knowledge/DS/DS-03-04.md"
+}

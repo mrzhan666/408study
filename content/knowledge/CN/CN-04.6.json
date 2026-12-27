@@ -1,0 +1,10 @@
+{
+  "id": "CN-04.6",
+  "subject": "CN",
+  "chapterId": "CN-04",
+  "name": "网络层设备",
+  "summary": "路由器、三层交换机；路由表与分组转发",
+  "order": 6,
+  "importance": "medium",
+  "content": "content/knowledge/CN/CN-04-06.md"
+}

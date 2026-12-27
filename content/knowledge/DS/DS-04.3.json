@@ -1,0 +1,10 @@
+{
+  "id": "DS-04.3",
+  "subject": "DS",
+  "chapterId": "DS-04",
+  "name": "KMP 算法",
+  "summary": "next 数组、nextval 数组、时间复杂度",
+  "order": 3,
+  "importance": "high",
+  "content": "content/knowledge/DS/DS-04-03.md"
+}

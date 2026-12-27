@@ -1,0 +1,10 @@
+{
+  "id": "CO-05.1",
+  "subject": "CO",
+  "chapterId": "CO-05",
+  "name": "CPU 的功能与结构",
+  "summary": "运算器、控制器、各类寄存器",
+  "order": 1,
+  "importance": "medium",
+  "content": "content/knowledge/CO/CO-05-01.md"
+}

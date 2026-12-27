@@ -1,0 +1,10 @@
+{
+  "id": "CN-02.1",
+  "subject": "CN",
+  "chapterId": "CN-02",
+  "name": "通信基础",
+  "summary": "码元、波特率与比特率、奈奎斯特定理、香农定理",
+  "order": 1,
+  "importance": "high",
+  "content": "content/knowledge/CN/CN-02-01.md"
+}

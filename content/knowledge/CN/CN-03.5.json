@@ -1,0 +1,10 @@
+{
+  "id": "CN-03.5",
+  "subject": "CN",
+  "chapterId": "CN-03",
+  "name": "广域网协议",
+  "summary": "PPP、HDLC",
+  "order": 5,
+  "importance": "low",
+  "content": "content/knowledge/CN/CN-03-05.md"
+}

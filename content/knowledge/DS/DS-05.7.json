@@ -1,0 +1,9 @@
+{
+  "id": "DS-05.7",
+  "subject": "DS",
+  "chapterId": "DS-05",
+  "name": "并查集",
+  "order": 7,
+  "importance": "medium",
+  "content": "content/knowledge/DS/DS-05-07.md"
+}

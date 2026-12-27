@@ -1,0 +1,10 @@
+{
+  "id": "CO-05.2",
+  "subject": "CO",
+  "chapterId": "CO-05",
+  "name": "指令执行过程",
+  "summary": "取指、间址、执行、中断周期",
+  "order": 2,
+  "importance": "medium",
+  "content": "content/knowledge/CO/CO-05-02.md"
+}

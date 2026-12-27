@@ -1,0 +1,10 @@
+{
+  "id": "CO-02.1",
+  "subject": "CO",
+  "chapterId": "CO-02",
+  "name": "进位计数制及相互转换",
+  "summary": "真值与机器数",
+  "order": 1,
+  "importance": "medium",
+  "content": "content/knowledge/CO/CO-02-01.md"
+}

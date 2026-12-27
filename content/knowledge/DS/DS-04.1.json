@@ -1,0 +1,9 @@
+{
+  "id": "DS-04.1",
+  "subject": "DS",
+  "chapterId": "DS-04",
+  "name": "串的定义与基本操作",
+  "order": 1,
+  "importance": "low",
+  "content": "content/knowledge/DS/DS-04-01.md"
+}

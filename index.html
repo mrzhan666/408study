@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content="408 计算机学科专业基础综合考研学习平台：知识体系、刷题、真题模考、错题复习、学习数据。" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>408 学习平台</title>
+    <script>
+      // 在应用挂载前恢复主题，避免深色模式下的首屏闪白。
+      (function () {
+        try {
+          var saved = localStorage.getItem("k408.theme");
+          var dark =
+            saved === "dark" ||
+            ((saved === null || saved === "system") &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          if (dark) document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+      // GitHub Pages 深链接回退：直接访问 /<仓库>/learn/xxx 时服务器找不到文件，会返回与本页相同的 404.html。
+      // 此时地址栏仍是原路径，这里把原路径存进 ?redirect= 并跳回应用根路径，由应用启动时还原（见 src/lib/spaRedirect.ts）。
+      (function () {
+        try {
+          var root = "%BASE_URL%"; // 形如 '/' 或 '/kaoyan-408/'，构建时由 Vite 替换
+          if (root.charAt(root.length - 1) !== "/") root += "/";
+          var path = location.pathname;
+          if (path !== root && path !== root.slice(0, -1)) {
+            var rest = path.indexOf(root) === 0 ? path.slice(root.length) : path.replace(/^\/+/, "");
+            var target = "/" + rest + location.search + location.hash;
+            location.replace(root + "?redirect=" + encodeURIComponent(target));
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "id": "DS-05.5",
+  "subject": "DS",
+  "chapterId": "DS-05",
+  "name": "树、森林与二叉树的转换",
+  "summary": "树的存储结构（双亲、孩子、孩子兄弟）；树和森林的遍历",
+  "order": 5,
+  "importance": "high",
+  "content": "content/knowledge/DS/DS-05-05.md"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "CN-06.5",
+  "subject": "CN",
+  "chapterId": "CN-06",
+  "name": "WWW 与 HTTP",
+  "summary": "报文格式、方法、Cookie、持久连接、HTTPS",
+  "order": 5,
+  "importance": "medium",
+  "content": "content/knowledge/CN/CN-06-05.md"
+}

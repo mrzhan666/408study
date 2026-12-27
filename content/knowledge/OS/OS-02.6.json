@@ -1,0 +1,10 @@
+{
+  "id": "OS-02.6",
+  "subject": "OS",
+  "chapterId": "OS-02",
+  "name": "处理机调度",
+  "summary": "调度层次、时机与方式、评价指标；FCFS、SJF、HRRN、时间片轮转、优先级、多级反馈队列；周转时间与带权周转时间计算",
+  "order": 6,
+  "importance": "high",
+  "content": "content/knowledge/OS/OS-02-06.md"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "CN-02.3",
+  "subject": "CN",
+  "chapterId": "CN-02",
+  "name": "传输介质",
+  "summary": "物理层设备（中继器、集线器）",
+  "order": 3,
+  "importance": "low",
+  "content": "content/knowledge/CN/CN-02-03.md"
+}

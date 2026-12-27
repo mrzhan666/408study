@@ -1,0 +1,89 @@
+# 推送到 main 分支后自动完成：校验内容 → 运行测试 → 构建 → 发布到 GitHub Pages
+# 也可以在仓库的 Actions 页面手动触发（workflow_dispatch）
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# 发布 Pages 需要的权限；contents 只需要读
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 同一时间只跑一个部署，新提交会取消还在进行中的旧部署
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # 站点部署在 https://<用户名>.github.io/<仓库名>/ 这个子路径下，构建时按仓库名自动设置。
+      # 如果仓库名就是 <用户名>.github.io（部署在根路径），把这里改成 '/'
+      BASE_PATH: /${{ github.event.repository.name }}/
+    steps:
+      - name: 取出代码
+        uses: actions/checkout@v7
+
+      - name: 安装 Node.js（版本见 .node-version），并缓存 npm 依赖
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: 安装依赖（严格按 package-lock.json）
+        run: npm ci
+
+      - name: 校验内容文件
+        run: npm run validate:content
+
+      - name: 运行测试
+        run: npm test
+
+      - name: 构建
+        run: npm run build
+
+      # 新仓库默认没有开启 Pages。这里尝试用工作流自带的令牌开启；如果 GitHub 不允许，
+      # 这一步会跳过，不影响后面步骤，届时到仓库 Settings → Pages 里把 Source 选为 GitHub Actions 即可。
+      - name: 开启 GitHub Pages（若尚未开启）
+        continue-on-error: true
+        uses: actions/github-script@v9
+        with:
+          script: |
+            try {
+              await github.rest.pages.createSite({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                build_type: 'workflow',
+              });
+              core.info('已开启 GitHub Pages，来源设为 GitHub Actions。');
+            } catch (error) {
+              if (error.status === 409) {
+                core.info('GitHub Pages 已经开启，无需处理。');
+              } else {
+                throw error;
+              }
+            }
+
+      - name: 读取 Pages 站点信息
+        uses: actions/configure-pages@v6
+
+      - name: 上传构建产物
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 发布
+        id: deployment
+        uses: actions/deploy-pages@v5

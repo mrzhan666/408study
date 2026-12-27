@@ -1,0 +1,10 @@
+{
+  "id": "DS-07.6",
+  "subject": "DS",
+  "chapterId": "DS-07",
+  "name": "散列表",
+  "summary": "散列函数、冲突处理（线性探测、平方探测、双散列、拉链法）、装填因子、查找成功和失败的 ASL 计算",
+  "order": 6,
+  "importance": "high",
+  "content": "content/knowledge/DS/DS-07-06.md"
+}

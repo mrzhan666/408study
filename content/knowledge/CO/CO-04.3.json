@@ -1,0 +1,9 @@
+{
+  "id": "CO-04.3",
+  "subject": "CO",
+  "chapterId": "CO-04",
+  "name": "CISC 与 RISC 的比较",
+  "order": 3,
+  "importance": "low",
+  "content": "content/knowledge/CO/CO-04-03.md"
+}

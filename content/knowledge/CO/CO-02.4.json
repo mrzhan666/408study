@@ -1,0 +1,10 @@
+{
+  "id": "CO-02.4",
+  "subject": "CO",
+  "chapterId": "CO-02",
+  "name": "浮点数",
+  "summary": "IEEE 754 单精度与双精度、表示范围、规格化、加减运算、舍入；C 语言中的类型转换",
+  "order": 4,
+  "importance": "high",
+  "content": "content/knowledge/CO/CO-02-04.md"
+}

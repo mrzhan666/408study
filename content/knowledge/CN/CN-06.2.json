@@ -1,0 +1,10 @@
+{
+  "id": "CN-06.2",
+  "subject": "CN",
+  "chapterId": "CN-06",
+  "name": "DNS",
+  "summary": "域名结构、域名服务器、解析过程",
+  "order": 2,
+  "importance": "medium",
+  "content": "content/knowledge/CN/CN-06-02.md"
+}

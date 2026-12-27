@@ -1,0 +1,9 @@
+{
+  "id": "DS-07.1",
+  "subject": "DS",
+  "chapterId": "DS-07",
+  "name": "查找的基本概念与平均查找长度（ASL）",
+  "order": 1,
+  "importance": "medium",
+  "content": "content/knowledge/DS/DS-07-01.md"
+}

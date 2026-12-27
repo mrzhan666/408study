@@ -1,0 +1,10 @@
+{
+  "id": "DS-06.5",
+  "subject": "DS",
+  "chapterId": "DS-06",
+  "name": "最短路径",
+  "summary": "BFS（无权图）、Dijkstra、Floyd",
+  "order": 5,
+  "importance": "high",
+  "content": "content/knowledge/DS/DS-06-05.md"
+}

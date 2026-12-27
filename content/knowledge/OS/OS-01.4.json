@@ -1,0 +1,10 @@
+{
+  "id": "OS-01.4",
+  "subject": "OS",
+  "chapterId": "OS-01",
+  "name": "系统调用",
+  "summary": "概念、分类、与库函数的区别",
+  "order": 4,
+  "importance": "high",
+  "content": "content/knowledge/OS/OS-01-04.md"
+}

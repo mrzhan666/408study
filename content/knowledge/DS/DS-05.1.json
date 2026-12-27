@@ -1,0 +1,10 @@
+{
+  "id": "DS-05.1",
+  "subject": "DS",
+  "chapterId": "DS-05",
+  "name": "树的基本概念与性质",
+  "summary": "结点数与度的关系、高度与最多结点数",
+  "order": 1,
+  "importance": "medium",
+  "content": "content/knowledge/DS/DS-05-01.md"
+}

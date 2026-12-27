@@ -1,0 +1,10 @@
+{
+  "id": "CO-03.5",
+  "subject": "CO",
+  "chapterId": "CO-03",
+  "name": "Cache",
+  "summary": "工作原理、地址映射（直接、全相联、组相联）、替换算法、写策略、命中率与平均访问时间计算",
+  "order": 5,
+  "importance": "high",
+  "content": "content/knowledge/CO/CO-03-05.md"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "CO-02.5",
+  "subject": "CO",
+  "chapterId": "CO-02",
+  "name": "算术逻辑单元",
+  "summary": "加法器（串行进位、并行进位）、ALU 的功能",
+  "order": 5,
+  "importance": "medium",
+  "content": "content/knowledge/CO/CO-02-05.md"
+}

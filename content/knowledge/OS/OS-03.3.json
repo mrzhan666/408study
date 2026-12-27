@@ -1,0 +1,10 @@
+{
+  "id": "OS-03.3",
+  "subject": "OS",
+  "chapterId": "OS-03",
+  "name": "分页存储",
+  "summary": "页表、地址变换、快表、多级页表、访存次数",
+  "order": 3,
+  "importance": "high",
+  "content": "content/knowledge/OS/OS-03-03.md"
+}

@@ -1,0 +1,59 @@
+import { lazy, Suspense } from 'react'
+import { Route, Routes } from 'react-router'
+import AppLayout from './layouts/AppLayout'
+import { ErrorBoundary } from './components/ui/ErrorBoundary'
+import { PageLoading } from './components/ui/Spinner'
+import { NAV_ITEMS, type NavItem } from './app/nav'
+
+// 路由级懒加载：首屏只加载首页需要的代码，Markdown 渲染器（含 KaTeX）等用到时再加载
+const HomePage = lazy(() => import('./pages/HomePage'))
+const LearnPage = lazy(() => import('./pages/learn/LearnPage'))
+const PlaceholderPage = lazy(() => import('./pages/PlaceholderPage'))
+const MinePage = lazy(() => import('./pages/MinePage'))
+const SettingsPage = lazy(() => import('./pages/SettingsPage'))
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
+
+/** 尚未上线模块的占位页，文案取自导航配置 */
+function placeholder(path: string): NavItem {
+  const item = NAV_ITEMS.find((i) => i.to === path)
+  if (!item) throw new Error(`导航配置里没有这一项：${path}`)
+  return item
+}
+
+export default function App() {
+  return (
+    <Routes>
+      <Route element={<AppLayout />}>
+        <Route index element={<HomePage />} />
+        <Route path="learn" element={<LearnPage />} />
+        <Route path="learn/:kpId" element={<LearnPage />} />
+        <Route path="me" element={<MinePage />} />
+        <Route path="settings" element={<SettingsPage />} />
+
+        {/* 以下模块尚未上线，先显示说明页 */}
+        <Route path="practice" element={<PlaceholderPage item={placeholder('/practice')} />} />
+        <Route path="exam" element={<PlaceholderPage item={placeholder('/exam')} />} />
+        <Route path="mistakes" element={<PlaceholderPage item={placeholder('/mistakes')} />} />
+        <Route path="stats" element={<PlaceholderPage item={placeholder('/stats')} />} />
+        <Route path="plan" element={<PlaceholderPage item={placeholder('/plan')} />} />
+        <Route path="cheatsheet" element={<PlaceholderPage item={placeholder('/cheatsheet')} />} />
+        <Route path="flashcards" element={<PlaceholderPage item={placeholder('/cheatsheet')} />} />
+        <Route path="visual" element={<PlaceholderPage item={placeholder('/visual')} />} />
+        <Route path="admin" element={<PlaceholderPage item={placeholder('/admin')} />} />
+
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
+  )
+}
+
+/** 应用外壳：路由 + 全局错误边界 */
+export function AppShell() {
+  return (
+    <ErrorBoundary>
+      <Suspense fallback={<PageLoading />}>
+        <App />
+      </Suspense>
+    </ErrorBoundary>
+  )
+}

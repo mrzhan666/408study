@@ -1,0 +1,10 @@
+{
+  "id": "DS-05.9",
+  "subject": "DS",
+  "chapterId": "DS-05",
+  "name": "平衡二叉树（AVL）",
+  "summary": "平衡因子、四种旋转、插入删除、最少结点数",
+  "order": 9,
+  "importance": "high",
+  "content": "content/knowledge/DS/DS-05-09.md"
+}

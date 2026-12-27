@@ -1,0 +1,10 @@
+{
+  "id": "CN-03.2",
+  "subject": "CN",
+  "chapterId": "CN-03",
+  "name": "可靠传输",
+  "summary": "停等协议、回退 N 帧（GBN）、选择重传（SR）；滑动窗口计算",
+  "order": 2,
+  "importance": "high",
+  "content": "content/knowledge/CN/CN-03-02.md"
+}

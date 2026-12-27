@@ -1,0 +1,10 @@
+{
+  "id": "OS-04.5",
+  "subject": "OS",
+  "chapterId": "OS-04",
+  "name": "磁盘管理",
+  "summary": "磁盘结构与读写时间、调度算法（FCFS、SSTF、SCAN、C-SCAN、LOOK、C-LOOK）、提高 I/O 性能的方法",
+  "order": 5,
+  "importance": "high",
+  "content": "content/knowledge/OS/OS-04-05.md"
+}

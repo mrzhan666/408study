@@ -1,0 +1,10 @@
+{
+  "id": "CN-05.2",
+  "subject": "CN",
+  "chapterId": "CN-05",
+  "name": "UDP",
+  "summary": "首部、特点、校验",
+  "order": 2,
+  "importance": "medium",
+  "content": "content/knowledge/CN/CN-05-02.md"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "DS-02.4",
+  "subject": "DS",
+  "chapterId": "DS-02",
+  "name": "典型算法题",
+  "summary": "链表逆置、合并有序链表、找中间结点、判环",
+  "order": 4,
+  "importance": "high",
+  "content": "content/knowledge/DS/DS-02-04.md"
+}
