@@ -1,0 +1,38 @@
+{
+  "id": "CO-02-001",
+  "subject": "CO",
+  "chapterId": "CO-02",
+  "knowledgePointIds": [
+    "CO-02.1"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "进制转换"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "stem": "十进制数 100 转换成二进制数是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "1100100"
+    },
+    {
+      "key": "B",
+      "text": "1101100"
+    },
+    {
+      "key": "C",
+      "text": "1010100"
+    },
+    {
+      "key": "D",
+      "text": "1110100"
+    }
+  ],
+  "answer": "A",
+  "analysis": "100 = 64+32+4 = 2^6+2^5+2^2，对应二进制 1100100。",
+  "score": 2
+}

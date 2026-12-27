@@ -1,0 +1,38 @@
+{
+  "id": "CO-03-003",
+  "subject": "CO",
+  "chapterId": "CO-03",
+  "knowledgePointIds": [
+    "CO-03.4"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "多体交叉"
+  ],
+  "type": "single_choice",
+  "difficulty": 4,
+  "stem": "某存储器存取周期 T = 100ns，总线传输周期 τ = 25ns。采用四体低位交叉编址，连续读取 4 个字所需的时间为（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "100 ns"
+    },
+    {
+      "key": "B",
+      "text": "175 ns"
+    },
+    {
+      "key": "C",
+      "text": "250 ns"
+    },
+    {
+      "key": "D",
+      "text": "400 ns"
+    }
+  ],
+  "answer": "B",
+  "analysis": "交叉存储器连续读 m 个字时间 = T + (m−1)τ = 100 + 3×25 = 175 ns。",
+  "score": 2
+}

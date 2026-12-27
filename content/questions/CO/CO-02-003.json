@@ -1,0 +1,39 @@
+{
+  "id": "CO-02-003",
+  "subject": "CO",
+  "chapterId": "CO-02",
+  "knowledgePointIds": [
+    "CO-02.6"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "CRC",
+    "校验码"
+  ],
+  "type": "single_choice",
+  "difficulty": 4,
+  "stem": "生成多项式 G(x) = x³ + x + 1（即 1011），对信息位 M = 101001 作 CRC 校验，附加的校验位（余数）是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "010"
+    },
+    {
+      "key": "B",
+      "text": "100"
+    },
+    {
+      "key": "C",
+      "text": "110"
+    },
+    {
+      "key": "D",
+      "text": "001"
+    }
+  ],
+  "answer": "B",
+  "analysis": "M 后补 3 个 0 得 101001000，对 1011 作模 2 除法，余数为 100，即校验位 FCS = 100。",
+  "score": 2
+}

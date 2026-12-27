@@ -1,0 +1,38 @@
+{
+  "id": "CO-03-001",
+  "subject": "CO",
+  "chapterId": "CO-03",
+  "knowledgePointIds": [
+    "CO-03.3"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "主存扩展"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "stem": "用 8K×4 位的存储芯片构成 32K×8 位的主存储器，需要的芯片数为（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "4"
+    },
+    {
+      "key": "B",
+      "text": "6"
+    },
+    {
+      "key": "C",
+      "text": "8"
+    },
+    {
+      "key": "D",
+      "text": "16"
+    }
+  ],
+  "answer": "C",
+  "analysis": "总容量 / 单片容量 = (32K×8)/(8K×4) = (32/8)×(8/4) = 4×2 = 8 片。",
+  "score": 2
+}

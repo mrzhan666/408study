@@ -1,0 +1,39 @@
+{
+  "id": "CO-03-002",
+  "subject": "CO",
+  "chapterId": "CO-03",
+  "knowledgePointIds": [
+    "CO-03.5"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "Cache",
+    "直接映射"
+  ],
+  "type": "single_choice",
+  "difficulty": 4,
+  "stem": "某机主存地址 32 位，Cache 容量 16KB，按块传送，块大小 64B，采用直接映射。则主存地址中\"标记（Tag）\"字段占（ ）位。",
+  "options": [
+    {
+      "key": "A",
+      "text": "14"
+    },
+    {
+      "key": "B",
+      "text": "16"
+    },
+    {
+      "key": "C",
+      "text": "18"
+    },
+    {
+      "key": "D",
+      "text": "20"
+    }
+  ],
+  "answer": "C",
+  "analysis": "块内地址 log2 64 = 6 位；Cache 行数 = 16KB/64B = 256 = 2^8，行号 8 位；标记 = 32 − 8 − 6 = 18 位。",
+  "score": 2
+}

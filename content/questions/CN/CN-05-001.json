@@ -1,0 +1,39 @@
+{
+  "id": "CN-05-001",
+  "subject": "CN",
+  "chapterId": "CN-05",
+  "knowledgePointIds": [
+    "CN-05.3"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "TCP",
+    "流量控制"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "stem": "TCP 连接中，甲方收到乙方发来的报文段：接收窗口 rwnd = 10（单位 MSS），而甲方拥塞窗口 cwnd = 16。则甲方本轮最多可发送（ ）个 MSS。",
+  "options": [
+    {
+      "key": "A",
+      "text": "6"
+    },
+    {
+      "key": "B",
+      "text": "10"
+    },
+    {
+      "key": "C",
+      "text": "16"
+    },
+    {
+      "key": "D",
+      "text": "26"
+    }
+  ],
+  "answer": "B",
+  "analysis": "TCP 发送窗口 = min(cwnd, rwnd) = min(16, 10) = 10，受接收方窗口限制。",
+  "score": 2
+}

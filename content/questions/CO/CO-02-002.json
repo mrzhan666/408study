@@ -1,0 +1,38 @@
+{
+  "id": "CO-02-002",
+  "subject": "CO",
+  "chapterId": "CO-02",
+  "knowledgePointIds": [
+    "CO-02.2"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "补码"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "stem": "字长 8 位时，十进制数 −13 的补码表示是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "11110010"
+    },
+    {
+      "key": "B",
+      "text": "11110011"
+    },
+    {
+      "key": "C",
+      "text": "10001101"
+    },
+    {
+      "key": "D",
+      "text": "00001101"
+    }
+  ],
+  "answer": "B",
+  "analysis": "+13 原码 00001101，取反 11110010，末位加 1 得补码 11110011。",
+  "score": 2
+}

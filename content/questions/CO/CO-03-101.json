@@ -1,0 +1,44 @@
+{
+  "id": "CO-03-101",
+  "subject": "CO",
+  "chapterId": "CO-03",
+  "knowledgePointIds": [
+    "CO-03.5"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "Cache",
+    "组相联",
+    "综合"
+  ],
+  "type": "comprehensive",
+  "difficulty": 4,
+  "stem": "某机主存按字节编址，地址 20 位；Cache 数据区容量 8KB，块大小 32B，采用组相联映射，共 128 组。",
+  "subQuestions": [
+    {
+      "label": "（1）",
+      "stem": "给出主存地址的字段划分（标记、组号、块内地址各占多少位）。",
+      "score": 6,
+      "answer": "块内地址 log2 32 = 5 位；组号 log2 128 = 7 位；标记 = 20 − 7 − 5 = 8 位。",
+      "rubric": [
+        "块内 5 位（2 分）",
+        "组号 7 位（2 分）",
+        "标记 8 位（2 分）"
+      ]
+    },
+    {
+      "label": "（2）",
+      "stem": "Cache 数据区共分成多少个块？",
+      "score": 4,
+      "answer": "8KB / 32B = 256 块（每组 256/128 = 2 块，即 2 路组相联）。",
+      "rubric": [
+        "块数 256（2 分）",
+        "说明每组 2 块（2 分）"
+      ]
+    }
+  ],
+  "analysis": "主存地址 = 标记 | 组号 | 块内地址。组相联的组数决定组号位数，块大小决定块内地址位数，剩余即标记位数。",
+  "score": 10
+}

@@ -1,0 +1,39 @@
+{
+  "id": "CN-03-001",
+  "subject": "CN",
+  "chapterId": "CN-03",
+  "knowledgePointIds": [
+    "CN-03.3"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "CSMA/CD",
+    "争用期"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "stem": "在 10Mbps 标准以太网中，最小帧长 64B，则端到端的争用期（往返时延）为（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "25.6 μs"
+    },
+    {
+      "key": "B",
+      "text": "51.2 μs"
+    },
+    {
+      "key": "C",
+      "text": "64 μs"
+    },
+    {
+      "key": "D",
+      "text": "100 μs"
+    }
+  ],
+  "answer": "B",
+  "analysis": "争用期 = 发送 64B 所需时间 = 64×8 bit / 10Mbps = 512 / 10^7 s = 51.2 μs。",
+  "score": 2
+}

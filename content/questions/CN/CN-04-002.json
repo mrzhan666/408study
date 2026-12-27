@@ -1,0 +1,39 @@
+{
+  "id": "CN-04-002",
+  "subject": "CN",
+  "chapterId": "CN-04",
+  "knowledgePointIds": [
+    "CN-04.2"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "广播地址",
+    "IPv4"
+  ],
+  "type": "single_choice",
+  "difficulty": 4,
+  "stem": "某主机 IP 地址 172.16.10.5，子网掩码 255.255.255.0，则该主机所在网络的广播地址是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "172.16.10.0"
+    },
+    {
+      "key": "B",
+      "text": "172.16.10.1"
+    },
+    {
+      "key": "C",
+      "text": "172.16.10.255"
+    },
+    {
+      "key": "D",
+      "text": "172.16.255.255"
+    }
+  ],
+  "answer": "C",
+  "analysis": "掩码 /24，网络号 172.16.10，主机位全 1 即广播地址 172.16.10.255（网络地址为 172.16.10.0）。",
+  "score": 2
+}

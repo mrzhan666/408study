@@ -1,0 +1,38 @@
+{
+  "id": "CO-04-001",
+  "subject": "CO",
+  "chapterId": "CO-04",
+  "knowledgePointIds": [
+    "CO-04.2"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "寻址方式"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "stem": "某指令中给出相对于程序计数器 PC 的偏移量进行寻址（相对寻址）。若取指后 PC = 2002，偏移量为 −4（补码），则操作数的有效地址为（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "1996"
+    },
+    {
+      "key": "B",
+      "text": "1998"
+    },
+    {
+      "key": "C",
+      "text": "2000"
+    },
+    {
+      "key": "D",
+      "text": "2006"
+    }
+  ],
+  "answer": "B",
+  "analysis": "相对寻址 EA = (PC) + 偏移量 = 2002 + (−4) = 1998。注意 PC 已指向下一条指令地址。",
+  "score": 2
+}

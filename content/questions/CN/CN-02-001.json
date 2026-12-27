@@ -1,0 +1,39 @@
+{
+  "id": "CN-02-001",
+  "subject": "CN",
+  "chapterId": "CN-02",
+  "knowledgePointIds": [
+    "CN-02.1"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "奈奎斯特",
+    "通信基础"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "stem": "某信道带宽为 3kHz，采用 4 级（即每个码元携带 2 bit）脉冲调制，按奈奎斯特定理，该信道的极限数据率是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "6 kbps"
+    },
+    {
+      "key": "B",
+      "text": "12 kbps"
+    },
+    {
+      "key": "C",
+      "text": "24 kbps"
+    },
+    {
+      "key": "D",
+      "text": "48 kbps"
+    }
+  ],
+  "answer": "B",
+  "analysis": "奈奎斯特：C = 2W log2 V = 2 × 3kHz × log2 4 = 2 × 3000 × 2 = 12000 bps = 12 kbps。",
+  "score": 2
+}

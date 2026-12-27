@@ -1,0 +1,39 @@
+{
+  "id": "CN-05-003",
+  "subject": "CN",
+  "chapterId": "CN-05",
+  "knowledgePointIds": [
+    "CN-05.3"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "TCP",
+    "确认号"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "stem": "甲方通过 TCP 向乙方发送数据，某报文段序号为 100、携带 200 字节数据。乙方正确接收后，确认号应为（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "100"
+    },
+    {
+      "key": "B",
+      "text": "200"
+    },
+    {
+      "key": "C",
+      "text": "300"
+    },
+    {
+      "key": "D",
+      "text": "301"
+    }
+  ],
+  "answer": "C",
+  "analysis": "确认号 = 期望收到的下一个字节序号 = 100 + 200 = 300。",
+  "score": 2
+}

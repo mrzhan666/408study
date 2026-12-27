@@ -1,0 +1,38 @@
+{
+  "id": "CN-02-002",
+  "subject": "CN",
+  "chapterId": "CN-02",
+  "knowledgePointIds": [
+    "CN-02.1"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "香农公式"
+  ],
+  "type": "single_choice",
+  "difficulty": 4,
+  "stem": "带宽 3kHz、信噪比 30dB 的信道，按香农公式其极限信息传输速率约为（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "12 kbps"
+    },
+    {
+      "key": "B",
+      "text": "约 30 kbps"
+    },
+    {
+      "key": "C",
+      "text": "60 kbps"
+    },
+    {
+      "key": "D",
+      "text": "300 kbps"
+    }
+  ],
+  "answer": "B",
+  "analysis": "30dB → 信噪比 S/N = 10^3 = 1000。C = W log2(1+S/N) = 3000 × log2 1001 ≈ 3000 × 9.97 ≈ 29.9 kbps，约 30 kbps。",
+  "score": 2
+}

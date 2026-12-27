@@ -1,0 +1,38 @@
+{
+  "id": "CO-05-001",
+  "subject": "CO",
+  "chapterId": "CO-05",
+  "knowledgePointIds": [
+    "CO-05.5"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "流水线"
+  ],
+  "type": "single_choice",
+  "difficulty": 4,
+  "stem": "某指令流水线分 5 段，每段耗时 1 个时钟周期。执行 100 条指令所需的时钟周期数（不计冒险）为（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "100"
+    },
+    {
+      "key": "B",
+      "text": "104"
+    },
+    {
+      "key": "C",
+      "text": "105"
+    },
+    {
+      "key": "D",
+      "text": "500"
+    }
+  ],
+  "answer": "B",
+  "analysis": "k 段流水线执行 n 条指令周期数 = k + (n−1) = 5 + 99 = 104。",
+  "score": 2
+}

@@ -1,0 +1,39 @@
+{
+  "id": "CN-04-001",
+  "subject": "CN",
+  "chapterId": "CN-04",
+  "knowledgePointIds": [
+    "CN-04.2"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "子网划分",
+    "IPv4"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "stem": "把网络 192.168.1.0/24 划分为子网掩码为 /26 的子网，每个子网可用的主机地址数是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "62"
+    },
+    {
+      "key": "B",
+      "text": "64"
+    },
+    {
+      "key": "C",
+      "text": "126"
+    },
+    {
+      "key": "D",
+      "text": "128"
+    }
+  ],
+  "answer": "A",
+  "analysis": "/26 主机位 = 32 − 26 = 6 位，地址数 2^6 = 64，去掉网络地址和广播地址，可用主机 = 64 − 2 = 62。",
+  "score": 2
+}

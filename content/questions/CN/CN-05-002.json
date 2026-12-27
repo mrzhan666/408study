@@ -1,0 +1,39 @@
+{
+  "id": "CN-05-002",
+  "subject": "CN",
+  "chapterId": "CN-05",
+  "knowledgePointIds": [
+    "CN-05.3"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "慢开始",
+    "拥塞控制"
+  ],
+  "type": "single_choice",
+  "difficulty": 4,
+  "stem": "TCP 拥塞控制采用慢开始，初始拥塞窗口 cwnd = 1 MSS，未发生超时或快重传。经过 4 个传输轮次（RTT）后，cwnd 为（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "4"
+    },
+    {
+      "key": "B",
+      "text": "8"
+    },
+    {
+      "key": "C",
+      "text": "16"
+    },
+    {
+      "key": "D",
+      "text": "32"
+    }
+  ],
+  "answer": "C",
+  "analysis": "慢开始阶段每轮 cwnd 翻倍：1→2→4→8→16，4 轮后为 16 MSS（未触及门限 ssthresh 时）。",
+  "score": 2
+}

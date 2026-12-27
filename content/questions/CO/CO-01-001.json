@@ -1,0 +1,39 @@
+{
+  "id": "CO-01-001",
+  "subject": "CO",
+  "chapterId": "CO-01",
+  "knowledgePointIds": [
+    "CO-01.3"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "性能指标",
+    "CPI"
+  ],
+  "type": "single_choice",
+  "difficulty": 4,
+  "stem": "某 CPU 主频为 1.2GHz，平均每条指令需 3 个时钟周期（CPI=3）。执行 100 万条指令所需的时间约为（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "1.2 ms"
+    },
+    {
+      "key": "B",
+      "text": "2.5 ms"
+    },
+    {
+      "key": "C",
+      "text": "3.3 ms"
+    },
+    {
+      "key": "D",
+      "text": "5 ms"
+    }
+  ],
+  "answer": "B",
+  "analysis": "时钟周期 = 1/1.2GHz。执行时间 = 指令数 × CPI / 主频 = 10^6 × 3 / 1.2×10^9 = 2.5×10^-3 s = 2.5 ms。",
+  "score": 2
+}

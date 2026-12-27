@@ -1,0 +1,38 @@
+{
+  "id": "CO-02-004",
+  "subject": "CO",
+  "chapterId": "CO-02",
+  "knowledgePointIds": [
+    "CO-02.6"
+  ],
+  "source": "original",
+  "year": null,
+  "verified": true,
+  "tags": [
+    "海明码"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "stem": "对 4 位有效信息配置海明码（能纠正 1 位错），校验位的位数至少为（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "2"
+    },
+    {
+      "key": "B",
+      "text": "3"
+    },
+    {
+      "key": "C",
+      "text": "4"
+    },
+    {
+      "key": "D",
+      "text": "5"
+    }
+  ],
+  "answer": "B",
+  "analysis": "海明码需满足 2^r ≥ k + r + 1，k=4。r=2 时 4<7 不满足；r=3 时 8 ≥ 8 满足，故至少 3 位校验位。",
+  "score": 2
+}
