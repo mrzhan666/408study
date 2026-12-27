@@ -1,0 +1,38 @@
+{
+  "id": "DS-03-031",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": [
+    "DS-03.4"
+  ],
+  "type": "single_choice",
+  "difficulty": 1,
+  "source": "original",
+  "year": null,
+  "stem": "主机向打印机发送数据的速度远高于打印机的打印速度，为此在两者之间设置一个打印缓冲区，先提交的作业先打印。该缓冲区的逻辑结构是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "栈"
+    },
+    {
+      "key": "B",
+      "text": "队列"
+    },
+    {
+      "key": "C",
+      "text": "树"
+    },
+    {
+      "key": "D",
+      "text": "图"
+    }
+  ],
+  "answer": "B",
+  "analysis": "缓冲区中的数据按到达的先后顺序被取出，先进先出，逻辑结构是队列。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "缓冲区"
+  ]
+}

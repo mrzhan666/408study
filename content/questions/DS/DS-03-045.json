@@ -1,0 +1,38 @@
+{
+  "id": "DS-03-045",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": [
+    "DS-03.5"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "source": "original",
+  "year": null,
+  "stem": "稀疏矩阵常用的压缩存储方法是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "三元组表和十字链表"
+    },
+    {
+      "key": "B",
+      "text": "二维数组和三维数组"
+    },
+    {
+      "key": "C",
+      "text": "邻接矩阵和邻接表"
+    },
+    {
+      "key": "D",
+      "text": "顺序表和单链表"
+    }
+  ],
+  "answer": "A",
+  "analysis": "稀疏矩阵中非零元素很少，只需记录每个非零元素的行号、列号和值，用三元组表（顺序存储）或十字链表（链式存储）存储。邻接矩阵和邻接表用于存储图。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "稀疏矩阵"
+  ]
+}

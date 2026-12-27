@@ -1,0 +1,39 @@
+{
+  "id": "DS-03-015",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": [
+    "DS-03.2"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "source": "original",
+  "year": null,
+  "stem": "用只设尾指针 rear 的、不带头结点的循环单链表表示队列（rear 指向队尾结点），在表长为 n 时，入队和出队的时间复杂度分别为（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "O(1)，O(1)"
+    },
+    {
+      "key": "B",
+      "text": "O(1)，O(n)"
+    },
+    {
+      "key": "C",
+      "text": "O(n)，O(1)"
+    },
+    {
+      "key": "D",
+      "text": "O(n)，O(n)"
+    }
+  ],
+  "answer": "A",
+  "analysis": "入队：在 rear 所指结点之后插入新结点并让 rear 指向它，为 O(1)。出队：队头结点就是 rear->next，删除它只需修改 rear->next，同样为 O(1)。如果只设头指针，入队需要遍历到队尾，为 O(n)。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "循环链表",
+    "队列"
+  ]
+}

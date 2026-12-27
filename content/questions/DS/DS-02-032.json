@@ -1,0 +1,38 @@
+{
+  "id": "DS-02-032",
+  "subject": "DS",
+  "chapterId": "DS-02",
+  "knowledgePointIds": [
+    "DS-02.4"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "source": "original",
+  "year": null,
+  "stem": "采用头插法把一个长度为 n 的单链表就地逆置（不新建结点），算法的时间复杂度为（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "O(1)"
+    },
+    {
+      "key": "B",
+      "text": "O(log n)"
+    },
+    {
+      "key": "C",
+      "text": "O(n)"
+    },
+    {
+      "key": "D",
+      "text": "O(n²)"
+    }
+  ],
+  "answer": "C",
+  "analysis": "依次取下每个结点并插入到链表的头部，每个结点只处理一次，共 n 次，时间复杂度为 O(n)；只使用了几个辅助指针，空间复杂度为 O(1)。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "链表逆置"
+  ]
+}

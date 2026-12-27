@@ -1,0 +1,39 @@
+{
+  "id": "DS-03-047",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": [
+    "DS-03.5"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "source": "original",
+  "year": null,
+  "stem": "二维数组 A[1..8][1..10]（8 行 10 列）按列优先存储，每个元素占 2 个存储单元，A[1][1] 的存储地址为 100，则 A[4][6] 的存储地址是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "184"
+    },
+    {
+      "key": "B",
+      "text": "186"
+    },
+    {
+      "key": "C",
+      "text": "188"
+    },
+    {
+      "key": "D",
+      "text": "194"
+    }
+  ],
+  "answer": "B",
+  "analysis": "按列优先存储，A[4][6] 前面有完整的前 5 列共 5 × 8 = 40 个元素，再加上第 6 列中排在它前面的 3 个元素，共 43 个，地址为 100 + 43 × 2 = 186。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "数组",
+    "地址计算"
+  ]
+}

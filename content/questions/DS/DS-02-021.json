@@ -1,0 +1,39 @@
+{
+  "id": "DS-02-021",
+  "subject": "DS",
+  "chapterId": "DS-02",
+  "knowledgePointIds": [
+    "DS-02.3"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "source": "original",
+  "year": null,
+  "stem": "单链表中，在指针 p 所指结点之后插入 s 所指结点，正确的操作是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "`s->next = p->next; p->next = s;`"
+    },
+    {
+      "key": "B",
+      "text": "`p->next = s; s->next = p->next;`"
+    },
+    {
+      "key": "C",
+      "text": "`s->next = p; p->next = s;`"
+    },
+    {
+      "key": "D",
+      "text": "`s->next = p->next; p = s;`"
+    }
+  ],
+  "answer": "A",
+  "analysis": "先让 s 接上 p 原来的后继，再让 p 的后继指向 s。B 中先执行 p->next = s 之后，s->next = p->next 会使 s->next 指向 s 自己，链表被破坏；C 中 s 指向了 p，而 p 的后继也指向 s，形成错误的链接；D 只修改了局部指针 p，链表没有改变。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "单链表",
+    "插入"
+  ]
+}

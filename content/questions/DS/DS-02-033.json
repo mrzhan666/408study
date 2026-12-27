@@ -1,0 +1,39 @@
+{
+  "id": "DS-02-033",
+  "subject": "DS",
+  "chapterId": "DS-02",
+  "knowledgePointIds": [
+    "DS-02.4"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "source": "original",
+  "year": null,
+  "stem": "将两个长度分别为 m 和 n 的递增有序单链表合并为一个递减有序的单链表（不另建结点），算法的时间复杂度最好是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "O(m + n)"
+    },
+    {
+      "key": "B",
+      "text": "O(m × n)"
+    },
+    {
+      "key": "C",
+      "text": "O(max(m, n))"
+    },
+    {
+      "key": "D",
+      "text": "O(m log n)"
+    }
+  ],
+  "answer": "A",
+  "analysis": "设置两个指针同时扫描两条链表，每次比较它们所指的结点，把值较小的结点摘下来用头插法插入结果链表。由于后插入的结点排在前面，结果恰好是递减有序的。每个结点只处理一次，时间复杂度为 O(m + n)。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "有序链表",
+    "合并"
+  ]
+}

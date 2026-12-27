@@ -1,0 +1,38 @@
+{
+  "id": "DS-02-001",
+  "subject": "DS",
+  "chapterId": "DS-02",
+  "knowledgePointIds": [
+    "DS-02.1"
+  ],
+  "type": "single_choice",
+  "difficulty": 1,
+  "source": "original",
+  "year": null,
+  "stem": "关于线性表，下列说法正确的是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "线性表中每个元素都有且仅有一个直接前驱和一个直接后继"
+    },
+    {
+      "key": "B",
+      "text": "线性表是 n（n ≥ 0）个数据特性相同的元素构成的有限序列"
+    },
+    {
+      "key": "C",
+      "text": "线性表只能采用顺序存储结构"
+    },
+    {
+      "key": "D",
+      "text": "线性表中各元素的数据类型必须互不相同"
+    }
+  ],
+  "answer": "B",
+  "analysis": "首元素没有前驱，尾元素没有后继，A 错。线性表既可以顺序存储也可以链式存储，C 错。线性表中数据元素的类型相同，D 错。线性表可以为空表（n = 0），B 正确。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "线性表"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "DS-03-043",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": [
+    "DS-03.5"
+  ],
+  "type": "single_choice",
+  "difficulty": 4,
+  "source": "original",
+  "year": null,
+  "stem": "将 n 阶三对角矩阵按行优先压缩存储到一维数组 B[0..3n − 3] 中（矩阵元素下标从 1 开始，a[1][1] 存放在 B[0]）。元素 a[i][j]（|i − j| ≤ 1）存放在 B 的下标为（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "`2i + j − 3`"
+    },
+    {
+      "key": "B",
+      "text": "`2i + j − 2`"
+    },
+    {
+      "key": "C",
+      "text": "`3i + j − 3`"
+    },
+    {
+      "key": "D",
+      "text": "`i + 2j − 3`"
+    }
+  ],
+  "answer": "A",
+  "analysis": "三对角矩阵第 1 行有 2 个元素，第 2 到第 n − 1 行各有 3 个元素，第 n 行有 2 个元素。第 i 行（1 < i < n）之前共有 2 + 3(i − 2) = 3i − 4 个元素，所以 a[i][i − 1] 的下标为 3i − 4，a[i][i] 为 3i − 3，a[i][i + 1] 为 3i − 2，三种情况可以统一写成 2i + j − 3。验证：a[1][1] 对应 0，a[1][2] 对应 1，a[2][1] 对应 2，与按行存放的顺序一致。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "三对角矩阵",
+    "压缩存储"
+  ]
+}

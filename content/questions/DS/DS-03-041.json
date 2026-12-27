@@ -1,0 +1,39 @@
+{
+  "id": "DS-03-041",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": [
+    "DS-03.5"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "source": "original",
+  "year": null,
+  "stem": "将 10 阶对称矩阵的下三角部分（含主对角线）按行优先压缩存储到一维数组 B 中（矩阵元素下标从 1 开始，B 的下标从 0 开始）。元素 a[8][5] 在 B 中的下标是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "32"
+    },
+    {
+      "key": "B",
+      "text": "33"
+    },
+    {
+      "key": "C",
+      "text": "27"
+    },
+    {
+      "key": "D",
+      "text": "36"
+    }
+  ],
+  "answer": "A",
+  "analysis": "第 1 到第 7 行共有 1 + 2 + … + 7 = 28 个元素，占据 B[0] 到 B[27]；第 8 行从 B[28] 开始，a[8][1] 在 B[28]，a[8][5] 在 B[28 + 4] = B[32]。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "对称矩阵",
+    "压缩存储"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "DS-02-014",
+  "subject": "DS",
+  "chapterId": "DS-02",
+  "knowledgePointIds": [
+    "DS-02.2"
+  ],
+  "type": "single_choice",
+  "difficulty": 1,
+  "source": "original",
+  "year": null,
+  "stem": "设顺序表每个元素占 4 个存储单元，第一个元素的存储地址为 100，则第 6 个元素的存储地址是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "116"
+    },
+    {
+      "key": "B",
+      "text": "120"
+    },
+    {
+      "key": "C",
+      "text": "124"
+    },
+    {
+      "key": "D",
+      "text": "128"
+    }
+  ],
+  "answer": "B",
+  "analysis": "第 i 个元素的地址 = 首地址 + (i − 1) × 每个元素占用的单元数 = 100 + (6 − 1) × 4 = 120。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "顺序表",
+    "地址计算"
+  ]
+}

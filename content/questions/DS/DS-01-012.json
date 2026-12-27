@@ -1,0 +1,38 @@
+{
+  "id": "DS-01-012",
+  "subject": "DS",
+  "chapterId": "DS-01",
+  "knowledgePointIds": [
+    "DS-01.2"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "source": "original",
+  "year": null,
+  "stem": "下列程序段的时间复杂度是（ ）。\n\n```c\nint i = 0, s = 0;\nwhile (s < n) {\n    i++;\n    s = s + i;\n}\n```",
+  "options": [
+    {
+      "key": "A",
+      "text": "O(log n)"
+    },
+    {
+      "key": "B",
+      "text": "O(n)"
+    },
+    {
+      "key": "C",
+      "text": "O(√n)"
+    },
+    {
+      "key": "D",
+      "text": "O(n²)"
+    }
+  ],
+  "answer": "C",
+  "analysis": "第 k 次循环结束时 s = 1 + 2 + … + k = k(k + 1) / 2。循环在 s ≥ n 时结束，所以 k(k + 1) / 2 ≈ n，k ≈ √(2n)，时间复杂度为 O(√n)。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "时间复杂度"
+  ]
+}

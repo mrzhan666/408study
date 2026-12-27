@@ -1,0 +1,38 @@
+{
+  "id": "DS-02-026",
+  "subject": "DS",
+  "chapterId": "DS-02",
+  "knowledgePointIds": [
+    "DS-02.3"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "source": "original",
+  "year": null,
+  "stem": "静态链表用数组的下标代替指针，结点中的\"游标\"存放的是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "下一个元素所在数组的下标"
+    },
+    {
+      "key": "B",
+      "text": "下一个元素的内存地址"
+    },
+    {
+      "key": "C",
+      "text": "数据元素的值"
+    },
+    {
+      "key": "D",
+      "text": "链表的长度"
+    }
+  ],
+  "answer": "A",
+  "analysis": "静态链表借助数组来描述链表，每个数组元素包含数据域和游标域，游标相当于指针，存放的是下一个结点在数组中的下标（通常用 0 或 −1 之类的特殊值表示空指针），而不是内存地址。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "静态链表"
+  ]
+}

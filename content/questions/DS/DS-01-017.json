@@ -1,0 +1,38 @@
+{
+  "id": "DS-01-017",
+  "subject": "DS",
+  "chapterId": "DS-01",
+  "knowledgePointIds": [
+    "DS-01.2"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "source": "original",
+  "year": null,
+  "stem": "某算法在最坏情况下的时间复杂度为 O(n²)。当问题规模 n 足够大并扩大为原来的 2 倍时，其运行时间大约变为原来的（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "2 倍"
+    },
+    {
+      "key": "B",
+      "text": "4 倍"
+    },
+    {
+      "key": "C",
+      "text": "8 倍"
+    },
+    {
+      "key": "D",
+      "text": "不变"
+    }
+  ],
+  "answer": "B",
+  "analysis": "运行时间与 n² 成正比，规模扩大为 2n 后时间为 (2n)² = 4n²，即原来的 4 倍。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "时间复杂度"
+  ]
+}

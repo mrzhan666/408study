@@ -1,0 +1,38 @@
+{
+  "id": "DS-03-012",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": [
+    "DS-03.2"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "source": "original",
+  "year": null,
+  "stem": "循环队列的存储空间为 Q[0..39]（共 40 个单元），初始 front = rear = 0。经过若干次入队、出队后 front = 10、rear = 20（rear 指向队尾元素的下一个位置），则队列中当前的元素个数是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "9"
+    },
+    {
+      "key": "B",
+      "text": "10"
+    },
+    {
+      "key": "C",
+      "text": "11"
+    },
+    {
+      "key": "D",
+      "text": "20"
+    }
+  ],
+  "answer": "B",
+  "analysis": "元素个数为 (rear − front + m) % m = (20 − 10 + 40) % 40 = 10。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "循环队列"
+  ]
+}

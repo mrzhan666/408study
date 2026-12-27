@@ -1,0 +1,39 @@
+{
+  "id": "DS-03-002",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": [
+    "DS-03.1"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "source": "original",
+  "year": null,
+  "stem": "4 个元素按 1, 2, 3, 4 的顺序进栈（进栈和出栈可以交替进行），可能的出栈序列共有（ ）种。",
+  "options": [
+    {
+      "key": "A",
+      "text": "4"
+    },
+    {
+      "key": "B",
+      "text": "10"
+    },
+    {
+      "key": "C",
+      "text": "14"
+    },
+    {
+      "key": "D",
+      "text": "24"
+    }
+  ],
+  "answer": "C",
+  "analysis": "n 个元素依次进栈，可能的出栈序列数是卡特兰数 C(2n, n) / (n + 1)。n = 4 时为 C(8, 4) / 5 = 70 / 5 = 14。24 是 4 个元素的全排列数，但其中有些排列不是合法的出栈序列。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "栈",
+    "卡特兰数"
+  ]
+}

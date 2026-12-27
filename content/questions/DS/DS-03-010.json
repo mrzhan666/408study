@@ -1,0 +1,39 @@
+{
+  "id": "DS-03-010",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": [
+    "DS-03.2"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "source": "original",
+  "year": null,
+  "stem": "循环队列的存储空间为 Q[0..m − 1]，队头指针 front 指向队头元素，队尾指针 rear 指向队尾元素的下一个位置，并采用\"牺牲一个存储单元\"的方法区分队空与队满。队满的条件是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "`(rear + 1) % m == front`"
+    },
+    {
+      "key": "B",
+      "text": "`rear == front`"
+    },
+    {
+      "key": "C",
+      "text": "`(front + 1) % m == rear`"
+    },
+    {
+      "key": "D",
+      "text": "`rear − front == m`"
+    }
+  ],
+  "answer": "A",
+  "analysis": "牺牲一个单元时，队满意味着 rear 再向后走一个位置就和 front 重合，即 (rear + 1) % m == front；rear == front 是队空的条件。这种约定下队列中最多有 m − 1 个元素。注意：有的教材让 rear 指向队尾元素本身，那种约定下队满的条件不同，做题时先看清题目的约定。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "循环队列",
+    "队满"
+  ]
+}

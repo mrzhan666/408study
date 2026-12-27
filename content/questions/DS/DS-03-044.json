@@ -1,0 +1,39 @@
+{
+  "id": "DS-03-044",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": [
+    "DS-03.5"
+  ],
+  "type": "single_choice",
+  "difficulty": 4,
+  "source": "original",
+  "year": null,
+  "stem": "设有一个 100 阶的三对角矩阵按行优先压缩存储在一维数组 B[1..295] 中（a[1][1] 存放在 B[1]），则元素 a[6][6] 在 B 中的下标是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "15"
+    },
+    {
+      "key": "B",
+      "text": "16"
+    },
+    {
+      "key": "C",
+      "text": "17"
+    },
+    {
+      "key": "D",
+      "text": "18"
+    }
+  ],
+  "answer": "B",
+  "analysis": "第 1 行有 2 个元素，第 2 到第 5 行各有 3 个元素，共 2 + 3 × 4 = 14 个，占据 B[1] 到 B[14]；第 6 行从 B[15] 开始，a[6][5] 在 B[15]，a[6][6] 在 B[16]。也可以代入公式：B 的下标从 1 开始时下标为 2i + j − 2 = 16。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "三对角矩阵",
+    "压缩存储"
+  ]
+}

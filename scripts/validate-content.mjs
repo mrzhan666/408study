@@ -125,8 +125,11 @@ for (const subject of SUBJECTS) {
     }
     if (!nonEmpty(q.id)) err(file, '缺少题目 id')
     if (!SUBJECTS.includes(q.subject)) err(file, `subject 不合法：${q.subject}`)
-    if (k.subject !== subject) err(file, `文件放在 ${subject} 目录下，但 subject 是 ${q.subject}`)
+    if (q.subject !== subject) err(file, `文件放在 ${subject} 目录下，但 subject 是 ${q.subject}`)
     if (!chapters.has(q.chapterId)) err(file, `chapterId 不存在：${q.chapterId}`)
+    else if (chapters.get(q.chapterId).subject !== q.subject) {
+      err(file, `subject（${q.subject}）与所属章的科目（${chapters.get(q.chapterId).subject}）不一致`)
+    }
     if (!Array.isArray(q.knowledgePointIds) || q.knowledgePointIds.length === 0) {
       err(file, 'knowledgePointIds 应为非空数组')
     } else {

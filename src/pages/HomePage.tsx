@@ -1,11 +1,16 @@
+import { useMemo } from 'react'
 import { Link } from 'react-router'
-import { ArrowRight, Timer } from 'lucide-react'
+import { ArrowRight, PencilLine, RotateCcw, Timer } from 'lucide-react'
 import { content, getKp, nextKpToStudy, type ContentIndex } from '../data/content'
 import { SUBJECTS } from '../data/subjects'
 import { useSettings } from '../db/settings'
 import { useKpStatusList, type KpMasteryStatus } from '../db/kpStatus'
+import { useAttempts } from '../db/attempts'
+import { useQuestionBank } from '../db/questions'
 import { countdownLabel, daysUntil, formatDateCN } from '../lib/countdown'
 import { summarizeProgress } from '../lib/progress'
+import { accuracyPercent, summarizeAttempts } from '../lib/practice'
+import { toDateKey, todayKey } from '../lib/time'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { buttonVariants } from '../components/ui/Button'
 import { Card, CardBody, CardHeader, CardTitle } from '../components/ui/Card'
@@ -24,6 +29,8 @@ export default function HomePage() {
   useDocumentTitle()
   const settings = useSettings()
   const statusList = useKpStatusList()
+  const bank = useQuestionBank()
+  const attempts = useAttempts()
 
   const days = daysUntil(settings.examDate)
   const lastKp = settings.lastKpId ? getKp(settings.lastKpId) : null
@@ -34,6 +41,13 @@ export default function HomePage() {
   const rows = subjectProgressRows(content, statusOf)
   const total = rows.reduce((sum, r) => sum + r.total, 0)
   const started = rows.reduce((sum, r) => sum + r.started, 0)
+
+  // 今天的做题情况、做错的题目数
+  const todayKeyNow = todayKey()
+  const todayList = attempts?.filter((a) => toDateKey(new Date(a.attemptedAt)) === todayKeyNow) ?? []
+  const today = { count: todayList.length, correct: todayList.filter((a) => a.isCorrect).length }
+  const todayAccuracy = accuracyPercent(today.correct, today.count)
+  const wrongCount = useMemo(() => (attempts ? [...summarizeAttempts(attempts).values()].filter((s) => s.wrong > 0).length : 0), [attempts])
 
   return (
     <div className="grid gap-5 lg:grid-cols-3">
@@ -134,6 +148,40 @@ export default function HomePage() {
 
         <Card>
           <CardHeader className="pt-5">
+            <CardTitle>刷题</CardTitle>
+            <span className="text-xs tabular-nums text-zinc-500 dark:text-zinc-400">题库 {bank ? bank.questions.length : '…'} 题</span>
+          </CardHeader>
+          <CardBody className="space-y-3 pt-3">
+            <div className="flex items-center justify-between">
+              <span className="text-sm text-zinc-700 dark:text-zinc-300">今日做题</span>
+              <span className="text-sm font-semibold tabular-nums text-zinc-900 dark:text-zinc-50">
+                {today.count} 题{todayAccuracy !== null ? ` · 正确率 ${todayAccuracy}%` : ''}
+              </span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-sm text-zinc-700 dark:text-zinc-300">做错的题</span>
+              <span className="text-sm font-semibold tabular-nums text-zinc-900 dark:text-zinc-50">{wrongCount} 道</span>
+            </div>
+            <div className="flex gap-2 pt-1">
+              <Link to="/practice" className={buttonVariants('accent', 'md', 'flex-1')}>
+                <PencilLine className="size-4" aria-hidden="true" />
+                开始刷题
+              </Link>
+              <Link
+                to="/practice?status=wrong"
+                aria-disabled={wrongCount === 0}
+                title={wrongCount === 0 ? '还没有做错的题' : undefined}
+                className={buttonVariants('secondary', 'md', wrongCount === 0 ? 'pointer-events-none opacity-50' : undefined)}
+              >
+                <RotateCcw className="size-4" aria-hidden="true" />
+                重做错题
+              </Link>
+            </div>
+          </CardBody>
+        </Card>
+
+        <Card>
+          <CardHeader className="pt-5">
             <CardTitle>今日</CardTitle>
           </CardHeader>
           <CardBody className="space-y-3 pt-3">
@@ -142,7 +190,7 @@ export default function HomePage() {
               <span className="text-sm font-semibold tabular-nums text-zinc-900 dark:text-zinc-50">0 题</span>
             </div>
             <p className="text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
-              刷题与错题本上线后，这里会显示今天到期的错题复习任务；学习计划上线后可在这里打卡今日任务。
+              错题本上线后，这里会显示今天到期的错题复习任务；学习计划上线后可在这里打卡今日任务。
             </p>
           </CardBody>
         </Card>

@@ -1,0 +1,39 @@
+{
+  "id": "DS-03-042",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": [
+    "DS-03.5"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "source": "original",
+  "year": null,
+  "stem": "n 阶下三角矩阵（下三角含主对角线）按行优先压缩存储，上三角的常数项另外用一个单元存放。压缩后共需要（ ）个存储单元。",
+  "options": [
+    {
+      "key": "A",
+      "text": "n(n − 1) / 2"
+    },
+    {
+      "key": "B",
+      "text": "n(n + 1) / 2"
+    },
+    {
+      "key": "C",
+      "text": "n(n + 1) / 2 + 1"
+    },
+    {
+      "key": "D",
+      "text": "n²"
+    }
+  ],
+  "answer": "C",
+  "analysis": "下三角（含对角线）共有 1 + 2 + … + n = n(n + 1) / 2 个元素，再加上存放上三角常数的 1 个单元，共 n(n + 1) / 2 + 1 个。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "三角矩阵",
+    "压缩存储"
+  ]
+}

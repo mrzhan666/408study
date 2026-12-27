@@ -1,0 +1,38 @@
+{
+  "id": "DS-03-005",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": [
+    "DS-03.1"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "source": "original",
+  "year": null,
+  "stem": "两个栈共享一个长度为 n 的数组空间 S[0..n − 1]：栈 1 的栈底在下标 0 处，栈顶指针 top1 的初值为 −1，向上增长；栈 2 的栈底在下标 n − 1 处，栈顶指针 top2 的初值为 n，向下增长（两个指针都指向栈顶元素）。判断栈满的条件是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "`top2 − top1 == 1`"
+    },
+    {
+      "key": "B",
+      "text": "`top1 == top2`"
+    },
+    {
+      "key": "C",
+      "text": "`top1 + top2 == n`"
+    },
+    {
+      "key": "D",
+      "text": "`top2 − top1 == 0`"
+    }
+  ],
+  "answer": "A",
+  "analysis": "栈 1 占用下标 0 到 top1，栈 2 占用下标 top2 到 n − 1。当两个栈顶指针相邻，即 top2 − top1 == 1（等价于 top1 + 1 == top2）时，数组中已经没有空余单元，栈满。top1 == top2 意味着两个栈的元素已经重叠，是溢出后的错误状态。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "共享栈"
+  ]
+}

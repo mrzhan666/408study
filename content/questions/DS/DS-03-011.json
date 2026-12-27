@@ -1,0 +1,38 @@
+{
+  "id": "DS-03-011",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": [
+    "DS-03.2"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "source": "original",
+  "year": null,
+  "stem": "循环队列的存储空间为 Q[0..m − 1]，front 指向队头元素，rear 指向队尾元素的下一个位置，则队列中元素的个数为（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "`(rear − front + m) % m`"
+    },
+    {
+      "key": "B",
+      "text": "`rear − front`"
+    },
+    {
+      "key": "C",
+      "text": "`rear − front + 1`"
+    },
+    {
+      "key": "D",
+      "text": "`(front − rear + m) % m`"
+    }
+  ],
+  "answer": "A",
+  "analysis": "若 rear ≥ front，元素个数为 rear − front；若 rear < front（队尾已经绕回到数组前部），元素个数为 rear − front + m。两种情况可以统一写成 (rear − front + m) % m。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "循环队列"
+  ]
+}

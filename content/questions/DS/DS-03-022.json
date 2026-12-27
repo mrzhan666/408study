@@ -1,0 +1,38 @@
+{
+  "id": "DS-03-022",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": [
+    "DS-03.3"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "source": "original",
+  "year": null,
+  "stem": "在中缀表达式转后缀表达式的算法中（遇到操作数直接输出），栈中存放的是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "操作数"
+    },
+    {
+      "key": "B",
+      "text": "运算符"
+    },
+    {
+      "key": "C",
+      "text": "操作数和运算符"
+    },
+    {
+      "key": "D",
+      "text": "已经生成的后缀表达式"
+    }
+  ],
+  "answer": "B",
+  "analysis": "转换时操作数直接输出到结果中；运算符需要根据优先级和括号决定输出时机，所以先压入栈中保存，等优先级不低于它的运算符输出之后再弹出。对后缀表达式求值时才用栈保存操作数。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "中缀转后缀"
+  ]
+}

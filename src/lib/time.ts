@@ -21,6 +21,15 @@ export function isValidIsoDate(value: string): boolean {
   return date.getFullYear() === y && date.getMonth() === mo - 1 && date.getDate() === d
 }
 
+/** 毫秒时间戳 → YYYY-MM-DD HH:mm（本地时区），用于显示作答时间 */
+export function formatDateTime(ms: number): string {
+  const date = new Date(ms)
+  if (Number.isNaN(date.getTime())) return ''
+  const hh = String(date.getHours()).padStart(2, '0')
+  const mm = String(date.getMinutes()).padStart(2, '0')
+  return `${toDateKey(date)} ${hh}:${mm}`
+}
+
 /** 秒数格式化为 时:分:秒 或 分:秒 */
 export function formatDuration(totalSec: number): string {
   const sec = Math.max(0, Math.floor(totalSec))

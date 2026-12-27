@@ -1,0 +1,38 @@
+{
+  "id": "DS-03-013",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": [
+    "DS-03.2"
+  ],
+  "type": "single_choice",
+  "difficulty": 1,
+  "source": "original",
+  "year": null,
+  "stem": "输入受限的双端队列是指（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "只能在一端插入，两端都可以删除"
+    },
+    {
+      "key": "B",
+      "text": "两端都可以插入，只能在一端删除"
+    },
+    {
+      "key": "C",
+      "text": "两端都可以插入和删除"
+    },
+    {
+      "key": "D",
+      "text": "只能在一端插入和删除"
+    }
+  ],
+  "answer": "A",
+  "analysis": "双端队列的两端都可以进行插入和删除。输入受限是指只能在一端插入（输入），但两端都可以删除（输出）；输出受限则相反，两端都可以插入，只能在一端删除。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "双端队列"
+  ]
+}

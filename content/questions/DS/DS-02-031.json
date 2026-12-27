@@ -1,0 +1,39 @@
+{
+  "id": "DS-02-031",
+  "subject": "DS",
+  "chapterId": "DS-02",
+  "knowledgePointIds": [
+    "DS-02.4"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "source": "original",
+  "year": null,
+  "stem": "用快慢指针判断单链表是否存在环：slow 每次走 1 步，fast 每次走 2 步。若链表有环，两者一定会相遇，原因是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "fast 每轮比 slow 多走 1 步，进入环后两者沿环方向的距离每轮减少 1，迟早减为 0"
+    },
+    {
+      "key": "B",
+      "text": "因为环的长度一定是奇数"
+    },
+    {
+      "key": "C",
+      "text": "因为 fast 会停下来等待 slow"
+    },
+    {
+      "key": "D",
+      "text": "因为 slow 和 fast 的速度相同"
+    }
+  ],
+  "answer": "A",
+  "analysis": "两者都进入环以后，fast 每走一轮比 slow 多走一步，它们之间的距离每轮减少 1，而距离是有限的非负整数，所以迟早变为 0，即两者相遇。这与环长的奇偶性无关；如果链表无环，fast 会先到达空指针，循环结束。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "快慢指针",
+    "判环"
+  ]
+}

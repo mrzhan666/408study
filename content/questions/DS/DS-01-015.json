@@ -1,0 +1,40 @@
+{
+  "id": "DS-01-015",
+  "subject": "DS",
+  "chapterId": "DS-01",
+  "knowledgePointIds": [
+    "DS-01.2"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "source": "original",
+  "year": null,
+  "stem": "下列函数的时间复杂度和空间复杂度分别是（ ）。\n\n```c\nint fact(int n) {\n    if (n <= 1) return 1;\n    return n * fact(n - 1);\n}\n```",
+  "options": [
+    {
+      "key": "A",
+      "text": "O(n)，O(n)"
+    },
+    {
+      "key": "B",
+      "text": "O(n)，O(1)"
+    },
+    {
+      "key": "C",
+      "text": "O(1)，O(n)"
+    },
+    {
+      "key": "D",
+      "text": "O(n²)，O(n)"
+    }
+  ],
+  "answer": "A",
+  "analysis": "每次调用时问题规模减 1，共递归 n 层，每一层内的时间为 O(1)，总时间为 O(n)。递归工作栈的深度为 n，所以空间复杂度为 O(n)。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "递归",
+    "时间复杂度",
+    "空间复杂度"
+  ]
+}

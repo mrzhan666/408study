@@ -1,0 +1,39 @@
+{
+  "id": "DS-02-022",
+  "subject": "DS",
+  "chapterId": "DS-02",
+  "knowledgePointIds": [
+    "DS-02.3"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "source": "original",
+  "year": null,
+  "stem": "在双链表中，p 所指结点不是尾结点（p->next 存在）。在 p 所指结点之后插入 s 所指结点，正确的操作是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "`s->next = p->next; p->next->prior = s; s->prior = p; p->next = s;`"
+    },
+    {
+      "key": "B",
+      "text": "`p->next = s; s->next = p->next; s->prior = p; p->next->prior = s;`"
+    },
+    {
+      "key": "C",
+      "text": "`s->next = p->next; s->prior = p; p->next = s; p->next->prior = s;`"
+    },
+    {
+      "key": "D",
+      "text": "`p->next->prior = s; p->next = s; s->next = p->next; s->prior = p;`"
+    }
+  ],
+  "answer": "A",
+  "analysis": "A 的顺序是安全的：先保存 p 的后继，再修改后继结点的 prior，最后才改 p->next。B、D 中先执行 p->next = s 之后，s->next = p->next 会使 s->next 指向 s 自身。C 中最后一步 p->next->prior = s 此时 p->next 就是 s，等于把 s->prior 改成了 s，而原来后继结点的 prior 并没有被修改。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "双链表",
+    "插入"
+  ]
+}

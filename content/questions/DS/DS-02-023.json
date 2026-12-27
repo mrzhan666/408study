@@ -1,0 +1,39 @@
+{
+  "id": "DS-02-023",
+  "subject": "DS",
+  "chapterId": "DS-02",
+  "knowledgePointIds": [
+    "DS-02.3"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "source": "original",
+  "year": null,
+  "stem": "在双链表中删除 p 所指的结点（p 既不是头结点也不是尾结点），正确的操作是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "`p->prior->next = p->next; p->next->prior = p->prior; free(p);`"
+    },
+    {
+      "key": "B",
+      "text": "`p->prior = p->next; p->next = p->prior; free(p);`"
+    },
+    {
+      "key": "C",
+      "text": "`p->prior->next = p->prior; p->next->prior = p->next; free(p);`"
+    },
+    {
+      "key": "D",
+      "text": "`p->next->prior = p->next; p->prior->next = p->prior; free(p);`"
+    }
+  ],
+  "answer": "A",
+  "analysis": "删除时让前驱结点的 next 和后继结点的 prior 绕过 p，然后释放 p。B 只修改了局部指针 p，前驱和后继结点仍然指向 p；C、D 让前驱、后继结点指向了它们自己，链表被破坏。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "双链表",
+    "删除"
+  ]
+}

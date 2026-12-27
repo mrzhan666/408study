@@ -1,0 +1,39 @@
+{
+  "id": "DS-02-027",
+  "subject": "DS",
+  "chapterId": "DS-02",
+  "knowledgePointIds": [
+    "DS-02.3"
+  ],
+  "type": "single_choice",
+  "difficulty": 1,
+  "source": "original",
+  "year": null,
+  "stem": "与顺序表相比，链表的主要优点是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "便于随机访问任一元素"
+    },
+    {
+      "key": "B",
+      "text": "插入和删除时不需要移动元素"
+    },
+    {
+      "key": "C",
+      "text": "存储密度高"
+    },
+    {
+      "key": "D",
+      "text": "不需要额外的空间来存储结点间的关系"
+    }
+  ],
+  "answer": "B",
+  "analysis": "链表通过修改指针来完成插入和删除，不需要移动数据元素。顺序表才便于随机访问；链表要存放指针域，存储密度比顺序表低，并且需要额外空间存储结点之间的关系。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "链表",
+    "顺序表"
+  ]
+}

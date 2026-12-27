@@ -1,0 +1,38 @@
+{
+  "id": "DS-03-025",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": [
+    "DS-03.3"
+  ],
+  "type": "single_choice",
+  "difficulty": 1,
+  "source": "original",
+  "year": null,
+  "stem": "函数的递归调用在实现时，每一层调用的参数、局部变量和返回地址保存在（ ）中。",
+  "options": [
+    {
+      "key": "A",
+      "text": "队列"
+    },
+    {
+      "key": "B",
+      "text": "栈"
+    },
+    {
+      "key": "C",
+      "text": "二叉树"
+    },
+    {
+      "key": "D",
+      "text": "图"
+    }
+  ],
+  "answer": "B",
+  "analysis": "递归调用是\"后调用先返回\"，符合后进先出的特点，系统用函数调用栈保存每一层的现场信息；递归深度过大时会导致栈溢出。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "递归"
+  ]
+}

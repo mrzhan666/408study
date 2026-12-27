@@ -1,4 +1,17 @@
-import type { Chapter, Importance, KnowledgePoint } from './types'
+import type {
+  Chapter,
+  ComprehensiveQuestion,
+  Difficulty,
+  Importance,
+  KnowledgePoint,
+  Question,
+  QuestionOption,
+  QuestionSource,
+  QuestionType,
+  SingleChoiceQuestion,
+  SubQuestion,
+  SubjectCode,
+} from './types'
 import { isSubjectCode } from './subjects'
 
 /**
@@ -56,4 +69,238 @@ export function parseKnowledgePoint(raw: unknown): KnowledgePoint | null {
     importance,
     content,
   }
+}
+
+// ── 题目 ──────────────────────────────────────────────────────────────────
+
+export function isQuestionType(value: unknown): value is QuestionType {
+  return value === 'single_choice' || value === 'comprehensive'
+}
+
+export function isQuestionSource(value: unknown): value is QuestionSource {
+  return value === 'original' || value === 'exam' || value === 'user'
+}
+
+export function isDifficulty(value: unknown): value is Difficulty {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= 5
+}
+
+function isStringArray(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every((item) => typeof item === 'string')
+}
+
+function isNonEmpty(value: unknown): value is string {
+  return typeof value === 'string' && value.trim() !== ''
+}
+
+/** 题目 id：字母或数字开头，之后可以是字母、数字、点、下划线、短横线，最长 64 位 */
+const QUESTION_ID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/
+
+/**
+ * 题目引用的上下文：章、知识点是否存在、属于哪个科目。
+ * 传入时会检查引用是否存在且与题目同科；不传时只检查格式（内置题库的引用由校验脚本和测试另外检查）。
+ */
+export interface QuestionRefContext {
+  chapterSubject(chapterId: string): SubjectCode | undefined
+  kpSubject(kpId: string): SubjectCode | undefined
+}
+
+export interface QuestionValidation {
+  question: Question | null
+  /** 用中文写的错误说明，可直接展示给用户 */
+  errors: string[]
+}
+
+const OPTION_KEYS = 'ABCDEFGH'
+
+/**
+ * 校验一道题目，同时兼容几种常见的粘贴写法：
+ * - `options` 写成对象 {"A": "…", "B": "…"} 时转成数组；
+ * - 单选题的 `answer` 写成下标 0–3 时转成字母；
+ * - `type` 缺省时按有无 `options` / `subQuestions` 推断；
+ * - `tags` 缺省为 []，`verified` 缺省为 true，非真题的 `year` 置为 null。
+ * 有任何不合法的地方时 question 为 null，errors 里逐条说明。
+ */
+export function validateQuestion(raw: unknown, ctx?: QuestionRefContext): QuestionValidation {
+  if (!isRecord(raw)) return { question: null, errors: ['题目必须是一个 JSON 对象'] }
+
+  const errors: string[] = []
+  const fail = (field: string, message: string) => errors.push(`${field}：${message}`)
+
+  let options: unknown = raw.options
+  if (isRecord(options)) options = Object.entries(options).map(([key, text]) => ({ key, text }))
+  let answer: unknown = raw.answer
+  if (
+    typeof answer === 'number' &&
+    Number.isInteger(answer) &&
+    Array.isArray(options) &&
+    answer >= 0 &&
+    answer < OPTION_KEYS.length
+  ) {
+    answer = OPTION_KEYS[answer]
+  }
+  const type: unknown = raw.type ?? (raw.options !== undefined ? 'single_choice' : raw.subQuestions !== undefined ? 'comprehensive' : null)
+
+  // ── 公共字段 ──
+  let id = ''
+  if (typeof raw.id !== 'string' || !QUESTION_ID.test(raw.id)) fail('id', '必填，以字母或数字开头，只能包含字母、数字、点、下划线、短横线')
+  else id = raw.id
+
+  let subject: SubjectCode | null = null
+  if (!isSubjectCode(raw.subject)) fail('subject', '必须是 DS、CO、OS、CN 之一')
+  else subject = raw.subject
+
+  let chapterId = ''
+  if (typeof raw.chapterId !== 'string' || !CHAPTER_ID.test(raw.chapterId)) {
+    fail('chapterId', '格式应为"科目代码-两位章号"，如 DS-03')
+  } else if (subject && !raw.chapterId.startsWith(`${subject}-`)) {
+    fail('chapterId', `${raw.chapterId} 与科目 ${subject} 不属于同一科`)
+  } else if (ctx && subject && ctx.chapterSubject(raw.chapterId) !== subject) {
+    fail('chapterId', `章节 ${raw.chapterId} 不存在`)
+  } else chapterId = raw.chapterId
+
+  let knowledgePointIds: string[] = []
+  const rawKpIds = raw.knowledgePointIds
+  if (!isStringArray(rawKpIds) || rawKpIds.length === 0) {
+    fail('knowledgePointIds', '必须是非空的字符串数组')
+  } else {
+    for (const kpId of rawKpIds) {
+      if (subject && !kpId.startsWith(`${subject}-`)) fail('knowledgePointIds', `${kpId} 与科目 ${subject} 不属于同一科`)
+      else if (ctx && subject && ctx.kpSubject(kpId) !== subject) fail('knowledgePointIds', `知识点 ${kpId} 不存在`)
+    }
+    knowledgePointIds = [...new Set(rawKpIds)]
+  }
+
+  if (!isQuestionType(type)) fail('type', '必须是 single_choice（单选题）或 comprehensive（综合题）')
+  if (!isDifficulty(raw.difficulty)) fail('difficulty', '必须是 1–5 的整数')
+  if (!isQuestionSource(raw.source)) fail('source', '必须是 original（原创）、exam（真题）或 user（手动录入）')
+
+  const isExam = raw.source === 'exam'
+  const rawYear = raw.year ?? null
+  let year: number | null = null
+  if (isExam && rawYear !== null && !(typeof rawYear === 'number' && Number.isInteger(rawYear) && rawYear >= 1990 && rawYear <= 2100)) {
+    fail('year', '真题年份应为 1990–2100 的整数，不确定时填 null')
+  } else if (isExam) year = rawYear as number | null
+
+  if (!isNonEmpty(raw.stem)) fail('stem', '题干不能为空')
+  if (!isNonEmpty(raw.analysis)) fail('analysis', '解析不能为空')
+
+  const verified = raw.verified ?? true
+  if (typeof verified !== 'boolean') fail('verified', '应为 true（已核对）或 false（待校验）')
+
+  const tags = raw.tags ?? []
+  if (!isStringArray(tags)) fail('tags', '必须是字符串数组')
+
+  // ── 按题型检查 ──
+  let question: Question | null = null
+
+  if (type === 'single_choice') {
+    const score = raw.score ?? 2
+    if (!(typeof score === 'number' && score > 0)) fail('score', '应为正数（408 单选题每题 2 分）')
+
+    let parsedOptions: QuestionOption[] = []
+    if (!Array.isArray(options) || options.length < 2) {
+      fail('options', '单选题至少要有 2 个选项')
+    } else {
+      const keys = new Set<string>()
+      options.forEach((option, index) => {
+        if (!isRecord(option) || !isNonEmpty(option.key) || !isNonEmpty(option.text)) {
+          fail('options', `第 ${index + 1} 个选项需要 key 和非空的 text`)
+          return
+        }
+        if (keys.has(option.key)) {
+          fail('options', `选项 key 重复：${option.key}`)
+          return
+        }
+        keys.add(option.key)
+        parsedOptions.push({ key: option.key, text: option.text })
+      })
+      if (typeof answer !== 'string' || !keys.has(answer)) {
+        fail('answer', keys.size > 0 ? `必须是某个选项的 key（如 ${[...keys].slice(0, 4).join('、')}）` : 'answer 不合法')
+      }
+    }
+
+    if (errors.length === 0 && subject && isDifficulty(raw.difficulty) && isQuestionSource(raw.source) && typeof score === 'number' && typeof answer === 'string') {
+      const single: SingleChoiceQuestion = {
+        id,
+        subject,
+        chapterId,
+        knowledgePointIds,
+        type: 'single_choice',
+        difficulty: raw.difficulty,
+        source: raw.source,
+        year,
+        stem: raw.stem as string,
+        options: parsedOptions,
+        answer,
+        analysis: raw.analysis as string,
+        score,
+        verified: verified as boolean,
+        tags: tags as string[],
+      }
+      question = single
+    }
+  } else if (type === 'comprehensive') {
+    const subs = raw.subQuestions
+    let parsedSubs: SubQuestion[] = []
+    let sum = 0
+    if (!Array.isArray(subs) || subs.length === 0) {
+      fail('subQuestions', '综合题至少要有 1 个小问')
+    } else {
+      subs.forEach((sub, index) => {
+        if (!isRecord(sub)) {
+          fail('subQuestions', `第 ${index + 1} 小问不是对象`)
+          return
+        }
+        const label = isNonEmpty(sub.label) ? sub.label : null
+        const stem = isNonEmpty(sub.stem) ? sub.stem : null
+        const score = typeof sub.score === 'number' && sub.score > 0 ? sub.score : null
+        const answer = isNonEmpty(sub.answer) ? sub.answer : null
+        const rawRubric = sub.rubric ?? []
+        const rubric = isStringArray(rawRubric) ? rawRubric : null
+        if (label === null) fail('subQuestions', `第 ${index + 1} 小问缺少 label（小问序号）`)
+        if (stem === null) fail('subQuestions', `第 ${index + 1} 小问缺少 stem（小问题干）`)
+        if (score === null) fail('subQuestions', `第 ${index + 1} 小问的 score 应为正数`)
+        if (answer === null) fail('subQuestions', `第 ${index + 1} 小问缺少 answer（参考答案）`)
+        if (rubric === null) fail('subQuestions', `第 ${index + 1} 小问的 rubric 应为字符串数组`)
+        if (label !== null && stem !== null && score !== null && answer !== null && rubric !== null) {
+          parsedSubs.push({ label, stem, score, answer, rubric })
+          sum += score
+        }
+      })
+    }
+
+    const score = raw.score ?? sum
+    if (!(typeof score === 'number' && score > 0)) fail('score', '应为正数')
+    else if (parsedSubs.length > 0 && parsedSubs.length === (Array.isArray(subs) ? subs.length : -1) && score !== sum) {
+      fail('score', `各小问分数之和为 ${sum}，与题目总分 ${score} 不一致`)
+    }
+
+    if (errors.length === 0 && subject && isDifficulty(raw.difficulty) && isQuestionSource(raw.source) && typeof score === 'number') {
+      const comprehensive: ComprehensiveQuestion = {
+        id,
+        subject,
+        chapterId,
+        knowledgePointIds,
+        type: 'comprehensive',
+        difficulty: raw.difficulty,
+        source: raw.source,
+        year,
+        stem: raw.stem as string,
+        subQuestions: parsedSubs,
+        analysis: raw.analysis as string,
+        score,
+        verified: verified as boolean,
+        tags: tags as string[],
+      }
+      question = comprehensive
+    }
+  }
+
+  return { question, errors }
+}
+
+/** 严格版：有任何不合法之处就返回 null（用于内置题库文件） */
+export function parseQuestion(raw: unknown): Question | null {
+  return validateQuestion(raw).question
 }

@@ -1,0 +1,38 @@
+{
+  "id": "DS-03-016",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": [
+    "DS-03.2"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "source": "original",
+  "year": null,
+  "stem": "循环队列用长度为 m 的数组存储，采用\"牺牲一个存储单元\"的方法区分队空与队满，则队列中最多能存放的元素个数是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "m"
+    },
+    {
+      "key": "B",
+      "text": "m − 1"
+    },
+    {
+      "key": "C",
+      "text": "m + 1"
+    },
+    {
+      "key": "D",
+      "text": "m / 2"
+    }
+  ],
+  "answer": "B",
+  "analysis": "这种方法故意空出一个单元：当只剩一个空单元时就视为队满，否则 front == rear 无法区分队空还是队满。所以最多存放 m − 1 个元素。如果不牺牲单元，可以增加一个记录元素个数的变量 size 来区分。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "循环队列"
+  ]
+}

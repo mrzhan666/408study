@@ -1,0 +1,38 @@
+{
+  "id": "DS-01-011",
+  "subject": "DS",
+  "chapterId": "DS-01",
+  "knowledgePointIds": [
+    "DS-01.2"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "source": "original",
+  "year": null,
+  "stem": "设 n 为描述问题规模的非负整数，下列程序段的时间复杂度是（ ）。\n\n```c\nint x = 0;\nwhile (x * x < n)\n    x = x + 1;\n```",
+  "options": [
+    {
+      "key": "A",
+      "text": "O(log n)"
+    },
+    {
+      "key": "B",
+      "text": "O(√n)"
+    },
+    {
+      "key": "C",
+      "text": "O(n)"
+    },
+    {
+      "key": "D",
+      "text": "O(n log n)"
+    }
+  ],
+  "answer": "B",
+  "analysis": "设循环体执行了 t 次，结束时 x 的值为 t。循环继续的条件是 x² < n，所以 t 是满足 t² ≥ n 的最小整数，即 t ≈ √n，时间复杂度为 O(√n)。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "时间复杂度"
+  ]
+}

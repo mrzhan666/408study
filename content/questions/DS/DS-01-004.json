@@ -1,0 +1,38 @@
+{
+  "id": "DS-01-004",
+  "subject": "DS",
+  "chapterId": "DS-01",
+  "knowledgePointIds": [
+    "DS-01.1"
+  ],
+  "type": "single_choice",
+  "difficulty": 1,
+  "source": "original",
+  "year": null,
+  "stem": "下列各组数据结构中，全部属于线性结构的是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "栈、队列、串"
+    },
+    {
+      "key": "B",
+      "text": "栈、队列、树"
+    },
+    {
+      "key": "C",
+      "text": "队列、串、图"
+    },
+    {
+      "key": "D",
+      "text": "串、树、图"
+    }
+  ],
+  "answer": "A",
+  "analysis": "栈、队列、串的元素之间都是一对一的关系，属于线性结构；树是一对多的层次结构，图是多对多的结构，它们都是非线性结构。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "逻辑结构"
+  ]
+}

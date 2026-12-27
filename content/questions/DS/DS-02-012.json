@@ -1,0 +1,39 @@
+{
+  "id": "DS-02-012",
+  "subject": "DS",
+  "chapterId": "DS-02",
+  "knowledgePointIds": [
+    "DS-02.2"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "source": "original",
+  "year": null,
+  "stem": "在长度为 n 的顺序表中查找一个表中存在的元素，各元素被查找的概率相同。采用顺序查找时，平均需要比较的次数为（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "n"
+    },
+    {
+      "key": "B",
+      "text": "(n + 1) / 2"
+    },
+    {
+      "key": "C",
+      "text": "n / 2"
+    },
+    {
+      "key": "D",
+      "text": "(n − 1) / 2"
+    }
+  ],
+  "answer": "B",
+  "analysis": "找到第 i 个元素需要比较 i 次。等概率时平均比较次数为 (1 + 2 + … + n) / n = (n + 1) / 2。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "顺序表",
+    "查找"
+  ]
+}

@@ -66,6 +66,9 @@ export interface AttemptRecord extends Synced {
   selfRating: SelfRating | null
   /** 综合题折算得分；单选题 2 或 0 */
   score: number | null
+  /** 作答时这道题的满分。掌握度按 score / maxScore 计算，这样即使题目后来被修改或删除，历史记录仍能正确折算。
+   *  早期记录没有这个字段（undefined），按题目当前分值或 isCorrect 估算 */
+  maxScore: number | null
   durationSec: number
   attemptedAt: number
   mode: AttemptMode

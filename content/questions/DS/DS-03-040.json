@@ -1,0 +1,39 @@
+{
+  "id": "DS-03-040",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": [
+    "DS-03.5"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "source": "original",
+  "year": null,
+  "stem": "将 n 阶对称矩阵 A 的下三角部分（含主对角线，元素下标从 1 开始）按行优先压缩存入一维数组 B[1..n(n + 1) / 2]，每个元素占一个存储单元，a[1][1] 存放在 B[1]。元素 a[i][j]（i ≥ j）存放在 B 的第（ ）个单元。",
+  "options": [
+    {
+      "key": "A",
+      "text": "`i(i − 1) / 2 + j`"
+    },
+    {
+      "key": "B",
+      "text": "`i(i + 1) / 2 + j`"
+    },
+    {
+      "key": "C",
+      "text": "`j(j − 1) / 2 + i`"
+    },
+    {
+      "key": "D",
+      "text": "`i(i − 1) / 2 + j − 1`"
+    }
+  ],
+  "answer": "A",
+  "analysis": "第 1 到第 i − 1 行共有 1 + 2 + … + (i − 1) = i(i − 1) / 2 个元素，a[i][j] 是第 i 行的第 j 个元素，所以它前面共有 i(i − 1) / 2 + j − 1 个元素，存放在第 i(i − 1) / 2 + j 个单元。当 i < j 时利用对称性 a[i][j] = a[j][i]，把下标交换后用同样的公式计算。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "对称矩阵",
+    "压缩存储"
+  ]
+}

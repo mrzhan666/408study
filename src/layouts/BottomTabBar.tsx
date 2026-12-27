@@ -1,4 +1,5 @@
 import { Link, NavLink } from 'react-router'
+import { Search } from 'lucide-react'
 import { MOBILE_TABS } from '../app/nav'
 import { useSettings } from '../db/settings'
 import { daysUntil } from '../lib/countdown'
@@ -15,6 +16,13 @@ export function MobileTopBar() {
         <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">408 学习平台</span>
       </Link>
       <div className="flex items-center gap-1">
+        <Link
+          to="/search"
+          aria-label="搜索"
+          className="flex size-8 items-center justify-center rounded-lg text-zinc-600 transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-blue-600 dark:text-zinc-300 dark:hover:bg-zinc-800"
+        >
+          <Search className="size-[18px]" aria-hidden="true" />
+        </Link>
         {Number.isFinite(days) && (
           <span className="mr-1 rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
             距考试 <span className="font-semibold">{days}</span> 天

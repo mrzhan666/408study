@@ -1,0 +1,39 @@
+{
+  "id": "DS-02-025",
+  "subject": "DS",
+  "chapterId": "DS-02",
+  "knowledgePointIds": [
+    "DS-02.3"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "source": "original",
+  "year": null,
+  "stem": "设带头结点的单链表长度为 n，只已知头指针。下列操作中时间复杂度为 O(1) 的是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "删除首元结点（表头第一个数据结点）"
+    },
+    {
+      "key": "B",
+      "text": "删除尾结点"
+    },
+    {
+      "key": "C",
+      "text": "在表尾插入一个结点"
+    },
+    {
+      "key": "D",
+      "text": "访问第 i 个结点"
+    }
+  ],
+  "answer": "A",
+  "analysis": "删除首元结点只需修改头结点的 next 域，不需要遍历，时间复杂度为 O(1)。删除尾结点、在表尾插入都需要从头开始找到尾结点（或其前驱），访问第 i 个结点也要从头遍历，时间复杂度都是 O(n)。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "单链表",
+    "时间复杂度"
+  ]
+}

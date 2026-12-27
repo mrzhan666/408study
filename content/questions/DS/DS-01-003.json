@@ -1,0 +1,38 @@
+{
+  "id": "DS-01-003",
+  "subject": "DS",
+  "chapterId": "DS-01",
+  "knowledgePointIds": [
+    "DS-01.1"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "source": "original",
+  "year": null,
+  "stem": "抽象数据类型（ADT）的描述由（ ）组成。",
+  "options": [
+    {
+      "key": "A",
+      "text": "数据对象、数据关系、基本操作"
+    },
+    {
+      "key": "B",
+      "text": "数据对象、存储结构、基本操作"
+    },
+    {
+      "key": "C",
+      "text": "逻辑结构、存储结构、算法"
+    },
+    {
+      "key": "D",
+      "text": "数据元素、数据项、数据域"
+    }
+  ],
+  "answer": "A",
+  "analysis": "抽象数据类型只用数据对象、数据关系和基本操作来描述，不涉及数据的具体存储结构和实现细节，所以 B、C 错误。数据项、数据域是数据元素内部的组成成分，与抽象数据类型的定义无关，D 错误。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "抽象数据类型"
+  ]
+}

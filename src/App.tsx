@@ -8,6 +8,12 @@ import { NAV_ITEMS, type NavItem } from './app/nav'
 // 路由级懒加载：首屏只加载首页需要的代码，Markdown 渲染器（含 KaTeX）等用到时再加载
 const HomePage = lazy(() => import('./pages/HomePage'))
 const LearnPage = lazy(() => import('./pages/learn/LearnPage'))
+const PracticePage = lazy(() => import('./pages/practice/PracticePage'))
+const QuestionBankPage = lazy(() => import('./pages/questions/QuestionBankPage'))
+const QuestionDetailPage = lazy(() => import('./pages/questions/QuestionDetailPage'))
+const AdminPage = lazy(() => import('./pages/admin/AdminPage'))
+const QuestionFormPage = lazy(() => import('./pages/admin/QuestionFormPage'))
+const SearchPage = lazy(() => import('./pages/SearchPage'))
 const PlaceholderPage = lazy(() => import('./pages/PlaceholderPage'))
 const MinePage = lazy(() => import('./pages/MinePage'))
 const SettingsPage = lazy(() => import('./pages/SettingsPage'))
@@ -27,11 +33,17 @@ export default function App() {
         <Route index element={<HomePage />} />
         <Route path="learn" element={<LearnPage />} />
         <Route path="learn/:kpId" element={<LearnPage />} />
+        <Route path="practice" element={<PracticePage />} />
+        <Route path="questions" element={<QuestionBankPage />} />
+        <Route path="questions/:id" element={<QuestionDetailPage />} />
+        <Route path="admin" element={<AdminPage />} />
+        <Route path="admin/new" element={<QuestionFormPage mode="new" />} />
+        <Route path="admin/edit/:id" element={<QuestionFormPage mode="edit" />} />
+        <Route path="search" element={<SearchPage />} />
         <Route path="me" element={<MinePage />} />
         <Route path="settings" element={<SettingsPage />} />
 
         {/* 以下模块尚未上线，先显示说明页 */}
-        <Route path="practice" element={<PlaceholderPage item={placeholder('/practice')} />} />
         <Route path="exam" element={<PlaceholderPage item={placeholder('/exam')} />} />
         <Route path="mistakes" element={<PlaceholderPage item={placeholder('/mistakes')} />} />
         <Route path="stats" element={<PlaceholderPage item={placeholder('/stats')} />} />
@@ -39,7 +51,6 @@ export default function App() {
         <Route path="cheatsheet" element={<PlaceholderPage item={placeholder('/cheatsheet')} />} />
         <Route path="flashcards" element={<PlaceholderPage item={placeholder('/cheatsheet')} />} />
         <Route path="visual" element={<PlaceholderPage item={placeholder('/visual')} />} />
-        <Route path="admin" element={<PlaceholderPage item={placeholder('/admin')} />} />
 
         <Route path="*" element={<NotFoundPage />} />
       </Route>

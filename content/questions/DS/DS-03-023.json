@@ -1,0 +1,38 @@
+{
+  "id": "DS-03-023",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": [
+    "DS-03.3"
+  ],
+  "type": "single_choice",
+  "difficulty": 1,
+  "source": "original",
+  "year": null,
+  "stem": "用栈对后缀表达式求值时，栈中存放的是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "操作数"
+    },
+    {
+      "key": "B",
+      "text": "运算符"
+    },
+    {
+      "key": "C",
+      "text": "操作数和运算符"
+    },
+    {
+      "key": "D",
+      "text": "括号"
+    }
+  ],
+  "answer": "A",
+  "analysis": "求值时从左到右扫描：遇到操作数入栈；遇到运算符弹出栈顶的两个操作数进行计算，再把结果入栈。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "后缀表达式"
+  ]
+}

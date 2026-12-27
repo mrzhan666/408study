@@ -1,0 +1,38 @@
+{
+  "id": "DS-03-024",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": [
+    "DS-03.3"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "source": "original",
+  "year": null,
+  "stem": "用栈检查括号是否匹配时，依次读入字符序列 ( [ ) ]（每个字符是一个括号）。下列描述正确的是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "所有括号都正确配对"
+    },
+    {
+      "key": "B",
+      "text": "读到 ')' 时栈顶是 '['，判定为不匹配"
+    },
+    {
+      "key": "C",
+      "text": "读到 ']' 时栈为空，判定为不匹配"
+    },
+    {
+      "key": "D",
+      "text": "读到 ')' 时栈为空"
+    }
+  ],
+  "answer": "B",
+  "analysis": "读入 '(' 和 '[' 时依次入栈；读到 ')' 时栈顶是 '['，与 ')' 不配对，立即判定为不匹配。算法在读到 ')' 时就已经得出结论，不会继续读 ']'，所以 C、D 都不对。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "括号匹配"
+  ]
+}

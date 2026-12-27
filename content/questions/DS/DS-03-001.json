@@ -1,0 +1,39 @@
+{
+  "id": "DS-03-001",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": [
+    "DS-03.1"
+  ],
+  "type": "single_choice",
+  "difficulty": 1,
+  "source": "original",
+  "year": null,
+  "stem": "设进栈序列为 1, 2, 3, 4（进栈和出栈可以交替进行），则不可能得到的出栈序列是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "1, 2, 3, 4"
+    },
+    {
+      "key": "B",
+      "text": "4, 3, 2, 1"
+    },
+    {
+      "key": "C",
+      "text": "1, 3, 2, 4"
+    },
+    {
+      "key": "D",
+      "text": "4, 1, 2, 3"
+    }
+  ],
+  "answer": "D",
+  "analysis": "4 第一个出栈，说明 1、2、3、4 已经全部进栈，此时从栈顶到栈底依次是 3、2、1，接下来只能按 3、2、1 的顺序出栈，所以 D 不可能。A：进一个出一个；B：全部进栈后再依次出栈；C：1 进 1 出，2、3 进栈，3 出，2 出，4 进 4 出。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "栈",
+    "出栈序列"
+  ]
+}

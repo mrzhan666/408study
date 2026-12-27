@@ -1,0 +1,38 @@
+{
+  "id": "DS-01-016",
+  "subject": "DS",
+  "chapterId": "DS-01",
+  "knowledgePointIds": [
+    "DS-01.2"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "source": "original",
+  "year": null,
+  "stem": "算法的空间复杂度通常是指（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "算法程序本身所占用的存储空间"
+    },
+    {
+      "key": "B",
+      "text": "输入数据所占用的存储空间"
+    },
+    {
+      "key": "C",
+      "text": "算法运行过程中除输入数据外所占用的辅助空间随问题规模的变化情况"
+    },
+    {
+      "key": "D",
+      "text": "输出结果所占用的存储空间"
+    }
+  ],
+  "answer": "C",
+  "analysis": "空间复杂度度量的是算法运行时额外使用的辅助空间（变量、栈等）随问题规模 n 增长的变化趋势。程序代码本身以及输入、输出数据占用的空间不属于算法的辅助空间。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "空间复杂度"
+  ]
+}

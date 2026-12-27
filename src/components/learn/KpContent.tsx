@@ -1,11 +1,12 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { ArrowLeft, ArrowRight, FileText, Menu } from 'lucide-react'
+import { ArrowLeft, ArrowRight, FileText, Menu, PencilLine } from 'lucide-react'
 import type { KnowledgePoint } from '../../data/types'
 import { content, hasKpContent, loadKpContent } from '../../data/content'
 import { subjectName } from '../../data/subjects'
 import { markKpStudied } from '../../db/kpStatus'
 import { updateSettings } from '../../db/settings'
+import { useQuestionBank } from '../../db/questions'
 import { extractToc, type TocItem } from '../../lib/markdown'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { useStudyTimer } from '../../hooks/useStudyTimer'
@@ -107,6 +108,9 @@ export function KpContent({ kp }: { kp: KnowledgePoint }) {
   useDocumentTitle(kp.name)
   // 阅读时间计入学习时长（只统计页面可见的时间）
   useStudyTimer(true)
+  // 题库里与这个知识点相关的题目数
+  const bank = useQuestionBank()
+  const questionCount = bank ? bank.questions.filter((q) => q.knowledgePointIds.includes(kp.id)).length : 0
 
   useEffect(() => {
     // 记住上次读到的位置；首次阅读时状态自动变为"学习中"
@@ -154,8 +158,17 @@ export function KpContent({ kp }: { kp: KnowledgePoint }) {
               <p className="mt-2 text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-400">{kp.summary}</p>
             )}
 
-            <div className="mt-4">
+            <div className="mt-4 flex flex-wrap items-center gap-3">
               <KpStatusControl kpId={kp.id} />
+              <Link
+                to={`/practice?kp=${encodeURIComponent(kp.id)}`}
+                className={buttonVariants('secondary', 'sm')}
+                title="练习与这个知识点相关的题目"
+              >
+                <PencilLine className="size-4" aria-hidden="true" />
+                相关题目
+                <span className="tabular-nums text-zinc-500 dark:text-zinc-400">{questionCount}</span>
+              </Link>
             </div>
           </header>
 

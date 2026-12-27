@@ -1,0 +1,39 @@
+{
+  "id": "DS-02-013",
+  "subject": "DS",
+  "chapterId": "DS-02",
+  "knowledgePointIds": [
+    "DS-02.2"
+  ],
+  "type": "single_choice",
+  "difficulty": 1,
+  "source": "original",
+  "year": null,
+  "stem": "在长度为 n 的顺序表中，下列操作的时间复杂度不是 O(1) 的是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "访问第 i 个元素（1 ≤ i ≤ n）"
+    },
+    {
+      "key": "B",
+      "text": "在表尾（第 n + 1 个位置）插入一个元素（存储空间足够）"
+    },
+    {
+      "key": "C",
+      "text": "删除表头元素"
+    },
+    {
+      "key": "D",
+      "text": "读取表长"
+    }
+  ],
+  "answer": "C",
+  "analysis": "顺序表可以按下标随机访问，访问第 i 个元素、读取表长都是 O(1)；在表尾插入不需要移动元素，也是 O(1)。删除表头元素需要把后面的 n − 1 个元素依次前移，时间复杂度为 O(n)。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "顺序表",
+    "时间复杂度"
+  ]
+}

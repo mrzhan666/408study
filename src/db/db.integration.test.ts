@@ -8,6 +8,20 @@ import { BACKUP_FORMAT, createBackup, restoreBackup, type BackupFile } from './b
 import { markKpStudied, setKpStatus } from './kpStatus'
 import { addStudySeconds } from './studySession'
 import { updateSettings } from './settings'
+import { recordAttempt, refreshKpMastery } from './attempts'
+import {
+  applyQuestionOverrides,
+  clearQuestionOverride,
+  deleteErrorReport,
+  deleteUserQuestion,
+  loadQuestionBank,
+  reportQuestionError,
+  saveQuestionOverride,
+  saveUserQuestion,
+  toggleFavorite,
+} from './questions'
+import { builtinQuestions } from '../data/questions'
+import type { Question } from '../data/types'
 
 /** 每个测试都从空数据库开始 */
 beforeEach(async () => {
@@ -151,5 +165,113 @@ describe('备份与恢复', () => {
     await db.kpStatus.bulkPut([kpRow('A', 'learning', 100), kpRow('B', 'learning', 100)])
     await restoreBackup(backupWith({ kpStatus: [kpRow('C', 'learning', 1)] }), 'replace')
     expect((await db.kpStatus.toArray()).map((r) => r.kpId)).toEqual(['C'])
+  })
+})
+
+describe('题库、作答与掌握度', () => {
+  const base = builtinQuestions[0]
+  const single = builtinQuestions.find((q) => q.type === 'single_choice' && q.knowledgePointIds.length === 1)
+  if (!single || single.type !== 'single_choice') throw new Error('内置题库里缺少单选题')
+
+  const imported: Question = {
+    ...single,
+    id: 'U-20261228-ab12',
+    source: 'exam',
+    year: 2020,
+    stem: '导入的真题题干',
+    options: single.options.map((o) => ({ ...o })),
+    knowledgePointIds: [...single.knowledgePointIds],
+    tags: [...single.tags],
+  }
+
+  const answer = (correct: boolean) => ({
+    questionId: single.id,
+    userAnswer: correct ? single.answer : 'Z',
+    isCorrect: correct,
+    selfRating: null,
+    score: correct ? single.score : 0,
+    maxScore: single.score,
+    durationSec: 5,
+    mode: 'practice' as const,
+    knowledgePointIds: [...single.knowledgePointIds],
+  })
+
+  it('题库 = 内置题目 + 对内置题目的修改 + 用户导入的题目', async () => {
+    expect((await loadQuestionBank()).questions).toHaveLength(builtinQuestions.length)
+
+    await saveUserQuestion(imported)
+    await saveQuestionOverride(base.id, { difficulty: 5 })
+    const bank = await loadQuestionBank()
+    expect(bank.questions).toHaveLength(builtinQuestions.length + 1)
+    expect(bank.byId.get(base.id)?.difficulty).toBe(5)
+    expect(bank.byId.get(imported.id)).toEqual(imported)
+    expect(bank.overrides).toHaveLength(1)
+
+    // 放弃修改后恢复原题；删除用户题目后题库回到初始状态
+    await clearQuestionOverride(base.id)
+    await deleteUserQuestion(imported.id)
+    const restored = await loadQuestionBank()
+    expect(restored.byId.get(base.id)).toEqual(base)
+    expect(restored.questions).toHaveLength(builtinQuestions.length)
+    expect(await db.tombstones.get(`userQuestions:${imported.id}`)).toBeDefined()
+  })
+
+  it('不允许把题目以内置题目的 id 存为用户题目；原创来源不能存为用户题目', async () => {
+    await expect(saveUserQuestion({ ...imported, id: base.id })).rejects.toThrow(/重复/)
+    await expect(saveUserQuestion({ ...imported, source: 'original' })).rejects.toThrow(/真题或手动录入/)
+  })
+
+  it('对内置题目的修改如果把题目改坏，则不生效', () => {
+    const patched = applyQuestionOverrides(builtinQuestions, [{ baseId: base.id, patch: { answer: 'Z' }, updatedAt: 0 }])
+    expect(patched[0]).toBe(base)
+    const fine = applyQuestionOverrides(builtinQuestions, [{ baseId: base.id, patch: { stem: '新题干', id: 'HACK' }, updatedAt: 0 }])
+    expect(fine[0]).toMatchObject({ id: base.id, stem: '新题干' })
+  })
+
+  it('记录作答后更新知识点掌握度；证据不足时不改状态，连续做对后变为"已掌握"', async () => {
+    const kpId = single.knowledgePointIds[0]
+
+    for (let i = 0; i < 3; i++) await recordAttempt(answer(true))
+    expect(await db.attempts.count()).toBe(3)
+    expect(await db.kpStatus.get(kpId)).toMatchObject({ status: 'learning', manual: false, mastery: 53 })
+
+    for (let i = 0; i < 4; i++) await recordAttempt(answer(true))
+    expect(await db.kpStatus.get(kpId)).toMatchObject({ status: 'mastered', mastery: 83 })
+
+    // 没有作答记录的知识点不会产生空行
+    expect(await db.kpStatus.count()).toBe(1)
+  })
+
+  it('手动设置过的状态不会被做题结果改写，但掌握度照常更新', async () => {
+    const kpId = single.knowledgePointIds[0]
+    for (let i = 0; i < 7; i++) await recordAttempt(answer(true))
+    await setKpStatus(kpId, 'review')
+    await recordAttempt(answer(false))
+    const record = await db.kpStatus.get(kpId)
+    expect(record).toMatchObject({ status: 'review', manual: true, mastery: 76 })
+  })
+
+  it('重新计算掌握度时，旧记录（没有满分字段）按题目分值折算', async () => {
+    const kpId = single.knowledgePointIds[0]
+    await db.attempts.bulkPut([
+      { ...answer(true), id: 'old-1', score: single.score, maxScore: null, attemptedAt: Date.now(), paperId: null, sessionGroupId: null, updatedAt: 1 },
+    ])
+    await refreshKpMastery([kpId])
+    expect(await db.kpStatus.get(kpId)).toMatchObject({ mastery: 22 })
+  })
+
+  it('收藏可以来回切换并留下墓碑；报错记录可以保存和删除', async () => {
+    await toggleFavorite(single.id)
+    expect(await db.favorites.get(single.id)).toBeDefined()
+    await toggleFavorite(single.id)
+    expect(await db.favorites.get(single.id)).toBeUndefined()
+    expect(await db.tombstones.get(`favorites:${single.id}`)).toBeDefined()
+
+    const report = await reportQuestionError(single.id, '  解析里的结论有误  ')
+    // 首尾空白被去掉
+    expect(report.reason).toBe('解析里的结论有误')
+    expect(await db.errorReports.get(report.id)).toBeDefined()
+    await deleteErrorReport(report.id)
+    expect(await db.errorReports.count()).toBe(0)
   })
 })

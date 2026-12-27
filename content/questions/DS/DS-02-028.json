@@ -1,0 +1,38 @@
+{
+  "id": "DS-02-028",
+  "subject": "DS",
+  "chapterId": "DS-02",
+  "knowledgePointIds": [
+    "DS-02.3"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "source": "original",
+  "year": null,
+  "stem": "单链表设置头结点的主要目的是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "提高查找效率"
+    },
+    {
+      "key": "B",
+      "text": "使空表与非空表、在首元结点位置与其他位置进行插入和删除的操作统一起来"
+    },
+    {
+      "key": "C",
+      "text": "节省存储空间"
+    },
+    {
+      "key": "D",
+      "text": "便于直接计算表长"
+    }
+  ],
+  "answer": "B",
+  "analysis": "有了头结点，首元结点的插入和删除与其他结点一样，都是修改前一个结点（这里是头结点）的 next 域，空表与非空表的处理也一致，算法更简洁统一。头结点并不能提高查找效率，反而多占一个结点的空间，也不能直接得到表长。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "头结点"
+  ]
+}

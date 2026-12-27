@@ -1,0 +1,38 @@
+{
+  "id": "DS-02-024",
+  "subject": "DS",
+  "chapterId": "DS-02",
+  "knowledgePointIds": [
+    "DS-02.3"
+  ],
+  "type": "single_choice",
+  "difficulty": 1,
+  "source": "original",
+  "year": null,
+  "stem": "在带头结点的循环单链表 L 中，指针 p 所指结点为尾结点的条件是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "`p->next == L`"
+    },
+    {
+      "key": "B",
+      "text": "`p->next == NULL`"
+    },
+    {
+      "key": "C",
+      "text": "`p == L`"
+    },
+    {
+      "key": "D",
+      "text": "`p == NULL`"
+    }
+  ],
+  "answer": "A",
+  "analysis": "循环单链表中尾结点的 next 域指回头结点，所以 p->next == L 时 p 是尾结点。循环链表中没有 next 域为空的结点，B 错；p == L 表示 p 是头结点；p == NULL 表示链表为空指针。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "循环链表"
+  ]
+}

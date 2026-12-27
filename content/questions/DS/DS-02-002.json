@@ -1,0 +1,38 @@
+{
+  "id": "DS-02-002",
+  "subject": "DS",
+  "chapterId": "DS-02",
+  "knowledgePointIds": [
+    "DS-02.1"
+  ],
+  "type": "single_choice",
+  "difficulty": 1,
+  "source": "original",
+  "year": null,
+  "stem": "线性表采用链式存储时，其结点的存储地址（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "必须是连续的"
+    },
+    {
+      "key": "B",
+      "text": "部分地址必须连续"
+    },
+    {
+      "key": "C",
+      "text": "一定不连续"
+    },
+    {
+      "key": "D",
+      "text": "连续与否均可以"
+    }
+  ],
+  "answer": "D",
+  "analysis": "链式存储用指针表示数据元素之间的逻辑关系，结点在内存中的位置可以是任意的，既可以连续也可以不连续。是否连续只影响访问方式，不影响链表的逻辑结构。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "链式存储"
+  ]
+}

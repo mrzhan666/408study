@@ -76,7 +76,8 @@ export function buildContentIndex(
   }
 }
 
-function collect<T extends { id: string }>(
+/** 把 import.meta.glob 收集到的模块逐个校验并去重（题目库等其它内容目录也用它） */
+export function collectModules<T extends { id: string }>(
   modules: Record<string, unknown>,
   parse: (raw: unknown) => T | null,
   label: string,
@@ -100,8 +101,8 @@ function collect<T extends { id: string }>(
 }
 
 function loadAll(): ContentIndex {
-  const chapters = collect(chapterModules, parseChapter, '章节')
-  const kps = collect(kpModules, parseKnowledgePoint, '知识点')
+  const chapters = collectModules(chapterModules, parseChapter, '章节')
+  const kps = collectModules(kpModules, parseKnowledgePoint, '知识点')
   return buildContentIndex(chapters, kps)
 }
 

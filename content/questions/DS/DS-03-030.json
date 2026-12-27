@@ -1,0 +1,38 @@
+{
+  "id": "DS-03-030",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": [
+    "DS-03.4"
+  ],
+  "type": "single_choice",
+  "difficulty": 1,
+  "source": "original",
+  "year": null,
+  "stem": "下列应用中，主要使用队列的是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "表达式求值"
+    },
+    {
+      "key": "B",
+      "text": "括号匹配"
+    },
+    {
+      "key": "C",
+      "text": "树的层次遍历"
+    },
+    {
+      "key": "D",
+      "text": "函数的递归调用"
+    }
+  ],
+  "answer": "C",
+  "analysis": "层次遍历按\"先访问的结点，其孩子先被访问\"的顺序进行，是先进先出，用队列保存待访问的结点。表达式求值、括号匹配、递归调用都具有后进先出的特点，使用的是栈。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "层次遍历"
+  ]
+}

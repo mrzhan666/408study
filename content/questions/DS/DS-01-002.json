@@ -1,0 +1,38 @@
+{
+  "id": "DS-01-002",
+  "subject": "DS",
+  "chapterId": "DS-01",
+  "knowledgePointIds": [
+    "DS-01.1"
+  ],
+  "type": "single_choice",
+  "difficulty": 1,
+  "source": "original",
+  "year": null,
+  "stem": "下列选项中，不属于数据的存储结构的是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "顺序存储"
+    },
+    {
+      "key": "B",
+      "text": "链式存储"
+    },
+    {
+      "key": "C",
+      "text": "索引存储"
+    },
+    {
+      "key": "D",
+      "text": "树形存储"
+    }
+  ],
+  "answer": "D",
+  "analysis": "数据的存储结构（物理结构）包括顺序存储、链式存储、索引存储和散列存储。树形结构描述的是数据元素之间的逻辑关系，属于逻辑结构，不是存储结构。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "存储结构"
+  ]
+}

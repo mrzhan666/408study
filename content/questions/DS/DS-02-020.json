@@ -1,0 +1,39 @@
+{
+  "id": "DS-02-020",
+  "subject": "DS",
+  "chapterId": "DS-02",
+  "knowledgePointIds": [
+    "DS-02.3"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "source": "original",
+  "year": null,
+  "stem": "设单链表中指针 p 所指的结点不是尾结点（p->next 存在）。要删除 p 所指结点的直接后继结点，正确的操作是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "`q = p->next; p->next = q->next; free(q);`"
+    },
+    {
+      "key": "B",
+      "text": "`p = p->next; p->next = p->next->next;`"
+    },
+    {
+      "key": "C",
+      "text": "`p = p->next; free(p);`"
+    },
+    {
+      "key": "D",
+      "text": "`p->next = p->next->next; free(p->next);`"
+    }
+  ],
+  "answer": "A",
+  "analysis": "先让 q 指向被删结点，再让 p 的后继指向 q 的后继，最后释放 q。B 只是移动了局部指针 p，并没有把后继结点从链表中摘下；C 释放了后继结点却没有修改 p->next，链表断开；D 在修改指针之后 p->next 已经指向后继的后继，释放的是错误的结点。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "单链表",
+    "删除"
+  ]
+}

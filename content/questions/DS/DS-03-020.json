@@ -1,0 +1,38 @@
+{
+  "id": "DS-03-020",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": [
+    "DS-03.3"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "source": "original",
+  "year": null,
+  "stem": "中缀表达式 a + b * c − d / e 对应的后缀表达式是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "`abc*+de/−`"
+    },
+    {
+      "key": "B",
+      "text": "`abc*de/+−`"
+    },
+    {
+      "key": "C",
+      "text": "`ab+c*de/−`"
+    },
+    {
+      "key": "D",
+      "text": "`abcde/*+−`"
+    }
+  ],
+  "answer": "A",
+  "analysis": "先乘除后加减：b * c 对应 bc*，再与 a 相加得 abc*+；d / e 对应 de/；最后相减，得 abc*+de/−。B 对应 a − b*c − d/e；C 对应 (a + b)*c − d/e；D 对应 a − (b + c*(d/e))。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "中缀转后缀"
+  ]
+}

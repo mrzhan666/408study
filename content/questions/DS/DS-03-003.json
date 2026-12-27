@@ -1,0 +1,39 @@
+{
+  "id": "DS-03-003",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": [
+    "DS-03.1"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "source": "original",
+  "year": null,
+  "stem": "设进栈序列为 a, b, c, d（进栈和出栈可以交替进行）。若出栈序列为 b, d, c, a，则在出栈过程中栈内最多同时有（ ）个元素。",
+  "options": [
+    {
+      "key": "A",
+      "text": "1"
+    },
+    {
+      "key": "B",
+      "text": "2"
+    },
+    {
+      "key": "C",
+      "text": "3"
+    },
+    {
+      "key": "D",
+      "text": "4"
+    }
+  ],
+  "answer": "C",
+  "analysis": "过程为：a 进栈，b 进栈，b 出栈（栈内只剩 a），c 进栈，d 进栈（此时栈内有 a、c、d 共 3 个），d 出栈，c 出栈，a 出栈。所以栈内最多同时有 3 个元素。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "栈",
+    "出栈序列"
+  ]
+}

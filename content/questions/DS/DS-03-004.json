@@ -1,0 +1,38 @@
+{
+  "id": "DS-03-004",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": [
+    "DS-03.1"
+  ],
+  "type": "single_choice",
+  "difficulty": 1,
+  "source": "original",
+  "year": null,
+  "stem": "采用链式存储的栈（链栈）进行入栈和出栈操作时，操作的位置应分别在（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "都在链头"
+    },
+    {
+      "key": "B",
+      "text": "入栈在链头、出栈在链尾"
+    },
+    {
+      "key": "C",
+      "text": "入栈在链尾、出栈在链头"
+    },
+    {
+      "key": "D",
+      "text": "都在链尾"
+    }
+  ],
+  "answer": "A",
+  "analysis": "链栈把链头作为栈顶：入栈就是在链头插入结点，出栈就是删除链头结点，都不需要遍历链表，时间复杂度都是 O(1)。如果在链尾操作，每次都要从头遍历到链尾。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "链栈"
+  ]
+}

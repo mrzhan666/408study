@@ -5,6 +5,7 @@ import { useSettings } from '../db/settings'
 import { useUiStore } from '../store/ui'
 import { daysUntil } from '../lib/countdown'
 import { cn } from '../lib/cn'
+import { SearchBox } from '../components/common/SearchBox'
 import { ThemeToggle } from '../components/common/ThemeToggle'
 
 export const SIDEBAR_WIDTH_EXPANDED = 'lg:pl-64'
@@ -46,6 +47,12 @@ export function Sidebar() {
         <Logo collapsed={collapsed} />
         {!collapsed && <span className="text-[15px] font-semibold text-zinc-900 dark:text-zinc-100">408 学习平台</span>}
       </div>
+
+      {!collapsed && (
+        <div className="border-b border-zinc-200 px-3 py-3 dark:border-zinc-800">
+          <SearchBox compact />
+        </div>
+      )}
 
       <nav className="flex-1 overflow-y-auto px-2 py-3">
         <ul className="space-y-0.5">

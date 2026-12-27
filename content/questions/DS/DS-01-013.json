@@ -1,0 +1,38 @@
+{
+  "id": "DS-01-013",
+  "subject": "DS",
+  "chapterId": "DS-01",
+  "knowledgePointIds": [
+    "DS-01.2"
+  ],
+  "type": "single_choice",
+  "difficulty": 3,
+  "source": "original",
+  "year": null,
+  "stem": "下列程序段的时间复杂度是（ ）。\n\n```c\nint count = 0;\nfor (int i = 1; i <= n; i *= 2)\n    for (int j = 0; j < i; j++)\n        count++;\n```",
+  "options": [
+    {
+      "key": "A",
+      "text": "O(log n)"
+    },
+    {
+      "key": "B",
+      "text": "O(n)"
+    },
+    {
+      "key": "C",
+      "text": "O(n log n)"
+    },
+    {
+      "key": "D",
+      "text": "O(n²)"
+    }
+  ],
+  "answer": "B",
+  "analysis": "外层循环变量 i 依次取 1, 2, 4, …, 2^k（其中 2^k ≤ n），内层循环执行 i 次，所以基本语句的总执行次数为 1 + 2 + 4 + … + 2^k = 2^(k+1) − 1 < 2n，时间复杂度为 O(n)。注意内层的执行次数与外层变量有关，不能简单地用\"外层 log n 次乘以内层 n 次\"来估算。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "时间复杂度"
+  ]
+}

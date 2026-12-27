@@ -1,0 +1,38 @@
+{
+  "id": "DS-03-007",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": [
+    "DS-03.1"
+  ],
+  "type": "single_choice",
+  "difficulty": 1,
+  "source": "original",
+  "year": null,
+  "stem": "设顺序栈的存储空间为 S[0..m − 1]，栈顶指针 top 的初值为 −1（指向栈顶元素）。依次执行 push(a)、push(b)、push(c)、pop()、push(d)、pop() 之后，栈顶元素是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "a"
+    },
+    {
+      "key": "B",
+      "text": "b"
+    },
+    {
+      "key": "C",
+      "text": "c"
+    },
+    {
+      "key": "D",
+      "text": "d"
+    }
+  ],
+  "answer": "B",
+  "analysis": "三次入栈后，栈内从栈底到栈顶依次为 a、b、c；pop() 弹出 c，栈顶变为 b；push(d) 后栈顶为 d；再 pop() 弹出 d，栈顶又回到 b。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "顺序栈"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "DS-03-046",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": [
+    "DS-03.5"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "source": "original",
+  "year": null,
+  "stem": "二维数组 A[0..5][0..6]（6 行 7 列）按行优先存储，每个元素占 4 个存储单元，A[0][0] 的存储地址为 1000，则 A[3][5] 的存储地址是（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "1104"
+    },
+    {
+      "key": "B",
+      "text": "1100"
+    },
+    {
+      "key": "C",
+      "text": "1108"
+    },
+    {
+      "key": "D",
+      "text": "1096"
+    }
+  ],
+  "answer": "A",
+  "analysis": "按行优先存储，A[3][5] 前面共有 3 × 7 + 5 = 26 个元素，地址为 1000 + 26 × 4 = 1104。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "数组",
+    "地址计算"
+  ]
+}

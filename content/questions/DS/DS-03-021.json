@@ -1,0 +1,38 @@
+{
+  "id": "DS-03-021",
+  "subject": "DS",
+  "chapterId": "DS-03",
+  "knowledgePointIds": [
+    "DS-03.3"
+  ],
+  "type": "single_choice",
+  "difficulty": 2,
+  "source": "original",
+  "year": null,
+  "stem": "后缀表达式 2 3 4 + * 5 − 的值为（ ）。",
+  "options": [
+    {
+      "key": "A",
+      "text": "9"
+    },
+    {
+      "key": "B",
+      "text": "5"
+    },
+    {
+      "key": "C",
+      "text": "19"
+    },
+    {
+      "key": "D",
+      "text": "−5"
+    }
+  ],
+  "answer": "A",
+  "analysis": "从左到右扫描：遇到 2、3、4 依次入栈；遇到 '+'，弹出 4 和 3，计算 3 + 4 = 7 入栈；遇到 '*'，弹出 7 和 2，计算 2 × 7 = 14 入栈；5 入栈；遇到 '−'，弹出 5 和 14，计算 14 − 5 = 9。即 2 × (3 + 4) − 5 = 9。",
+  "score": 2,
+  "verified": true,
+  "tags": [
+    "后缀表达式"
+  ]
+}
